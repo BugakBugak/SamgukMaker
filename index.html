@@ -1907,7 +1907,7 @@ function cityCmd(f,cid,kind,i,dry){const C=S.cities[cid],K=CMDS[kind],F=S.facs[f
  if(!spend(f))return R(0,'명령서가 부족해요');F.gold-=K.c;o.act=S.T;o.mer+=1;return R(1,`${nm(i)} — ${msg}`)}
 /* ── 명령 (플레이어) ── */
 const R=(ok,msg)=>({ok,msg});
-function spend(f,n=1){const F=S.facs[f];if(F.ord<n)return false;F.ord-=n;return true}
+function spend(){return true}
 function free(i){const o=S.offs[i];return o.st==='free'&&!o.u}
 function canAct(i){return free(i)&&S.offs[i].act!==S.T}
 const chance=p=>rnd()*100<clamp(p,5,95);
@@ -2328,7 +2328,7 @@ function toTarget(t,f){if(!t)return null;if(t.h!=null&&G.siteAt[t.h]>=0&&(t.k===
 let sheetFn=null;
 function sheet(title,fn,tabs){sheetFn={title,fn,tabs,tab:tabs?tabs[0][0]:null};renderSheet()}
 function renderSheet(){if(!sheetFn)return;const s=sheetFn;const el=$('sheet');el.hidden=false;
- el.innerHTML=`<div class="sh"><header><h2>${esc(s.title)}</h2><span class="ordp">${ordTxt()}</span><button data-x="1" aria-label="닫기">×</button></header>${s.tabs?`<div class="tabs">${s.tabs.map(([k,n])=>`<button class="chip" data-tab="${k}" aria-pressed="${s.tab===k}">${n}</button>`).join('')}</div>`:''}<div class="sb" id="sb"></div></div>`;
+ el.innerHTML=`<div class="sh"><header><h2>${esc(s.title)}</h2><button data-x="1" aria-label="닫기">×</button></header>${s.tabs?`<div class="tabs">${s.tabs.map(([k,n])=>`<button class="chip" data-tab="${k}" aria-pressed="${s.tab===k}">${n}</button>`).join('')}</div>`:''}<div class="sb" id="sb"></div></div>`;
  const sb=$('sb');sb.innerHTML=s.fn(s.tab);sb.onclick=e=>{if(s.click)s.click(e)};if(s.after)s.after(sb)}
 function closeSheet(){sheetFn=null;$('sheet').hidden=true}
 $('sheet').addEventListener('click',e=>{if(e.target.id==='sheet'||e.target.closest('[data-x]')){closeSheet();return}const t=e.target.closest('[data-tab]');if(t){sheetFn.tab=t.dataset.tab;renderSheet();return}
@@ -2344,7 +2344,7 @@ const peB=i=>`<span class="pe pe-${ROS[i].pe}">${ROS[i].pe}</span>`;
 function offRow(i,sub,extra=''){return`<div class="row" data-off="${i}">${pt(i,40)}<div class="nmx"><b>${esc(nm(i))} ${peB(i)}</b><span>${esc(sub)}</span></div>${stRow(i)}${extra}</div>`}
 function pickOff(list,key,title,cb,allowNone){
  list=[...new Set(list)].sort((a,b)=>st(b,key)-st(a,key));
- modal(`<h2>${esc(title)}</h2><p class="note">${STATK[key]} 순 · 명령서 1</p><div style="display:flex;justify-content:flex-end">${stHead}</div>${list.map(i=>`<button class="row" data-pick="${i}">${pt(i,36)}<div class="nmx"><b>${esc(nm(i))} ${peB(i)}</b><span>${esc(jobTxt(i))}${ROS[i].tr?' · '+ROS[i].tr:''}</span></div>${stRow(i)}</button>`).join('')||'<p class="note">고를 수 있는 무장이 없어요.</p>'}
+ modal(`<h2>${esc(title)}</h2><p class="note">${STATK[key]} 순</p><div style="display:flex;justify-content:flex-end">${stHead}</div>${list.map(i=>`<button class="row" data-pick="${i}">${pt(i,36)}<div class="nmx"><b>${esc(nm(i))} ${peB(i)}</b><span>${esc(jobTxt(i))}${ROS[i].tr?' · '+ROS[i].tr:''}</span></div>${stRow(i)}</button>`).join('')||'<p class="note">고를 수 있는 무장이 없어요.</p>'}
  <div class="mb">${allowNone?'<button class="btn ghost" data-pick="-1">해임</button>':''}<button class="btn ghost" data-close="1">취소</button></div>`,b=>{if(b.dataset.pick!=null){closeModal();const v=+b.dataset.pick;cb(v<0?null:v)}})}
 function offModal(i){
  const o=S.offs[i],r=ROS[i],P=S.player;const mine=o.f===P&&o.st==='free';
@@ -2384,17 +2384,17 @@ function citySheet(cid,tab){
   return`<button class="pol" style="width:100%;text-align:left;margin:0;${can&&!ok.ok?'opacity:.45':''}" data-cmd2="${kind}"><div style="display:flex;justify-content:space-between;gap:6px"><b>${K.n}</b><span class="mute" style="font-size:12.5px;white-space:nowrap">${K.c?'금 '+K.c:K.fd?'병량 '+fmt(K.fd):kind==='levy'?'금 0.2/명':'무료'}</span></div><p class="note" style="margin:3px 0 0;font-size:13px">${K.d}<br><span class="gold">${STATK[K.k]}</span>이 효과를 좌우</p></button>`};
  const grid=l=>`<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">${l.map(card).join('')}</div>`;
  const fn=t=>{const cap=capTr(k),ci=cityInc(cid),gv=gov(cid),act=actable().length;
-  const head=`<p class="note" style="margin-top:0">${G.SI[cid].n} · 행동 가능 무장 <b class="gold">${act}</b>명 · 명령서 <b class="gold">${S.facs[P].ord}</b> · 금 ${fmt(S.facs[P].gold)}</p>`;
+  const head=`<p class="note" style="margin-top:0">${G.SI[cid].n} · 행동 가능 무장 <b class="gold">${act}</b>명 · 금 ${fmt(S.facs[P].gold)}</p>`;
   if(t==='sum')return head+`<div class="cs" style="padding:0;grid-template-columns:repeat(3,minmax(0,1fr))"><div>인구<b>${man(C.pop)}</b></div><div>치안<b>${Math.round(C.ord)}</b></div><div>사기<b>${Math.round(C.mor)}</b></div><div>병력<b>${man(C.tr)}</b></div><div>병력 상한<b>${man(cap)}</b></div><div>내구<b>${fmt(C.dur)}</b></div></div>
    <div class="sec">태수</div><div class="dist"><span class="ty 상">守</span><div><b>${gv>=0?esc(nm(gv)):'없음'}</b> <span class="mute">통솔로 치안, 정치로 세수 보너스</span></div><button class="sel" data-gov="1">임명</button></div>
    <div class="sec">이 도시의 월 수지</div><dl class="kv"><dt>금 수입</dt><dd class="num">+${fmt(ci.g)}</dd><dt>병량 수입</dt><dd class="num">+${fmt(ci.fd)}${S.m===7?' (추수)':''}</dd><dt>병량 소비</dt><dd class="num bad">−${fmt(ci.use)}</dd></dl>
    <p class="note">치안이 낮으면 세수가 줄고 도적이 일어나요. 인구는 치안과 농업 지역 수준에 따라 매달 늘어나요.</p>`;
   if(t==='dev'){const ds=G.dists.filter(d=>d.c===k);
-   return head+`<div class="sec">도시 명령 (무장 1명 · 명령서 1)</div>${grid(['farm','comm','barr','wall','patrol','relief'])}
+   return head+`<div class="sec">도시 명령 (무장 1명이 한 순에 한 번)</div>${grid(['farm','comm','barr','wall','patrol','relief'])}
    <div class="sec">지역담당관 (상시)</div>${ds.map(d=>{const D=S.dist[d.i],o=distOwner(d.i),mine=o===P;const need=20+D.lv*12;return`<div class="dist"><span class="ty ${d.ty}">${d.ty}</span><div><b>${esc(d.n)}</b> <span class="mute">${D.lv}단계${mine?'':' · '+(o?esc(facName(o))+' 지배':'미지배')}</span><div class="bar" style="margin-top:5px"><i style="width:${Math.min(100,D.xp/need*100)}%"></i></div></div>${mine?`<button class="sel" data-dist="${d.i}">${D.off!=null?esc(nm(D.off)):'담당 없음'}</button>`:`<button class="btn sm" data-pers="${d.i}">회유</button>`}</div>`}).join('')}
    <p class="note">담당관은 매 순 지역을 키우고 주변 빈 땅을 우리 영토로 만들어요. 농업은 정치, 상업은 지력, 병영은 무력이 중요해요.</p>`}
   if(t==='mil')return head+`<div class="cs" style="padding:0;grid-template-columns:repeat(3,minmax(0,1fr))"><div>병력<b>${man(C.tr)}</b></div><div>상한<b>${man(cap)}</b></div><div>사기<b>${Math.round(C.mor)}</b></div></div>
-   <div class="sec">군사 명령 (무장 1명 · 명령서 1)</div>${grid(['levy','drill'])}
+   <div class="sec">군사 명령 (무장 1명이 한 순에 한 번)</div>${grid(['levy','drill'])}
    <div class="sec">상시 담당</div>
    <div class="dist"><span class="ty 병">募</span><div><b>모병 담당</b> <span class="mute">매 순 자동으로 병사를 모은다 (무력)</span></div><button class="sel" data-job="rec">${C.rec!=null?esc(nm(C.rec)):'없음'}</button></div>
    <div class="dist"><span class="ty 상">練</span><div><b>훈련 담당</b> <span class="mute">매 순 사기를 올린다 (통솔·무력)</span></div><button class="sel" data-job="trn">${C.trn!=null?esc(nm(C.trn)):'없음'}</button></div>
@@ -2451,12 +2451,12 @@ function POL_FN(tab){const P=S.player,F=S.facs[P];{const n=facCities(P).length,e
   if(tab==='rank'){const nx=F.rank<R_COURT?RANKS[F.rank+1]:null;const kq=C_.kingReq(P),eq=C_.empReq(P);
    const prog=(v,m)=>`<div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,v/m*100)}%"></i></div>`;
    return`<div class="pol on"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:20px">${esc(facTitle(P))}</b><span class="gold num">명성 ${fmt(F.fame)}</span></div>
-    <p class="note" style="margin:4px 0 0">도시 ${n}곳 · 시정 ${F.pol.length}/${R2.s}칸 · 명령서 최대 ${R2.o}${F.reb?' · <span class="bad">조정이 역적으로 규정</span>':''}</p></div>
+    <p class="note" style="margin:4px 0 0">도시 ${n}곳 · 시정 ${F.pol.length}/${R2.s}칸${F.reb?' · <span class="bad">조정이 역적으로 규정</span>':''}</p></div>
     <div class="sec">한 조정</div><div class="notice">${S.emp?`헌제가 <b style="color:var(--ink)">${G.SI[S.emp.c].n}</b>에 있어요. ${eh?`<b style="color:var(--ink)">${esc(facName(eh))}</b>군이 옹립 중이에요.`:'아무도 옹립하지 않았어요.'}<br>조정은 1월과 7월에 공적(도시·명성)을 보고 관직을 내려요. 황제를 옹립한 세력은 언제든 직접 관직을 요청할 수 있어요 (금 1,000).`:'한 왕조는 막을 내렸어요. 이제 각 세력이 스스로 관직을 칭해요.'}</div>
     ${eh===P&&F.rank<R_DUKE?`<button class="btn pri" data-rk="ask" style="width:100%;margin-top:8px">황제에게 ${RANKS[F.rank+1].n} 관직 요청</button>`:''}
     ${nx?`<div class="sec">다음 관직 · ${nx.n}</div><dl class="kv"><dt>도시</dt><dd>${n} / ${nx.c}${prog(n,nx.c)}</dd><dt>명성</dt><dd>${fmt(F.fame)} / ${fmt(nx.fm)}${prog(F.fame,nx.fm)}</dd></dl>`:''}
-    <div class="sec">왕 선언</div>${F.rank>=R_KING?`<p class="note">이미 ${esc(facTitle(P))}에 올랐어요. 「임명」 탭에서 부하에게 작위를 내릴 수 있어요.</p>`:`<p class="note">조건: 대장군 이상 · 도시 ${kq.need.c}곳 · 명성 ${fmt(kq.need.fm)}${eh===P?' (황제를 옹립하고 공이면 완화)':''}. 황제 없이 칭왕하면 다른 세력의 반감을 사요.</p><input id="stn" maxlength="6" placeholder="국호 (예: ${esc(STATE_OF[nm(F.ruler)]||G.SI[F.cap].n)})" style="width:100%;margin-bottom:8px"><button class="btn ${kq.ok?'pri':''}" data-rk="king" style="width:100%" ${kq.ok?'':'disabled'}>왕을 선언한다 (명령서 2)</button>`}
-    <div class="sec">황제 즉위</div>${F.rank>=R_EMP?'<p class="note">천자의 자리에 올랐어요.</p>':`<p class="note">조건: 왕 · 도시 25곳 · 명성 2,000. 한 왕조가 남아 있을 때 즉위하면 역적이 되어 모든 세력의 반감을 사요.</p><button class="btn ${eq.ok?'pri':''}" data-rk="emp" style="width:100%" ${eq.ok?'':'disabled'}>황제에 즉위한다 (명령서 3)</button>`}`}
+    <div class="sec">왕 선언</div>${F.rank>=R_KING?`<p class="note">이미 ${esc(facTitle(P))}에 올랐어요. 「임명」 탭에서 부하에게 작위를 내릴 수 있어요.</p>`:`<p class="note">조건: 대장군 이상 · 도시 ${kq.need.c}곳 · 명성 ${fmt(kq.need.fm)}${eh===P?' (황제를 옹립하고 공이면 완화)':''}. 황제 없이 칭왕하면 다른 세력의 반감을 사요.</p><input id="stn" maxlength="6" placeholder="국호 (예: ${esc(STATE_OF[nm(F.ruler)]||G.SI[F.cap].n)})" style="width:100%;margin-bottom:8px"><button class="btn ${kq.ok?'pri':''}" data-rk="king" style="width:100%" ${kq.ok?'':'disabled'}>왕을 선언한다</button>`}
+    <div class="sec">황제 즉위</div>${F.rank>=R_EMP?'<p class="note">천자의 자리에 올랐어요.</p>':`<p class="note">조건: 왕 · 도시 25곳 · 명성 2,000. 한 왕조가 남아 있을 때 즉위하면 역적이 되어 모든 세력의 반감을 사요.</p><button class="btn ${eq.ok?'pri':''}" data-rk="emp" style="width:100%" ${eq.ok?'':'disabled'}>황제에 즉위한다</button>`}`}
   if(tab==='ttl'){if(F.rank<R_KING)return`<div class="notice">부하에게 작위·관직을 내리려면 먼저 <b style="color:var(--ink)">왕을 선언</b>해야 해요.<br>작위를 받은 무장은 능력치가 오르고, 충성이 오르며 떨어지지 않아요.</div>`;
    return`<p class="note" style="margin-top:0">작위를 받은 무장은 능력치 보너스를 받고 충성이 떨어지지 않아요. 대장군·승상은 황제만 임명할 수 있어요.</p>${OFFICE.map(T=>{const hs=S.offs.map((o,i)=>i).filter(i=>S.offs[i].f===P&&S.offs[i].ttl===T.id);const lock=T.emp&&F.rank<R_EMP;
     return`<div class="pol"><div style="display:flex;justify-content:space-between;gap:8px"><b>${T.n}</b><span class="mute" style="font-size:13px">${hs.length}/${T.max===99?'∞':T.max}</span></div><p class="note" style="margin:3px 0 6px">${T.b.map((v,k)=>v?STATK[k]+' +'+v:'').filter(Boolean).join(' · ')} · 충성 +${T.loy}</p>
@@ -2610,7 +2610,7 @@ function hud(){const P=S.player,F=S.facs[P];const I=income(P);
  $('hDate').innerHTML=`${S.y}년 ${S.m}월<small>${'상중하'[S.x]}순 · ${['봄','여름','가을','겨울'][Math.floor((S.m-1)/3)]}</small>`;
  const tr=power(P);
  const net=I.g-I.sal-I.pc,fn=I.fd-I.use;const sg=v=>(v<0?'-':'+')+man(Math.abs(v));
- $('hRes').innerHTML=`<div class="g"><i>金</i>${fmt(F.gold)}<span class="${net<0?'bad':''}">${sg(net)}</span></div><div class="f"><i>糧</i>${man(F.food)}<span class="${fn<0?'bad':''}">${sg(fn)}</span></div><div class="t"><i>兵</i>${man(tr)}</div><div class="o"><i>令</i>${F.ord}<span>/${RANKS[F.rank].o}</span></div><div class="m"><i>將</i>${facOffs(P).length}</div>`;
+ $('hRes').innerHTML=`<div class="g"><i>金</i>${fmt(F.gold)}<span class="${net<0?'bad':''}">${sg(net)}</span></div><div class="f"><i>糧</i>${man(F.food)}<span class="${fn<0?'bad':''}">${sg(fn)}</span></div><div class="t"><i>兵</i>${man(tr)}</div><div class="m"><i>將</i>${facOffs(P).length}</div>`;
  quick()}
 
 /* ── 진행 ── */
@@ -2705,7 +2705,7 @@ $('tw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  else if(t==='ovreset'){STAT_OV={};store.del('mk3.ov');Object.keys(PTC).forEach(k=>delete PTC[k]);toast('기본 능력치로 돌렸어요');renderTitle()}});
 function startLoaded(o,fresh){load(o);sel=null;$('title').hidden=true;$('game').hidden=false;dirty=1;PATHS=null;Object.keys(PTC).forEach(k=>delete PTC[k]);
  requestAnimationFrame(()=>{resize();const c=S.facs[S.player].cap;const id=S.cities[c]&&S.cities[c].o===S.player?c:facCities(S.player)[0];cam.k=1.3;if(id){focus(G.SI[id].h);select({k:'city',v:id})}hud();
-  if(fresh){autosave();const sc=SCENARIOS.find(s=>s.id===S.scen);flash(`${sc.y}년`,sc.t);setTimeout(()=>modal(`<h2>${esc(sc.t)}</h2><p>${esc(sc.d)}</p><p class="note">도시를 눌러 <b>내정</b>에서 지역담당관과 모병·훈련 담당을 정하고, <b>출진</b>으로 빈 땅과 적 도시를 노리세요. 명령은 명령서를 쓰며, 준비가 끝나면 붉은 <b>진행</b> 버튼으로 열흘을 보냅니다.</p><div class="mb"><button class="btn pri" data-close="1">시작</button></div>`),700)}else props()})}
+  if(fresh){autosave();const sc=SCENARIOS.find(s=>s.id===S.scen);flash(`${sc.y}년`,sc.t);setTimeout(()=>modal(`<h2>${esc(sc.t)}</h2><p>${esc(sc.d)}</p><p class="note">도시를 눌러 <b>내정</b>에서 지역담당관과 모병·훈련 담당을 정하고, <b>출진</b>으로 빈 땅과 적 도시를 노리세요. 무장은 한 순에 한 번씩 명령을 수행하고, 준비가 끝나면 붉은 <b>진행</b> 버튼으로 열흘을 보냅니다.</p><div class="mb"><button class="btn pri" data-close="1">시작</button></div>`),700)}else props()})}
 
 /* ── 부팅 ── */
 $('gName').textContent=GAME_NAME;document.title=GAME_NAME;
