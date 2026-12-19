@@ -183,6 +183,9 @@ input,textarea{font:16px var(--ui);color:var(--ink);background:var(--pn2);border
 .kpi p{margin:4px 0 0;font-size:12.5px;color:var(--mute);line-height:1.45}
 
 .iftag{display:inline-block;font:800 11px/1 Pretendard Variable,Pretendard,sans-serif;padding:3px 6px;border-radius:6px;background:#7a2e22;color:#f6efe0;vertical-align:2px;margin-right:2px}
+
+.say{margin:12px 0 0;padding:12px 14px;border-left:3px solid var(--gold);background:var(--pn2);border-radius:0 10px 10px 0;font-family:Hahmlet,serif;font-size:15px;line-height:1.7;color:var(--ink)}
+.say::before{content:'“';color:var(--gold);font-size:20px;margin-right:2px}.say::after{content:'”';color:var(--gold);font-size:20px;margin-left:2px}
 </style>
 </head>
 <body>
@@ -1528,7 +1531,7 @@ const eraMult=(cid,y)=>{let k=0;ERA_Y.forEach((v,i)=>{if(y>=v)k=i});for(const r 
 const AGGR={조조:1.1,조비:.8,조예:.7,원소:.8,원술:.75,원상:.7,원희:.6,원담:.7,여포:1.1,동탁:.9,이각:.8,손견:1.05,손책:1.1,손권:.8,유비:.9,유선:.75,유표:.35,유기:.4,유종:.3,유장:.3,유언:.4,사섭:.25,공손도:.5,공손강:.4,공손공:.3,장로:.4,장위:.5,마등:.8,마초:1.0,한수:.8,공손찬:.95,유우:.3,도겸:.5,공융:.3,유대:.5,장막:.5,장양:.4,한복:.35,엄백호:.5,왕랑:.4,장연:.6,유요:.6,하진:.7,장각:1.0,맹획:.7};
 
 /* 난이도: AI 모의전(6회 × 6년) 결과 — g 1(매우 쉬움)~5(매우 어려움), surv 생존률, grow 도시 증감 배율 */
-const DIFF={"s184":{"han":{"g":2,"surv":1,"grow":1.43},"yellow":{"g":2,"surv":1,"grow":1.89},"liubei":{"g":1,"surv":1,"grow":3},"liang":{"g":1,"surv":1,"grow":8.67},"shixie":{"g":2,"surv":1,"grow":1.67}},"s190":{"dong":{"g":2,"surv":1,"grow":1.79},"yuan":{"g":1,"surv":0.83,"grow":5.5},"hanfu":{"g":5,"surv":0.17,"grow":0.67},"cao":{"g":5,"surv":0.17,"grow":0.33},"yuanshu":{"g":1,"surv":1,"grow":2.25},"sunjian":{"g":1,"surv":1,"grow":11.33},"gongsun":{"g":4,"surv":0.67,"grow":1.33},"liuyu":{"g":5,"surv":0,"grow":0},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":4,"surv":0.5,"grow":0.25},"liuyan":{"g":2,"surv":1,"grow":1.42},"taoqian":{"g":4,"surv":0.67,"grow":1.67},"kongrong":{"g":3,"surv":0.83,"grow":1.17},"liudai":{"g":5,"surv":0.33,"grow":0.33},"zhangmiao":{"g":5,"surv":0.17,"grow":0.17},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0,"grow":0},"zhangyang":{"g":5,"surv":0,"grow":0},"shixie":{"g":3,"surv":1,"grow":1},"yanbaihu":{"g":4,"surv":0.5,"grow":0.83},"wanglang":{"g":5,"surv":0.33,"grow":0.33}},"s194":{"cao":{"g":5,"surv":0.33,"grow":0.5},"lubu":{"g":5,"surv":0,"grow":0},"liubei":{"g":4,"surv":0.83,"grow":0.67},"yuan":{"g":1,"surv":1,"grow":2.58},"gongsun":{"g":3,"surv":1,"grow":0.92},"yuanshu":{"g":4,"surv":0.67,"grow":2},"sunce":{"g":5,"surv":0.17,"grow":1},"liuyao":{"g":5,"surv":0,"grow":0},"yanbaihu":{"g":2,"surv":1,"grow":1.67},"wanglang":{"g":4,"surv":0.67,"grow":0.67},"kongrong":{"g":5,"surv":0.33,"grow":0.33},"lijue":{"g":3,"surv":1,"grow":0.78},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0.33,"grow":0.5},"zhanglu":{"g":5,"surv":0.33,"grow":0.5},"liuzhang":{"g":2,"surv":1,"grow":1.57},"liubiao":{"g":2,"surv":1,"grow":1.37},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0.33,"grow":0.33},"shixie":{"g":3,"surv":1,"grow":1.11}},"s200":{"cao":{"g":2,"surv":1,"grow":1.25},"yuan":{"g":3,"surv":1,"grow":1.13},"liubei":{"g":5,"surv":0,"grow":0},"sunce":{"g":2,"surv":1,"grow":1.73},"liubiao":{"g":4,"surv":1,"grow":0.67},"liuzhang":{"g":2,"surv":1,"grow":1.53},"zhanglu":{"g":5,"surv":0.17,"grow":0.17},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":4,"surv":0.67,"grow":0.67},"shixie":{"g":3,"surv":1,"grow":1.11}},"s207":{"cao":{"g":3,"surv":1,"grow":1.18},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":3,"surv":0.83,"grow":0.74},"sunquan":{"g":2,"surv":1,"grow":1.42},"liuzhang":{"g":2,"surv":1,"grow":1.4},"zhanglu":{"g":5,"surv":0,"grow":0},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsunkang":{"g":3,"surv":0.83,"grow":0.83},"shixie":{"g":3,"surv":1,"grow":1.11}},"s219":{"cao":{"g":3,"surv":1,"grow":0.9},"liubei":{"g":3,"surv":1,"grow":1.13},"sunquan":{"g":2,"surv":1,"grow":1.21},"gongsungong":{"g":5,"surv":0.17,"grow":0.17},"menghuo":{"g":5,"surv":0,"grow":0}},"s227":{"wei":{"g":3,"surv":1,"grow":0.84},"shu":{"g":2,"surv":1,"grow":1.29},"wu":{"g":3,"surv":1,"grow":1.13},"gongsungong":{"g":3,"surv":0.83,"grow":0.83}},"if1":{"cao":{"g":3,"surv":1,"grow":1.08},"gongsun":{"g":2,"surv":1,"grow":1.47},"yuan":{"g":4,"surv":0.5,"grow":0.39},"liubei":{"g":5,"surv":0,"grow":0},"sunce":{"g":1,"surv":1,"grow":2.17},"liubiao":{"g":4,"surv":1,"grow":0.67},"liuzhang":{"g":2,"surv":1,"grow":1.53},"zhanglu":{"g":5,"surv":0.33,"grow":0.5},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":0.94}},"if2":{"cao":{"g":5,"surv":0,"grow":0},"lubu":{"g":2,"surv":1,"grow":1.56},"liubei":{"g":2,"surv":1,"grow":1.61},"yuan":{"g":2,"surv":1,"grow":1.79},"gongsun":{"g":3,"surv":1,"grow":0.83},"yuanshu":{"g":4,"surv":0.67,"grow":1.17},"sunce":{"g":5,"surv":0.33,"grow":1},"liuyao":{"g":5,"surv":0,"grow":0},"yanbaihu":{"g":3,"surv":0.83,"grow":1},"wanglang":{"g":2,"surv":0.83,"grow":1.33},"kongrong":{"g":5,"surv":0.17,"grow":0.17},"lijue":{"g":4,"surv":1,"grow":0.61},"mateng":{"g":5,"surv":0.33,"grow":0.25},"hansui":{"g":5,"surv":0,"grow":0},"zhanglu":{"g":3,"surv":1,"grow":1.17},"liuzhang":{"g":2,"surv":1,"grow":1.43},"liubiao":{"g":3,"surv":1,"grow":1.19},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":1.17}}};
+const DIFF={"s184":{"han":{"g":2,"surv":1,"grow":1.4},"yellow":{"g":2,"surv":1,"grow":1.94},"liubei":{"g":1,"surv":1,"grow":5.83},"liang":{"g":3,"surv":1,"grow":1},"shixie":{"g":1,"surv":1,"grow":3.28}},"s190":{"dong":{"g":4,"surv":0.67,"grow":0.25},"yuan":{"g":1,"surv":1,"grow":5.67},"hanfu":{"g":2,"surv":0.83,"grow":1.5},"cao":{"g":4,"surv":0.67,"grow":0.67},"yuanshu":{"g":1,"surv":1,"grow":3.58},"sunjian":{"g":1,"surv":1,"grow":6.67},"gongsun":{"g":4,"surv":0.67,"grow":0.67},"liuyu":{"g":5,"surv":0,"grow":0},"liubei":{"g":5,"surv":0.33,"grow":0.33},"liubiao":{"g":4,"surv":0.67,"grow":0.5},"liuyan":{"g":1,"surv":1,"grow":2.08},"taoqian":{"g":1,"surv":1,"grow":2.67},"kongrong":{"g":4,"surv":0.5,"grow":0.5},"liudai":{"g":3,"surv":0.83,"grow":0.83},"zhangmiao":{"g":4,"surv":0.67,"grow":0.83},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0.33,"grow":0.33},"zhangyang":{"g":5,"surv":0.17,"grow":0.17},"shixie":{"g":3,"surv":0.83,"grow":0.78},"yanbaihu":{"g":5,"surv":0.33,"grow":0.5},"wanglang":{"g":5,"surv":0.17,"grow":0.17}},"s194":{"cao":{"g":4,"surv":0.5,"grow":0.25},"lubu":{"g":5,"surv":0.33,"grow":0.33},"liubei":{"g":3,"surv":1,"grow":1.17},"yuan":{"g":1,"surv":1,"grow":3.13},"gongsun":{"g":3,"surv":0.83,"grow":0.75},"yuanshu":{"g":4,"surv":0.67,"grow":0.42},"sunce":{"g":3,"surv":0.83,"grow":0.83},"liuyao":{"g":3,"surv":0.83,"grow":0.83},"yanbaihu":{"g":3,"surv":1,"grow":1},"wanglang":{"g":4,"surv":0.67,"grow":0.67},"kongrong":{"g":5,"surv":0,"grow":0},"lijue":{"g":4,"surv":0.67,"grow":0.28},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"zhanglu":{"g":5,"surv":0,"grow":0},"liuzhang":{"g":1,"surv":1,"grow":2.13},"liubiao":{"g":2,"surv":1,"grow":1.44},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0.17,"grow":0.17},"shixie":{"g":3,"surv":1,"grow":0.94}},"s200":{"cao":{"g":4,"surv":0.83,"grow":0.19},"yuan":{"g":2,"surv":1,"grow":1.79},"liubei":{"g":5,"surv":0,"grow":0},"sunce":{"g":1,"surv":1,"grow":3.03},"liubiao":{"g":4,"surv":1,"grow":0.65},"liuzhang":{"g":1,"surv":1,"grow":2.13},"zhanglu":{"g":5,"surv":0,"grow":0},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0.17,"grow":0.17},"shixie":{"g":4,"surv":0.67,"grow":0.61}},"s207":{"cao":{"g":2,"surv":1,"grow":1.46},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":3,"surv":1,"grow":0.71},"sunquan":{"g":3,"surv":1,"grow":0.75},"liuzhang":{"g":2,"surv":1,"grow":1.33},"zhanglu":{"g":5,"surv":0,"grow":0},"mateng":{"g":5,"surv":0.33,"grow":0.17},"hansui":{"g":5,"surv":0,"grow":0},"gongsunkang":{"g":5,"surv":0,"grow":0},"shixie":{"g":3,"surv":1,"grow":0.94}},"s219":{"cao":{"g":3,"surv":1,"grow":0.86},"liubei":{"g":2,"surv":1,"grow":1.4},"sunquan":{"g":3,"surv":1,"grow":1.1},"gongsungong":{"g":5,"surv":0,"grow":0},"menghuo":{"g":5,"surv":0.17,"grow":0.33}},"s227":{"wei":{"g":3,"surv":1,"grow":0.88},"shu":{"g":2,"surv":1,"grow":1.38},"wu":{"g":3,"surv":1,"grow":1.09},"gongsungong":{"g":5,"surv":0,"grow":0}},"if1":{"cao":{"g":4,"surv":1,"grow":0.63},"gongsun":{"g":1,"surv":1,"grow":2.57},"yuan":{"g":5,"surv":0,"grow":0},"liubei":{"g":5,"surv":0,"grow":0},"sunce":{"g":1,"surv":1,"grow":2.73},"liubiao":{"g":4,"surv":0.5,"grow":0.33},"liuzhang":{"g":1,"surv":1,"grow":2.13},"zhanglu":{"g":5,"surv":0.17,"grow":0.17},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0,"grow":0},"shixie":{"g":3,"surv":0.83,"grow":0.83}},"if2":{"cao":{"g":5,"surv":0,"grow":0},"lubu":{"g":2,"surv":1,"grow":1.39},"liubei":{"g":3,"surv":1,"grow":0.83},"yuan":{"g":1,"surv":1,"grow":2.08},"gongsun":{"g":3,"surv":0.83,"grow":0.83},"yuanshu":{"g":3,"surv":1,"grow":0.83},"sunce":{"g":3,"surv":0.83,"grow":0.83},"liuyao":{"g":3,"surv":1,"grow":1},"yanbaihu":{"g":3,"surv":1,"grow":1.17},"wanglang":{"g":4,"surv":0.67,"grow":1},"kongrong":{"g":5,"surv":0.17,"grow":0.17},"lijue":{"g":4,"surv":1,"grow":0.67},"mateng":{"g":5,"surv":0.33,"grow":0.17},"hansui":{"g":5,"surv":0,"grow":0},"zhanglu":{"g":4,"surv":0.67,"grow":0.83},"liuzhang":{"g":2,"surv":1,"grow":1.7},"liubiao":{"g":2,"surv":1,"grow":1.24},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":4,"surv":0.67,"grow":0.67},"shixie":{"g":2,"surv":1,"grow":1.28}}};
 /* 성향: 의리·실리·야망 (연의 속 행보 기준 지정, 나머지는 능력치로 추정) */
 const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘어가지 않는다. 포상 효과는 작다',실리:'세력이 강하고 재정이 넉넉하면 충성하지만, 형세가 기울면 흔들린다. 포상에 민감하다',야망:'충성이 쉽게 떨어지고, 충성이 낮은 태수는 도시를 들고 독립할 수 있다. 작위를 크게 반긴다'};
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
@@ -1682,7 +1685,7 @@ function newGame(sid,pf,opt){
  const sc=SCENARIOS.find(s=>s.id===sid);RNG=Math.random;buildRos(CUSTOM);
  /* 가상 시나리오: 역사와 달리 살아남은 무장 */
  const dfix={};(sc.lf||'').split(' ').forEach(t=>{if(!t)return;const[n,yy]=t.split(':');const i=resolve(n,sc.y);if(i>=0)dfix[i]=+yy});if(Object.keys(dfix).length)buildRos(CUSTOM,dfix);
- S={v:7,dfix,sev:(sc.ev||'').split(' ').filter(Boolean).map(t=>{const[id,mo]=t.split('@');return{id,at:+mo*3,done:0}}),cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
+ S={v:7,dfix,sev:(sc.ev||'').split(' ').filter(Boolean).map(t=>{const[id,mo]=t.split('@');return{id,at:+mo*3,done:0}}),cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1,council:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
  ROS.forEach(r=>{if(r.cust)r.home=r.loc0==='random'||!G.SI[r.loc0]?pick(CITY)[0]:r.loc0});
  ROS.forEach((r,i)=>{S.offs.push({f:null,c:r.home,st:r.a>sc.y?'unborn':sc.y>=r.d?'dead':'ronin',loy:70,job:null,u:0,act:-1,found:false,cap:null,mer:0,ov:STAT_OV[r.n]?STAT_OV[r.n].slice():null})});
  const taken=new Set();
@@ -2032,7 +2035,7 @@ function monthly(){
  Object.values(S.facs).forEach(F=>{if(!F.alive)return;const cs=facCities(F.id);if(cs.length<3)return;
   cs.forEach(cid=>{if(cid===F.cap||!S.cities[cid]||S.cities[cid].o!==F.id)return;const g=gov(cid);if(g<0||g===F.ruler)return;const o=S.offs[g];
    if(ROS[g].pe!=='야망'||bonded(g,F.id)||o.loy>=60)return;if((st(g,0)+st(g,1)+st(g,2))/3<65)return;if(rnd()<(60-o.loy)/60*.15)rebel(g,cid,F.id)})});
- capEscapes();scenEvents();
+ capEscapes();scenEvents();if(S.facs[S.player]&&S.facs[S.player].alive)council(S.player);
  /* 재야: 방랑·자진 출사 */
  S.offs.forEach((o,i)=>{if(o.st!=='ronin'||!o.c||!G.SI[o.c])return;
   if(rnd()<.05){const adj=G.SI[o.c].adj;if(adj&&adj.length){o.c=SITES[pick(adj)].id;o.found=false}return}
@@ -2131,6 +2134,8 @@ const C_={
  district(f,k,i){const d=G.dists[k];if(distOwner(k)!==f)return R(0,'우리 지역이 아니에요');if(i!=null&&(!free(i)||S.offs[i].f!==f||S.offs[i].c!==SITES[d.c].id))return R(0,'이 도시에 있는 무장만 맡길 수 있어요');if(!spend(f))return R(0,'명령서가 부족해요');
   if(i!=null)clearJobs(i);S.dist[k].off=i;if(i!=null)S.offs[i].job='dist';return R(1,i!=null?`${nm(i)}을(를) ${d.n} 담당관으로 임명했다.`:`${d.n} 담당관을 해임했다.`)},
  job(f,cid,kind,i){const C=S.cities[cid];if(C.o!==f||!CJOB[kind])return R(0,'');if(i!=null&&(!free(i)||S.offs[i].f!==f||S.offs[i].c!==cid))return R(0,'이 도시의 무장이 아니에요');if(i!=null)clearJobs(i);if(C[kind]!=null&&S.offs[C[kind]])S.offs[C[kind]].job=null;C[kind]=i;if(i!=null)S.offs[i].job=kind;return R(1,`${G.SI[cid].n} ${CJOB[kind].n} 담당: ${i!=null?nm(i):'없음'}`)},
+ consult(f,i){const o=S.offs[i];if(o.f!==f||o.st!=='free'||i===S.facs[f].ruler)return R(0,'');if(o.cons===S.T)return R(0,'이번 순에는 이미 의견을 들었어요');o.cons=S.T;const p=speak(f,i,true);if(!p)return R(1,`${nm(i)}: "지금은 딱히 드릴 말씀이 없습니다. 주공의 뜻대로 하소서."`);S.props.unshift(Object.assign({k:'council'},p));return R(1,'')},
+ councilAnswer(f,p,k){S.props=S.props.filter(x=>x!==p);return R(1,councilDo(f,p,k))},
  autoJobs(f,cid,reset){if(S.cities[cid].o!==f)return R(0,'');if(reset){cityOffs(cid,f).forEach(i=>{if(S.offs[i].job&&S.offs[i].job!=='pol')clearJobs(i)})}const n=assignCity(f,cid,true);return R(1,n?`${G.SI[cid].n}: ${n}개 담당을 채웠다.`:`${G.SI[cid].n}: 더 맡길 무장이 없어요.`)},
  clearCity(f,cid){if(S.cities[cid].o!==f)return R(0,'');let n=0;cityOffs(cid,f).forEach(i=>{const j=S.offs[i].job;if(j&&j!=='pol'){clearJobs(i);n++}});return R(1,`${G.SI[cid].n}: 담당 ${n}명을 해제했다.`)},
  deploy(f,cid,offs,tr,form,tgt){if(S.cities[cid].o!==f)return R(0,'');if(!offs.length||offs.some(i=>!free(i)||S.offs[i].c!==cid))return R(0,'출진할 무장을 확인하세요');if(tr<300)return R(0,'병력이 너무 적어요');if(!spend(f))return R(0,'명령서가 부족해요');const u=deploy(f,cid,offs,tr,form,tgt);return u?R(1,`${nm(offs[0])}대 ${Math.round(tr).toLocaleString()}명이 출진했다.`):R(0,'출진 실패')},
@@ -2220,6 +2225,131 @@ function assignCity(f,cid){const C=S.cities[cid],k=G.SI[cid].i;let n=0;
  fillC('civ');fillC('srh');fillC('pat');fillC('trn');fillC('rep');
  return n}
 function aiAssign(f){facCities(f).forEach(cid=>assignCity(f,cid))}
+/* ══ 군신 AI ══
+   모든 무장이 정세를 스스로 판단해 군주에게 진언하고, 성향에 따라 자기 몫을 요구한다.
+   판단의 정확도는 지력에 비례한다 (지력 100이면 정확, 50이면 ±50% 가까이 틀린다). */
+const IQ=i=>st(i,2);
+const noiseOf=v=>Math.max(0,100-v)/100;
+const judge=(iq,v)=>v*Math.exp((rnd()*2-1)*noiseOf(iq)*.9);
+const kn=v=>v>=10000?(v/10000).toFixed(v>=100000?0:1)+'만':Math.round(v).toLocaleString();
+const josa=(w,a,b)=>{const c=w.charCodeAt(w.length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
+/* 세력의 두뇌: 군주와 가장 뛰어난 참모의 지력 */
+function brain(f){const F=S.facs[f];let b=st(F.ruler,2);facOffs(f).forEach(i=>{if(i!==F.ruler)b=Math.max(b,st(i,2)*.85+st(F.ruler,2)*.15)});return b}
+function threatAt(f,cid){const h=G.SI[cid].h;let p=0;S.units.forEach(e=>{if(e.f!==f&&hostile(f,e.f)&&!friendly(f,e.f)&&(hdist(e.h,h)<=4*MS||(e.tgt&&e.tgt.k==='site'&&SITES[e.tgt.v].id===cid)))p+=e.tr});
+ G.SI[cid].adj.forEach(k=>{const C=S.cities[SITES[k].id];const o=C&&C.o;if(o&&o!==f&&hostile(f,o)&&!friendly(f,o))p+=C.tr*.35});return p}
+/* 장수의 질: 가장 뛰어난 두 장수의 통솔·무력 */
+function genQ(l){if(!l.length)return .6;const v=l.map(i=>st(i,0)*.6+st(i,1)*.4).sort((a,b)=>b-a);return clamp(((v[0]||50)*.65+(v[1]||v[0]*.7)*.35)/72,.6,1.4)}
+function cityDefense(cid){const T=S.cities[cid],h=G.SI[cid].h,o=T.o;const near=o?S.units.filter(e=>e.f===o&&hdist(e.h,h)<=6*MS).reduce((a,e)=>a+e.tr,0):0;return (T.tr+T.dur*.5+near)*(o?genQ(cityOffs(cid,o)):.7)+(o?cityOffs(cid,o).length*600:500)}
+function availOf(f,cid){const C=S.cities[cid];if(!cityOffs(cid,f).some(i=>!S.offs[i].u))return 0;return Math.max(0,C.tr-Math.max(2500,threatAt(f,cid)*.8))}
+/* 공격 후보 (iq를 주면 그 지력만큼 틀리게 판단) */
+function atkOptions(f,iq){const out=[];const mine=facCities(f);const av={};mine.forEach(c=>av[c]=availOf(f,c));const seen=new Set();
+ mine.forEach(cid=>{if(av[cid]<4000)return;G.SI[cid].adj.forEach(k=>{const tid=SITES[k].id,T=S.cities[tid];if(!T||seen.has(tid))return;const o=T.o;if(o===f||(o&&(truce(f,o)||friendly(f,o))))return;seen.add(tid);
+  const from=mine.filter(c=>av[c]>=4000&&G.SI[c].adj.includes(k)).sort((a,b)=>av[b]-av[a]).slice(0,2);const tot=from.reduce((a,c)=>a+av[c]*genQ(cityOffs(c,f).filter(x=>!S.offs[x].u)),0);
+  const def=cityDefense(tid),est=iq==null?def:judge(iq,def);const em=o?1:1.5;
+  const val=T.pop/1e5+SITES[k].t*2+(o?0:2)+(o&&facCities(o).length<=2?3:0)+(o&&S.facs[o].cap===tid?2:0);
+  const r=tot/est*em;out.push({tid,k,from,tot,def,est,o,r,rT:tot/def*em,val,score:r>1.2?val*Math.min(r,3):0})})});
+ return out.sort((a,b)=>b.score-a.score)}
+function launchAttack(f,op,lead){const out=[];op.from.forEach((cid,ci)=>{const avail=availOf(f,cid);let offs=cityOffs(cid,f).filter(i=>!S.offs[i].u);if(!offs.length||avail<3000)return;
+  let tgt={k:'site',v:op.k};const probe={f,o:[offs[0]]};const goals=ring(SITES[op.k].h).filter(h=>G.land[h]&&G.siteAt[h]<0);
+  if(!findPath(probe,G.SI[cid].h,goals)){const p=findPath(probe,G.SI[cid].h,goals,{ip:true});if(!p)return;const ph=p.find(h=>G.siteAt[h]>=0&&SITES[G.siteAt[h]].k==='pass');if(ph!=null)tgt={k:'site',v:G.siteAt[ph]}}
+  const n=ci===0?clamp(Math.floor(avail/6000),1,Math.min(3,Math.ceil(offs.length/2))):1;let pool=offs.slice().sort((a,b)=>st(b,0)-st(a,0));
+  for(let j=0;j<n&&pool.length;j++){let sq=aiSquad(pool);if(j===0&&ci===0&&lead!=null&&pool.includes(lead)&&!sq.includes(lead))sq=[lead,...sq.slice(0,2)];else if(j===0&&ci===0&&lead!=null&&sq.includes(lead))sq=[lead,...sq.filter(x=>x!==lead)];
+   pool=pool.filter(x=>!sq.includes(x));const T=SITES[tgt.v];const form=T.k==='pass'||(S.cities[T.id]&&S.cities[T.id].dur>4000&&j===n-1&&n>1)?'충차':rnd()<.3?'학익':'봉시';
+   const u=deploy(f,cid,sq,(ci===0?avail:avail*.7)/n,form,tgt);if(u)out.push(u)}});return out}
+
+/* ── 진언·요구 만들기: 무장 i가 세력 f의 정세를 보고 할 말 ── */
+const CG={
+ atk(f,i){if(S.offs[i].u)return null;const ops=atkOptions(f,IQ(i)).filter(o=>o.r>1.25);if(!ops.length)return null;const op=ops[0];const T=G.SI[op.tid].n,fr=op.from.map(c=>G.SI[c].n).join('·');
+  const conf=clamp(Math.round(30+(op.r-1)*45),5,95),q=clamp((op.rT-1)/1.4,0,1);const v=IQ(i);
+  const line=v>=85?`${josa(T,'의','의')} 수비는 병력 ${kn(S.cities[op.tid].tr)}에 성벽 ${kn(S.cities[op.tid].dur)} 정도입니다. ${fr}에서 ${kn(op.tot)}을 움직이면 ${conf}% 이상 승산이 있습니다.${op.o?'':' 주인 없는 땅이니 먼저 차지하는 쪽이 임자입니다.'}`
+   :v>=65?`${josa(T,'의','의')} 수비가 허술해 보입니다. ${fr}의 병력이면 충분히 칠 만합니다.`:`${T} 놈들 따위는 단숨에 짓밟을 수 있습니다! 어서 진격 명령을 내려 주십시오!`;
+  return{ck:'atk',t:`${T} 공략`,line,conf,q,opts:['채택 — 출진한다','기각'],data:{tid:op.tid,from:op.from}}},
+ war(f,i){if(S.offs[i].u||st(i,1)<78||ROS[i].pe==='실리')return null;const ops=atkOptions(f,IQ(i)).filter(o=>o.r>1.1&&o.from.includes(S.offs[i].c));if(!ops.length)return null;const op=ops[0];const T=G.SI[op.tid].n;
+  return{ck:'war',req:1,t:'출진 자청',line:ROS[i].pe==='야망'?`소장에게 군사를 맡겨 주십시오. ${josa(T,'을','를')} 떨어뜨려 이름을 천하에 떨치겠습니다!`:`주공의 은혜에 보답할 때입니다. 제가 앞장서 ${josa(T,'을','를')} 치겠습니다!`,conf:clamp(Math.round(30+(op.r-1)*45),5,95),q:clamp((op.rT-1)/1.4,0,1),opts:['허락한다 — 선봉으로 출진','허락하지 않는다'],data:{tid:op.tid,from:op.from}}},
+ def(f,i){let best=null;facCities(f).forEach(c=>{const th=judge(IQ(i),threatAt(f,c)),C=S.cities[c];const need=th*1.1-C.tr;if(need>2000&&(!best||need>best.need))best={c,need,th}});if(!best)return null;
+  const src=G.SI[best.c].adj.map(k=>SITES[k].id).filter(x=>S.cities[x]&&S.cities[x].o===f&&x!==best.c).map(x=>({x,sp:S.cities[x].tr-threatAt(f,x)*1.1-3000})).filter(o=>o.sp>2000).sort((a,b)=>b.sp-a.sp)[0];if(!src)return null;
+  const n=Math.round(Math.min(src.sp,best.need));const A=G.SI[best.c].n,B=G.SI[src.x].n;const real=threatAt(f,best.c);
+  const line=IQ(i)>=80?`${A} 쪽으로 적 병력 약 ${kn(best.th)}이 모이고 있습니다. ${A}의 수비 ${kn(S.cities[best.c].tr)}으로는 버티기 어렵습니다. ${B}에서 ${kn(n)}을 돌려 막으소서.`:`${josa(A,'이','가')} 위태로워 보입니다! ${B}의 병력을 보내야 합니다.`;
+  return{ck:'def',t:`${A} 방비`,line,conf:null,q:clamp(real*1.1/Math.max(1,S.cities[best.c].tr)-.6,0,1),opts:[`채택 — ${B}→${A} ${kn(n)} 수송`,'기각'],data:{from:src.x,to:best.c,n}}},
+ dip(f,i){if(!canAct(i))return null;const F=S.facs[f];const nb=new Set();facCities(f).forEach(c=>G.SI[c].adj.forEach(k=>{const C=S.cities[SITES[k].id];if(C&&C.o&&C.o!==f)nb.add(C.o)}));
+  const enemies=[...nb].filter(g=>hostile(f,g)&&!friendly(f,g));if(!enemies.length)return null;const main=enemies.sort((a,b)=>power(b)-power(a))[0];
+  const smart=IQ(i)>=75;let cands=S.fl.filter(g=>g!==f&&g!==main&&S.facs[g].alive&&!ally(f,g));
+  /* 지혜로운 자는 원교근공: 우리와 맞닿지 않고 주적과 맞닿은 세력 */
+  const bordersMain=g=>facCities(g).some(c=>G.SI[c].adj.some(k=>S.cities[SITES[k].id]&&S.cities[SITES[k].id].o===main));
+  if(smart)cands=cands.filter(g=>bordersMain(g)&&!nb.has(g));if(!cands.length)return null;const g=smart?cands.sort((a,b)=>power(b)-power(a))[0]:pick(cands);const rel=F.rel[g]??50;const kind=rel>=55?'ally':rel>=40?'truce':'gift';
+  const E=facName(main),Gn=facName(g);const line=smart?`${E}군이 가장 큰 위협입니다. 멀리 있는 ${Gn}군과 손을 잡아 ${E}군을 양쪽에서 조이소서. 먼 나라와 사귀고 가까운 나라를 치는 것이 병법입니다. 제가 사자로 가겠습니다.`:`${Gn}군과 사이좋게 지내는 편이 좋겠습니다. 제가 다녀오겠습니다.`;
+  return{ck:'dip',t:`${Gn}군과의 외교`,line,conf:null,q:smart?.85:.45,opts:[kind==='ally'?'채택 — 동맹 제안':kind==='truce'?'채택 — 정전 제안':'채택 — 금 500 선물','기각'],data:{g,kind}}},
+ dom(f,i){if(st(i,3)<55)return null;const F=S.facs[f];const I=income(f);const months=F.food/Math.max(1,I.use-I.fd/3+1);
+  if(I.use>I.fd/3&&F.food<I.use*4&&F.gold>1500){const b=Math.round(Math.min(F.gold-1000,(I.use*5-F.food)/8));if(b>200)return{ck:'food',t:'병량 비축',line:`병량이 ${Math.max(1,Math.round(F.food/Math.max(1,I.use)))}달 치밖에 남지 않았습니다. 지금 금 ${kn(b)}으로 병량을 사 두셔야 합니다.`,conf:null,q:.9,opts:[`채택 — 금 ${kn(b)}로 병량 구매`,'기각'],data:{b}}}
+  const cs=facCities(f).map(c=>({c,o:S.cities[c].ord,empty:CJOBK.filter(k=>S.cities[c][k]==null).length,idle:cityOffs(c,f).filter(x=>!S.offs[x].job&&!S.offs[x].u).length})).filter(x=>x.idle&&(x.o<50||x.empty>=2)).sort((a,b)=>a.o-b.o);if(!cs.length)return null;const x=cs[0],A=G.SI[x.c].n;
+  return{ck:'jobs',t:`${A} 내정`,line:x.o<50?`${A}의 치안이 ${Math.round(x.o)}까지 떨어졌습니다. 놀고 있는 무장 ${x.idle}명에게 순찰과 민정을 맡기소서.`:`${A}에 비어 있는 담당이 ${x.empty}자리입니다. 노는 무장에게 일을 맡기소서.`,conf:null,q:.8,opts:['채택 — 빈 담당 자동 배치','기각'],data:{c:x.c}}},
+ tal(f,i){if(!canAct(i))return null;const near=new Set();facCities(f).forEach(c=>{near.add(c);G.SI[c].adj.forEach(k=>near.add(SITES[k].id))});
+  const fam=ROS[i].fam;const pool=S.offs.map((o,j)=>j).filter(j=>S.offs[j].st==='ronin'&&near.has(S.offs[j].c)&&(S.offs[j].found||rnd()*100<st(i,2)*.4+st(i,4)*.3||ROS[j].fam===fam));if(!pool.length)return null;
+  const j=pool.sort((a,b)=>ROS[b].s0.reduce((x,y)=>x+y)-ROS[a].s0.reduce((x,y)=>x+y))[0];const kin=ROS[j].fam===fam&&fam!==ROS[i].n;const C=G.SI[S.offs[j].c].n;const best=STATK[ROS[j].s0.indexOf(Math.max(...ROS[j].s0))];
+  return{ck:'tal',t:`인재 천거 — ${nm(j)}`,line:kin?`제 일족인 ${josa(nm(j),'이','가')} ${C}에 있습니다. 제가 가서 데려오겠습니다.`:`${C}에 ${josa(nm(j),'이라는','라는')} 인재가 있습니다. ${best}이 뛰어나다고 들었습니다. 제가 가서 설득해 보겠습니다.`,conf:null,q:.9,opts:['채택 — 등용하러 보낸다','기각'],data:{j}}},
+ plot(f,i){if(IQ(i)<72||!canAct(i)||S.facs[f].gold<300)return null;const nb=new Set();facCities(f).forEach(c=>G.SI[c].adj.forEach(k=>{const C=S.cities[SITES[k].id];if(C&&C.o&&C.o!==f&&hostile(f,C.o))nb.add(C.o)}));if(!nb.size)return null;
+  const tg=[...nb].flatMap(g=>facOffs(g).filter(j=>j!==S.facs[g].ruler&&!bonded(j,g)));if(!tg.length)return null;const per=tg.map(j=>({j,l:judge(IQ(i),S.offs[j].loy)})).sort((a,b)=>a.l-b.l)[0];if(per.l>70)return null;const j=per.j;
+  return{ck:'plot',t:`${nm(j)} 이간`,line:IQ(i)>=88?`${facName(S.offs[j].f)}군의 ${josa(nm(j),'은','는')} 충성이 ${Math.round(per.l)} 남짓으로 주군과 틈이 벌어져 있습니다. 이간하면 쉽게 흔들 수 있습니다.`:`${facName(S.offs[j].f)}군의 ${josa(nm(j),'이','가')} 불만을 품고 있다고 들었습니다. 이간해 볼 만합니다.`,conf:null,q:clamp((70-S.offs[j].loy)/40,0,1),opts:['채택 — 이간 (금 100)','기각'],data:{j}}},
+ warn(f,i){if(IQ(i)<60)return null;const F=S.facs[f];const cs=facOffs(f).filter(j=>j!==i&&j!==F.ruler&&!bonded(j,f));if(!cs.length)return null;const per=cs.map(j=>({j,l:judge(IQ(i),S.offs[j].loy)})).sort((a,b)=>a.l-b.l)[0];if(per.l>55)return null;const j=per.j;
+  return{ck:'warn',t:`${nm(j)}에 대한 간언`,line:`${josa(nm(j),'의','의')} 거동이 수상합니다. 다른 마음을 품었을지 모릅니다.${IQ(i)>=85?` 충성이 ${Math.round(per.l)} 정도로 보입니다.`:''} 상을 내려 마음을 붙잡으소서.`,conf:null,q:clamp((60-S.offs[j].loy)/30,0,1),opts:[`채택 — ${nm(j)}에게 포상 (금 200)`,'기각'],data:{j}}},
+ rew(f,i){const o=S.offs[i];if(ROS[i].pe!=='실리'||o.loy>85||S.facs[f].gold<400)return null;const g=Math.round(clamp(100+(st(i,0)+st(i,1)+st(i,2)+st(i,3))/2,150,400)/50)*50;
+  return{ck:'rew',req:1,t:'포상 요구',line:`그동안 세운 공에 비해 받은 것이 적습니다. 금 ${g}을 내려 주신다면 더욱 힘쓰겠습니다.`,conf:null,q:.5,opts:[`준다 (금 ${g})`,'거절한다'],data:{g}}},
+ gov(f,i){const o=S.offs[i];if(ROS[i].pe!=='야망'||o.u||!o.c||S.cities[o.c].o!==f)return null;const C=S.cities[o.c];const g=gov(o.c);if(g===i||(g>=0&&ROS[g].s0.reduce((a,b)=>a+b)>=ROS[i].s0.reduce((a,b)=>a+b))||S.facs[f].ruler===g)return null;const A=G.SI[o.c].n;
+  return{ck:'gov',req:1,t:'태수 자리 요구',line:`${josa(A,'을','를')} 제게 맡겨 주십시오. 지금 태수보다 제가 훨씬 잘 다스릴 수 있습니다.`,conf:null,q:.5,opts:[`${A} 태수로 임명한다`,'거절한다'],data:{c:o.c}}}};
+const CG_ADV=['def','atk','dip','dom','tal','plot','warn'],CG_REQ=['war','rew','gov'];
+/* 한 무장이 할 말을 고른다: 지력 높은 자는 계책을, 무장은 출진을, 성향대로 요구를 */
+const OPEN={의리:['주공, 아뢰옵니다. ','충심으로 말씀드립니다. '],실리:['득실을 따져 보면, ','냉정히 말씀드리자면, '],야망:['지금이 때입니다. ','기회를 놓치지 마십시오. ']};
+function speak(f,i,forceAny){const v=IQ(i),pl=st(i,3),wr=st(i,1);let order;
+ if(wr>=80&&wr>v)order=['war','atk','def','tal'];else if(pl>=v-3&&pl>=65)order=['dom','dip','tal','def','warn','atk'];else if(v>=75)order=['atk','plot','def','dip','warn','tal','dom'];else order=['atk','def','tal','dom'];
+ order=(rnd()<.3&&!forceAny?CG_REQ.concat(order):order.concat(CG_REQ));order=[...new Set(order)];
+ const ps=[];for(const k of order){const p=CG[k](f,i);if(p){p.i=i;ps.push(p);if(ps.length>=3)break}}if(!ps.length)return null;
+ let p=ps.find(x=>x.ck==='def'&&x.q>.6);if(!p){const w=[1,.6,.4];let r=rnd()*ps.reduce((a,_,k)=>a+w[k],0);p=ps[0];for(let k=0;k<ps.length;k++){r-=w[k];if(r<=0){p=ps[k];break}}}
+ if(!p.req&&v>=50&&rnd()<.5)p.line=pick(OPEN[ROS[i].pe]||OPEN.의리)+p.line;return p}
+/* 매달: 몇몇 무장이 입을 연다 */
+function council(f){const F=S.facs[f];if(!F||!F.alive)return;const isP=f===S.player;const lim=isP?(S.opt.council??1):2;if(!lim)return;
+ const cand=facOffs(f).filter(i=>i!==F.ruler&&!S.offs[i].u&&S.offs[i].st==='free').sort(()=>rnd()-.5).filter(i=>rnd()<.18+IQ(i)/400);let n=0;
+ for(const i of cand){if(n>=lim)break;const p=speak(f,i);if(!p)continue;n++;
+  if(isP){S.props.push(Object.assign({k:'council'},p));continue}
+  /* AI 군주의 결단: 군주의 지력만큼 진언의 진짜 가치를 꿰뚫어 본다 */
+  const R=F.ruler,rq=p.req?(.45+(st(R,4)-60)/200+(ROS[i].pe==='야망'?-.1:0)):p.q+(rnd()-.5)*noiseOf(IQ(R))*1.4+(IQ(i)-60)/250;
+  const yes=p.req?rnd()<rq:rq>.5;councilDo(f,p,yes?0:1,true);
+  if(!yes&&!p.req&&p.q>.75&&IQ(i)>=85&&rnd()<.5)log(`${facName(f)}: ${josa(nm(R),'이','가')} ${nm(i)}의 진언(${p.t})을 물리쳤다.`,null,'')}}
+/* 진언 처리. k=0 채택, 그 외 기각 */
+function councilDo(f,p,k,ai){const i=p.i,o=S.offs[i],F=S.facs[f],d=p.data||{};if(!o||o.f!==f||o.st!=='free')return'';
+ const loyUp=v=>{o.loy=clamp(o.loy+v,0,100)};
+ if(k!==0){ /* 기각·거절: 성향에 따라 서운함 */
+  const hurt=p.req?({의리:-2,실리:-7,야망:-10}[ROS[i].pe]||-5):(IQ(i)>=85?-3:ROS[i].pe==='야망'?-2:-1);loyUp(hurt);return`${josa(nm(i),'은','는')} 물러갔다.${hurt<=-5?' 표정이 어둡다.':''}`}
+ loyUp(p.req?({의리:8,실리:12,야망:15}[ROS[i].pe]||10):3);
+ const ck=p.ck;
+ if(ck==='atk'||ck==='war'){const op=atkOptions(f).find(x=>x.tid===d.tid);if(!op||S.cities[d.tid].o===f)return'이미 상황이 바뀌었다.';if(ai&&(F.cd||0)>S.T)return'';const us=launchAttack(f,op,ck==='war'?i:null);if(us.length){F.cd=S.T+(ai?Math.round(5/Math.max(.25,F.aggr)):3);return`${G.SI[d.tid].n} 공략군 ${us.length}부대가 출진했다.`}return'출진할 병력이 모자라 계획을 미뤘다.'}
+ if(ck==='def'){const A=S.cities[d.from],B=S.cities[d.to];if(A.o!==f||B.o!==f)return'이미 상황이 바뀌었다.';const n=Math.min(d.n,A.tr-2000);if(n<500)return'보낼 병력이 없다.';A.tr-=n;B.mor=(B.mor*B.tr+A.mor*n)/(B.tr+n);B.tr+=n;return`${G.SI[d.from].n}에서 ${G.SI[d.to].n}로 병력 ${kn(n)}을 보냈다.`}
+ if(ck==='dip'){if(d.kind==='gift'){const r=C_.diplo(f,'gift',i,d.g,500);return r.msg}const r=C_.diplo(f,d.kind,i,d.g);return r.msg}
+ if(ck==='food'){const b=Math.min(d.b,F.gold-500);if(b<100)return'금이 모자란다.';F.gold-=b;F.food+=b*8;return`병량 ${kn(b*8)}을 사들였다.`}
+ if(ck==='jobs'){return C_.autoJobs(f,d.c).msg}
+ if(ck==='tal'){const t=S.offs[d.j];if(t.st!=='ronin')return'이미 다른 곳으로 떠났다.';t.found=true;return C_.recruit(f,i,d.j).msg}
+ if(ck==='plot'){const t=S.offs[d.j];if(!t.f||t.st!=='free')return'상황이 바뀌었다.';return C_.plot(f,'discord',i,d.j).msg}
+ if(ck==='warn'){if(F.gold<200)return'금이 모자란다.';F.gold-=200;const t=S.offs[d.j];t.loy=Math.min(100,t.loy+({의리:8,실리:18,야망:12}[ROS[d.j].pe]||12));return`${nm(d.j)}에게 상을 내렸다 (충성 ${t.loy}).`}
+ if(ck==='rew'){if(F.gold<d.g)return'금이 모자란다.';F.gold-=d.g;return`${nm(i)}에게 금 ${d.g}을 내렸다 (충성 ${o.loy}).`}
+ if(ck==='gov'){const C=S.cities[d.c];if(C.o!==f||o.c!==d.c)return'상황이 바뀌었다.';C.gv=i;return`${josa(nm(i),'을','를')} ${G.SI[d.c].n} 태수로 임명했다.`}
+ return''}
+/* AI 군주: 앞뒤 전선을 정리한다 (정전·원교근공) */
+function aiDiplomacy(f){const F=S.facs[f];if(rnd()>.3)return;const nb=new Set();facCities(f).forEach(c=>G.SI[c].adj.forEach(k=>{const C=S.cities[SITES[k].id];if(C&&C.o&&C.o!==f)nb.add(C.o)}));
+ const en=[...nb].filter(g=>hostile(f,g)&&!friendly(f,g)&&S.facs[g].alive);const smart=brain(f);
+ if(en.length>=2){const strong=en.sort((a,b)=>power(b)-power(a))[0];if(strong!==S.player&&!truce(f,strong)){const G2=S.facs[strong];const rel=G2.rel[f]??50;const theirFronts=[...new Set(facCities(strong).flatMap(c=>G.SI[c].adj.map(k=>S.cities[SITES[k].id]&&S.cities[SITES[k].id].o)))].filter(x=>x&&x!==strong&&hostile(strong,x)).length;
+   if(rnd()*100<25+(rel-50)*.8+(theirFronts>=2?15:0)+(smart-70)*.5){F.pact[strong]={t:'truce',u:S.T+18};G2.pact[f]={t:'truce',u:S.T+18};F.rel[strong]=G2.rel[f]=Math.max(rel,55)}}
+  else if(strong===S.player&&!truce(f,strong)&&rnd()<.15&&!S.props.some(p=>p.f===f))S.props.push({k:'truce',f,t:'정전 제안',d:`${facName(f)}군이 6개월 정전을 청해 왔다. 다른 전선에 힘을 모으려는 듯하다.`})}
+ if(smart>=78&&en.length){const main=en.sort((a,b)=>power(b)-power(a))[0];const c=S.fl.find(g=>g!==f&&g!==main&&g!==S.player&&S.facs[g].alive&&!nb.has(g)&&!ally(f,g)&&(S.facs[g].rel[f]??50)>=50&&facCities(g).some(x=>G.SI[x].adj.some(k=>S.cities[SITES[k].id]&&S.cities[SITES[k].id].o===main)));
+  if(c&&rnd()<.25){F.pact[c]={t:'ally',u:S.T+36};S.facs[c].pact[f]={t:'ally',u:S.T+36};F.rel[c]=S.facs[c].rel[f]=70}}}
+/* 합종: 한 세력이 너무 커지면 나머지가 손을 잡는다 */
+function aiCoalition(f){const al=S.fl.filter(g=>S.facs[g].alive);if(al.length<3)return;const pw=al.map(g=>[g,power(g)+facCities(g).length*8000]).sort((a,b)=>b[1]-a[1]);const[h,hp]=pw[0];const tot=pw.reduce((a,x)=>a+x[1],0);if(h===f||hp<tot*.33)return;
+ const F=S.facs[f];F.rel[h]=Math.max(0,(F.rel[h]??50)-2);if(F.pact[h]&&F.pact[h].t==='ally'&&rnd()<.2){delete F.pact[h];delete S.facs[h].pact[f]}
+ const touchH=g=>facCities(g).some(c=>G.SI[c].adj.some(k=>S.cities[SITES[k].id]&&S.cities[SITES[k].id].o===h));if(!touchH(f))return;
+ const mate=al.find(g=>g!==f&&g!==h&&g!==S.player&&touchH(g)&&!ally(f,g));if(mate&&rnd()<.3){F.pact[mate]={t:'ally',u:S.T+36};S.facs[mate].pact[f]={t:'ally',u:S.T+36};F.rel[mate]=S.facs[mate].rel[f]=Math.max(70,F.rel[mate]??50)}}
+/* AI 군주: 후방 병력을 전선으로 */
+function aiFront(f){const cs=facCities(f);const th={};cs.forEach(c=>th[c]=threatAt(f,c));
+ cs.forEach(c=>{const C=S.cities[c];const front=G.SI[c].adj.some(k=>{const T=S.cities[SITES[k].id];return T&&T.o!==f&&!(T.o&&ally(f,T.o))});if(front||C.tr<7000)return;
+  const dst=G.SI[c].adj.map(k=>SITES[k].id).filter(x=>S.cities[x]&&S.cities[x].o===f).sort((a,b)=>th[b]-th[a])[0];if(!dst||!th[dst])return;const n=Math.round((C.tr-4000)*.35);if(n<1000)return;C.tr-=n;S.cities[dst].tr+=n})}
+
 function aiTurn(f){
  const F=S.facs[f];if(!F.alive)return;
  if(S.T%3===0)aiAssign(f);
@@ -2236,6 +2366,7 @@ function aiTurn(f){
  if(S.x===0){const I=income(f);const need=I.use*3;if(F.food<need&&F.gold>1500){const b=Math.min(F.gold-1000,(need-F.food)/8);F.gold-=b;F.food+=b*8}
   if(F.gold>4000){let bud=(F.gold-3000)*.5;facCities(f).sort((a,b)=>S.cities[a].tr-S.cities[b].tr).forEach(id=>{const C=S.cities[id];const k=G.SI[id].i;const room=capTr(k)-C.tr;if(room<=0||bud<=0)return;const n=Math.min(room,bud/.2,C.pop*.01);C.tr+=n;C.pop-=Math.round(n*.3);bud-=n*.2;F.gold-=n*.2})}
   facOffs(f).forEach(i=>{if(S.offs[i].loy<55&&F.gold>800&&rnd()<.6){S.offs[i].loy+=({의리:6,실리:15,야망:10}[ROS[i].pe]||10);F.gold-=100}})}
+ if(S.x===0){aiFront(f);aiDiplomacy(f);aiCoalition(f);council(f)}
  /* 포로 */
  aiCaptives(f);
  /* 재야 등용 */
@@ -2246,7 +2377,8 @@ function aiTurn(f){
   else if(u.tgt.k==='hex'&&u.h===u.tgt.v){u.tgt={k:'ret'};u.path=null}
   else if(u.tgt.k==='site'){const o=siteO(SITES[u.tgt.v]);if(o&&friendly(o,f)){u.tgt={k:'ret'};u.path=null}else if(o&&truce(f,o)){u.tgt={k:'ret'};u.path=null}}
   else if(u.tgt.k==='unit'&&!unitById(u.tgt.v)){u.tgt={k:'ret'};u.path=null}
-  if(u.idle>8&&u.tgt.k!=='ret'){u.tgt={k:'ret'};u.path=null}});
+  if(u.idle>8&&u.tgt.k!=='ret'){u.tgt={k:'ret'};u.path=null}
+  if(u.tgt.k!=='ret'){const near=enemiesNear(u,3).reduce((s,x)=>s+x.tr,0);const TS=u.tgt.k==='site'?S.cities[SITES[u.tgt.v].id]:null;const almost=TS&&TS.dur<TS.dmax*.25;if(near>u.tr*2.2&&u.mor<75&&!almost){u.tgt={k:'ret'};u.path=null}}});
  const cities=facCities(f);
  /* 방어 */
  cities.forEach(cid=>{const C=S.cities[cid],h=G.SI[cid].h;if((C.dcd||0)>S.T)return;const th=S.units.filter(e=>e.f!==f&&hostile(f,e.f)&&!friendly(f,e.f)&&(hdist(e.h,h)<=2*MS||(hdist(e.h,h)<=5*MS&&e.tgt&&e.tgt.k==='site'&&SITES[e.tgt.v].id===cid)));if(!th.length)return;
@@ -2255,23 +2387,11 @@ function aiTurn(f){
  /* 공격 */
  const maxU=Math.min(10,2+Math.floor(cities.length*.7));
  const waves=1+Math.floor(cities.length/9);const usedC=new Set();
- for(let wv=0;wv<waves;wv++){if((F.cd||0)>S.T||!(mine.length<maxU&&rnd()<.55*F.aggr))break;
-  let best=null;
-  cities.forEach(cid=>{if(usedC.has(cid))return;const C=S.cities[cid];const offs=cityOffs(cid,f);if(!offs.length||C.tr<5000)return;const avail=C.tr*.75;
-   G.SI[cid].adj.forEach(k=>{const T=S.cities[SITES[k].id];const o=T.o;if(o===f||(o&&(truce(f,o)||friendly(f,o))))return;
-    const near=S.units.filter(e=>e.f===o&&hdist(e.h,SITES[k].h)<=6*MS).reduce((a,e)=>a+e.tr,0);
-    const def=T.tr+T.dur*.5+near+(o?0:500);let ratio=avail/def;if(!o)ratio*=1.6;if(o===S.player)ratio*=.9+S.T/400;
-    if(F.rel[o]>70)ratio*=.6;
-    if(ratio>1.15/F.aggr&&(!best||ratio>best.r))best={r:ratio,cid,k,avail}});
-  });
-  if(best){const offs=cityOffs(best.cid,f);const n=clamp(Math.floor(best.avail/5000),1,Math.min(3,Math.ceil(offs.length/2)));
-   let tgt={k:'site',v:best.k};
-   const probe={f,o:[offs[0]]};const goals=ring(SITES[best.k].h).filter(h=>G.land[h]&&G.siteAt[h]<0);
-   if(!findPath(probe,G.SI[best.cid].h,goals)){const p=findPath(probe,G.SI[best.cid].h,goals,{ip:true});if(p){const ph=p.find(h=>G.siteAt[h]>=0&&SITES[G.siteAt[h]].k==='pass');if(ph!=null)tgt={k:'site',v:G.siteAt[ph]}}}
-   let pool=offs.slice().sort((a,b)=>st(b,0)-st(a,0));
-   usedC.add(best.cid);F.cd=S.T+Math.round(5/Math.max(.25,F.aggr))+(wv>0?0:0);for(let j=0;j<n&&pool.length;j++){const sq=aiSquad(pool);pool=pool.filter(x=>!sq.includes(x));const T=SITES[tgt.v];const form=T.k==='pass'||(S.cities[T.id]&&S.cities[T.id].dur>4000&&j===n-1&&n>1)?'충차':rnd()<.3?'학익':'봉시';const nu=deploy(f,best.cid,sq,best.avail/n,form,tgt);if(nu)mine.push(nu)}
-  }
- }
+ const bq=brain(f);
+ const big=Math.max(.4,1-Math.max(0,cities.length-10)*.035);
+ for(let wv=0;wv<waves;wv++){if((F.cd||0)>S.T||!(mine.length<maxU&&rnd()<.45*F.aggr*big))break;
+  const ops=atkOptions(f,bq).filter(o=>!o.from.some(c=>usedC.has(c))&&!(o.o&&(F.rel[o.o]??50)>70)).map(o=>Object.assign(o,{r2:o.o===S.player?o.r*(.9+S.T/400):o.r})).filter(o=>o.r2>1.35/F.aggr).sort((a,b)=>b.val*Math.min(b.r2,3)-a.val*Math.min(a.r2,3));
+  if(!ops.length)break;const op=ops[0];op.from.forEach(c=>usedC.add(c));F.cd=S.T+Math.round(5/Math.max(.25,F.aggr));launchAttack(f,op).forEach(u=>mine.push(u))}
  /* 땅 넓히기 */
  if(mine.length<maxU&&rnd()<.25+.2*F.aggr){for(const cid of cities){const C=S.cities[cid];const offs=cityOffs(cid,f).filter(i=>!S.offs[i].job);if(!offs.length||C.tr<3500)continue;const k=G.SI[cid].i;
    const tgt=G.dists.find((d,j)=>d.c===k&&!distOwner(j)&&!OCC[d.core]);if(tgt){deploy(f,cid,[offs[0]],Math.min(2500,C.tr*.3),'학익',{k:'hex',v:tgt.core});break}}}
@@ -2294,7 +2414,8 @@ function beginProgress(){S.day=0;S.blog=[];aiAll()}
 function propAnswer(p,yes){const f=p.f;S.props=S.props.filter(x=>x!==p);if(!yes||!S.facs[f]||!S.facs[f].alive)return'';
  if(p.k==='ally'){S.facs[f].pact[S.player]={t:'ally',u:S.T+36};S.facs[S.player].pact[f]={t:'ally',u:S.T+36};log(`${facName(f)}군과 동맹을 맺었다.`,S.player,'good');return'동맹 성립'}
  if(p.k==='submit'){absorb(f,S.player);return'귀순을 받아들였다'}
- if(p.k==='gift'){S.facs[S.player].gold+=500;return'금 500을 받았다'}return''}
+ if(p.k==='gift'){S.facs[S.player].gold+=500;return'금 500을 받았다'}
+ if(p.k==='truce'){S.facs[f].pact[S.player]={t:'truce',u:S.T+18};S.facs[S.player].pact[f]={t:'truce',u:S.T+18};log(`${facName(f)}군과 6개월 정전했다.`,S.player,'good');return'정전 성립'}return''}
 
 /* ── 저장 ── */
 function rle(a){let o=[],p=a[0],n=0;for(let i=0;i<a.length;i++){if(a[i]===p)n++;else{o.push(p,n);p=a[i];n=1}}o.push(p,n);return o}
@@ -2619,8 +2740,9 @@ function offModal(i){
  modal(`<div class="od">${pt(i,84)}<div><h2>${esc(r.n)}</h2><p class="mute" style="margin:2px 0">${esc(status)} · ${esc(loc)}</p><p class="mute" style="margin:0;font-size:13px">${r.b}~${r.d} · ${mine?'충성 '+o.loy+' · ':''}${esc(jobTxt(i))}</p></div></div>
  ${STATK.map((n,k)=>{const v=st(i,k);return`<div class="sb2"><span>${n}</span><div class="bar"><i style="width:${v}%;${v>=90?'background:#ffb35c':''}"></i></div><b class="num ${v>=90?'hi':''}">${v}</b></div>`}).join('')}
  <dl class="kv" style="margin-top:10px">${o.ttl?`<dt>작위</dt><dd><b class="gold">${OFFICE_BY[o.ttl].n}</b></dd>`:''}${(r.fa||r.sw||r.sp)?`<dt>관계</dt><dd>${[r.fa&&'부친 '+esc(r.fa),r.sw&&'의형제 '+esc(r.sw),r.sp&&'배우자 '+esc(r.sp)].filter(Boolean).join(' · ')}</dd>`:''}${o.f&&bonded(i,o.f)&&i!==S.facs[o.f].ruler?'<dt>인연</dt><dd class="good">군주와 깊은 인연 — 충성이 흔들리지 않는다</dd>':''}<dt>성향</dt><dd><span class="pe pe-${r.pe}">${r.pe}</span> <span class="mute">${PERS_INFO[r.pe]}</span></dd><dt>개성</dt><dd>${r.tr?`<b>${r.tr}</b> <span class="mute">${TRAITS[r.tr]}</span>`:'<span class="mute">없음</span>'}</dd><dt>전법</dt><dd><b>${r.tac}</b> <span class="mute">${TACTICS[r.tac]}</span></dd></dl>
- <div class="mb" style="flex-wrap:wrap">${mine&&i!==S.facs[P].ruler?'<button class="btn sm" data-o="reward">포상 (금 100)</button><button class="btn sm" data-o="move">이동</button>':''}${mine&&o.c?'<button class="btn sm" data-o="search">탐색</button>':''}<button class="btn sm ghost" data-o="edit">능력치 편집</button><button class="btn sm ghost" data-close="1">닫기</button></div>`,
+ <div class="mb" style="flex-wrap:wrap">${mine&&i!==S.facs[P].ruler?'<button class="btn sm pri" data-o="consult">의견 묻기</button><button class="btn sm" data-o="reward">포상 (금 100)</button><button class="btn sm" data-o="move">이동</button>':''}${mine&&o.c?'<button class="btn sm" data-o="search">탐색</button>':''}<button class="btn sm ghost" data-o="edit">능력치 편집</button><button class="btn sm ghost" data-close="1">닫기</button></div>`,
  b=>{const a=b.dataset.o;if(!a)return;
+  if(a==='consult'){closeModal();const r=C_.consult(P,i);if(r.msg)toast(r.msg);else setTimeout(props,120)}
   if(a==='reward'){res(C_.reward(P,i));offModal(i)}
   else if(a==='search'){closeModal();res(C_.search(P,i))}
   else if(a==='move'){const cs=facCities(P).filter(c=>c!==o.c);modal(`<h2>어디로 보낼까요</h2>${cs.map(c=>`<button class="row" data-c="${c}"><div class="nmx"><b>${G.SI[c].n}</b><span>무장 ${cityOffs(c,P).length} · 병력 ${man(S.cities[c].tr)}</span></div></button>`).join('')}<div class="mb"><button class="btn ghost" data-close="1">취소</button></div>`,bb=>{if(bb.dataset.c){closeModal();res(C_.move(P,i,bb.dataset.c));if(sheetFn)renderSheet()}})}
@@ -2773,12 +2895,14 @@ function sysSheet(){
   <div class="sec">저장 코드</div><textarea id="code" rows="3" style="width:100%" placeholder="저장 코드를 붙여 넣으세요"></textarea><div style="display:flex;gap:6px;margin-top:6px"><button class="btn sm" data-cp="1">코드 복사</button><button class="btn sm ghost" data-im="1">코드로 불러오기</button></div>
   <div class="sec">능력치 가져오기</div><p class="note" style="margin-top:0">한 줄에 한 명씩 <b>이름 통솔 무력 지력 정치 매력</b> (쉼표·공백·탭 모두 가능). 이름이 같은 무장에게 적용되고, 이후 새 게임에도 계속 쓰여요.</p><textarea id="ovt" rows="4" style="width:100%" placeholder="관우 95 97 75 62 93"></textarea><div style="display:flex;gap:6px;margin-top:6px"><button class="btn sm" data-ov="1">적용</button><button class="btn sm ghost" data-ovr="1">기본값으로</button></div><p class="note">현재 덮어쓴 무장 ${Object.keys(STAT_OV).length}명</p>
   <div class="sec">진행 속도</div><div style="display:flex;gap:6px">${[['0.4','빠름'],['1','보통'],['1.8','느림']].map(([v,n])=>`<button class="chip" data-sp="${v}" aria-pressed="${SPEED==+v}">${n}</button>`).join('')}</div>
+  <div class="sec">신하들의 진언</div><div style="display:flex;gap:6px">${[[0,'끔'],[1,'가끔 (매달 1번)'],[2,'자주 (매달 2번)']].map(([v,n])=>`<button class="chip" data-cn="${v}" aria-pressed="${(S.opt.council??1)===v}">${n}</button>`).join('')}</div><p class="note">무장들이 정세를 보고 계책을 올리거나 자기 몫을 요구해요. 판단의 정확도는 지력에 비례해요. 끄더라도 무장 정보에서 <b>의견 묻기</b>는 할 수 있어요.</p>
   <div class="sec">게임</div><button class="btn ghost" data-quit="1">처음 화면으로</button>`});
  sheetFn.on=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.sv){if(store.set('mk3.slot'+b.dataset.sv,saveText()))toast('저장했어요');else toast('이 브라우저는 저장을 막고 있어요. 저장 코드를 쓰세요');renderSheet()}
   else if(b.dataset.ld){try{startLoaded(deserialize(store.get('mk3.slot'+b.dataset.ld)));closeSheet();toast('불러왔어요')}catch(e){toast(e.message==='old'?'지도 개편 전 저장이라 불러올 수 없어요':'불러오지 못했어요')}}
   else if(b.dataset.cp){const t=saveText(),ta=$('code');const fb=()=>{ta.value=t;ta.select();toast('칸의 코드를 직접 복사해 주세요')};try{navigator.clipboard.writeText(t).then(()=>toast('저장 코드를 복사했어요'),fb)}catch(_){fb()}}
   else if(b.dataset.im){try{startLoaded(deserialize($('code').value.trim()));closeSheet();toast('불러왔어요')}catch(e){toast(e.message==='old'?'지도 개편 전 저장이라 불러올 수 없어요':'올바른 저장 코드가 아니에요')}}
+  else if(b.dataset.cn!=null){S.opt.council=+b.dataset.cn;renderSheet()}
   else if(b.dataset.ov){const n=applyOv($('ovt').value);toast(`${n}명의 능력치를 바꿨어요`);renderSheet()}
   else if(b.dataset.ovr){STAT_OV={};store.del('mk3.ov');S.offs.forEach(o=>o.ov=null);Object.keys(PTC).forEach(k=>delete PTC[k]);toast('기본 능력치로 돌렸어요');renderSheet()}
   else if(b.dataset.sp){SPEED=+b.dataset.sp;store.set('mk3.speed',SPEED);renderSheet()}
@@ -2891,6 +3015,14 @@ function tk(t,k){const el=$('ticker');el.style.pointerEvents='auto';el.onclick=(
 function ticker(l){l.slice(-2).forEach(t=>tk(J(t)))}
 function flash(a,b){const f=$('flash');f.innerHTML=`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`;f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}
 function props(){const p=S.props[0];if(!p)return;
+ if(p.k==='council'){const i=p.i,o=S.offs[i];if(!o||o.f!==S.player||o.st!=='free'){S.props.shift();props();return}
+  const v=st(i,2),tier=v>=90?'신산귀모':v>=80?'지모가 깊다':v>=65?'식견이 있다':v>=50?'평범하다':'단순하다';
+  modal(`<div class="od">${pt(i,64)}<div><p class="mute" style="margin:0;font-size:13px">${p.req?'요구':'진언'} · ${esc(p.t)}</p><h2 style="margin:2px 0">${esc(nm(i))}</h2><p class="mute" style="margin:0;font-size:13px">${peB(i)} · 지력 <b class="${v>=85?'gold':''}">${v}</b> (${tier}) · 충성 ${o.loy}</p></div></div>
+  <blockquote class="say">${esc(p.line)}</blockquote>
+  ${p.conf!=null?`<p class="note" style="margin:6px 0 0">진언자의 판단: 승산 <b>${p.conf}%</b>${v<65?' <span class="bad">— 지력이 낮아 판단이 크게 틀릴 수 있어요</span>':v<80?' — 대략적인 판단이에요':''}</p>`:''}
+  ${p.req?`<p class="note" style="margin:6px 0 0">${ROS[i].pe==='의리'?'의리를 중시하는 인물이라 거절해도 크게 서운해하지 않아요.':ROS[i].pe==='실리'?'이익을 따지는 인물이라 거절하면 충성이 꽤 떨어져요.':'야심가라 거절하면 충성이 크게 떨어져요.'}</p>`:''}
+  <div style="display:grid;gap:8px;margin-top:14px">${p.opts.map((t,k)=>`<button class="btn ${k?'ghost':'pri'}" data-k="${k}" style="text-align:left;justify-content:flex-start">${esc(t)}</button>`).join('')}</div>`,
+  b=>{if(b.dataset.k==null)return;closeModal();const r=C_.councilAnswer(S.player,p,+b.dataset.k);if(r.msg)toast(r.msg);hud();draw();if(sheetFn)renderSheet();setTimeout(props,300)});return}
  if(p.k==='choice'){S.props.shift();modal(`<h2>${esc(p.t)}</h2><p style="line-height:1.65">${esc(p.d)}</p><div style="display:grid;gap:8px;margin-top:14px">${p.o.map((t,k)=>`<button class="btn ${k?'':'pri'}" data-k="${k}" style="text-align:left;justify-content:flex-start">${esc(t)}</button>`).join('')}</div>`,
   b=>{if(b.dataset.k==null)return;closeModal();const r=scenChoice(p.id,+b.dataset.k);toast(r);hud();setTimeout(props,300)});return}
  if(p.k==='cap'){S.props.shift();const j=p.j,t=S.offs[j];if(t.st!=='cap'||t.cap!==S.player){props();return}const back=t.f&&S.facs[t.f]&&S.facs[t.f].alive;const wasR=back&&S.facs[t.f].ruler===j;
