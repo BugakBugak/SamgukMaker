@@ -1420,7 +1420,7 @@ const eraMult=(cid,y)=>{let k=0;ERA_Y.forEach((v,i)=>{if(y>=v)k=i});for(const r 
 const AGGR={조조:1.1,조비:.8,조예:.7,원소:.8,원술:.75,원상:.7,원희:.6,원담:.7,여포:1.1,동탁:.9,이각:.8,손견:1.05,손책:1.1,손권:.8,유비:.9,유선:.75,유표:.35,유기:.4,유종:.3,유장:.3,유언:.4,사섭:.25,공손도:.5,공손강:.4,공손공:.3,장로:.4,장위:.5,마등:.8,마초:1.0,한수:.8,공손찬:.95,유우:.3,도겸:.5,공융:.3,유대:.5,장막:.5,장양:.4,한복:.35,엄백호:.5,왕랑:.4,장연:.6,유요:.6,하진:.7,장각:1.0,맹획:.7};
 
 /* 난이도: AI 모의전(6회 × 6년) 결과 — g 1(매우 쉬움)~5(매우 어려움), surv 생존률, grow 도시 증감 배율 */
-const DIFF={"s184":{"han":{"g":1,"surv":1,"grow":2.52},"yellow":{"g":5,"surv":0.33,"grow":0.31},"liubei":{"g":4,"surv":0.67,"grow":1.33},"liang":{"g":5,"surv":0,"grow":0},"shixie":{"g":1,"surv":1,"grow":2.94}},"s190":{"dong":{"g":4,"surv":0.67,"grow":0.21},"yuan":{"g":1,"surv":0.83,"grow":6.33},"hanfu":{"g":5,"surv":0.33,"grow":0.33},"cao":{"g":5,"surv":0,"grow":0},"yuanshu":{"g":4,"surv":0.67,"grow":2.5},"sunjian":{"g":1,"surv":1,"grow":15},"gongsun":{"g":5,"surv":0.17,"grow":0.17},"liuyu":{"g":5,"surv":0,"grow":0},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":5,"surv":0.33,"grow":0.08},"liuyan":{"g":2,"surv":1,"grow":1.94},"taoqian":{"g":5,"surv":0.33,"grow":0.67},"kongrong":{"g":5,"surv":0.17,"grow":0.17},"liudai":{"g":4,"surv":0.5,"grow":2.17},"zhangmiao":{"g":5,"surv":0.17,"grow":0.17},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":4,"surv":0.5,"grow":0.5},"zhangyang":{"g":5,"surv":0,"grow":0},"shixie":{"g":3,"surv":1,"grow":1},"yanbaihu":{"g":5,"surv":0.17,"grow":0.33},"wanglang":{"g":5,"surv":0.33,"grow":0.5}},"s194":{"cao":{"g":5,"surv":0,"grow":0},"lubu":{"g":5,"surv":0,"grow":0},"liubei":{"g":5,"surv":0.33,"grow":0.44},"yuan":{"g":1,"surv":1,"grow":3.79},"gongsun":{"g":3,"surv":0.83,"grow":1.08},"yuanshu":{"g":5,"surv":0,"grow":0},"sunce":{"g":5,"surv":0,"grow":0},"liuyao":{"g":5,"surv":0,"grow":0},"yanbaihu":{"g":4,"surv":0.5,"grow":0.67},"wanglang":{"g":5,"surv":0,"grow":0},"kongrong":{"g":5,"surv":0,"grow":0},"lijue":{"g":4,"surv":0.83,"grow":0.33},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"zhanglu":{"g":5,"surv":0.17,"grow":0.17},"liuzhang":{"g":2,"surv":1,"grow":1.7},"liubiao":{"g":2,"surv":1,"grow":1.87},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0.33,"grow":0.33},"shixie":{"g":2,"surv":1,"grow":1.28}},"s200":{"cao":{"g":3,"surv":1,"grow":0.97},"yuan":{"g":3,"surv":0.83,"grow":1.13},"liubei":{"g":5,"surv":0,"grow":0},"sunce":{"g":1,"surv":1,"grow":2.1},"liubiao":{"g":4,"surv":0.67,"grow":0.56},"liuzhang":{"g":1,"surv":1,"grow":2.1},"zhanglu":{"g":5,"surv":0,"grow":0},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":4,"surv":0.67,"grow":0.67},"shixie":{"g":3,"surv":1,"grow":1.06}},"s207":{"cao":{"g":2,"surv":1,"grow":1.29},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":4,"surv":0.83,"grow":0.4},"sunquan":{"g":2,"surv":1,"grow":1.5},"liuzhang":{"g":2,"surv":1,"grow":1.57},"zhanglu":{"g":5,"surv":0,"grow":0},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsunkang":{"g":5,"surv":0,"grow":0},"shixie":{"g":3,"surv":1,"grow":1.11}},"s219":{"cao":{"g":3,"surv":1,"grow":0.9},"liubei":{"g":3,"surv":1,"grow":1.17},"sunquan":{"g":2,"surv":1,"grow":1.24},"gongsungong":{"g":5,"surv":0,"grow":0},"menghuo":{"g":5,"surv":0,"grow":0}},"s227":{"wei":{"g":3,"surv":1,"grow":0.83},"shu":{"g":2,"surv":1,"grow":1.88},"wu":{"g":3,"surv":1,"grow":0.91},"gongsungong":{"g":4,"surv":0.67,"grow":0.67}}};
+const DIFF={"s184":{"han":{"g":2,"surv":1,"grow":1.43},"yellow":{"g":2,"surv":1,"grow":1.89},"liubei":{"g":1,"surv":1,"grow":3},"liang":{"g":1,"surv":1,"grow":8.67},"shixie":{"g":2,"surv":1,"grow":1.67}},"s190":{"dong":{"g":2,"surv":1,"grow":1.79},"yuan":{"g":1,"surv":0.83,"grow":5.5},"hanfu":{"g":5,"surv":0.17,"grow":0.67},"cao":{"g":5,"surv":0.17,"grow":0.33},"yuanshu":{"g":1,"surv":1,"grow":2.25},"sunjian":{"g":1,"surv":1,"grow":11.33},"gongsun":{"g":4,"surv":0.67,"grow":1.33},"liuyu":{"g":5,"surv":0,"grow":0},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":4,"surv":0.5,"grow":0.25},"liuyan":{"g":2,"surv":1,"grow":1.42},"taoqian":{"g":4,"surv":0.67,"grow":1.67},"kongrong":{"g":3,"surv":0.83,"grow":1.17},"liudai":{"g":5,"surv":0.33,"grow":0.33},"zhangmiao":{"g":5,"surv":0.17,"grow":0.17},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0,"grow":0},"zhangyang":{"g":5,"surv":0,"grow":0},"shixie":{"g":3,"surv":1,"grow":1},"yanbaihu":{"g":4,"surv":0.5,"grow":0.83},"wanglang":{"g":5,"surv":0.33,"grow":0.33}},"s194":{"cao":{"g":5,"surv":0.33,"grow":0.5},"lubu":{"g":5,"surv":0,"grow":0},"liubei":{"g":4,"surv":0.83,"grow":0.67},"yuan":{"g":1,"surv":1,"grow":2.58},"gongsun":{"g":3,"surv":1,"grow":0.92},"yuanshu":{"g":4,"surv":0.67,"grow":2},"sunce":{"g":5,"surv":0.17,"grow":1},"liuyao":{"g":5,"surv":0,"grow":0},"yanbaihu":{"g":2,"surv":1,"grow":1.67},"wanglang":{"g":4,"surv":0.67,"grow":0.67},"kongrong":{"g":5,"surv":0.33,"grow":0.33},"lijue":{"g":3,"surv":1,"grow":0.78},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0.33,"grow":0.5},"zhanglu":{"g":5,"surv":0.33,"grow":0.5},"liuzhang":{"g":2,"surv":1,"grow":1.57},"liubiao":{"g":2,"surv":1,"grow":1.37},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":5,"surv":0.33,"grow":0.33},"shixie":{"g":3,"surv":1,"grow":1.11}},"s200":{"cao":{"g":2,"surv":1,"grow":1.25},"yuan":{"g":3,"surv":1,"grow":1.13},"liubei":{"g":5,"surv":0,"grow":0},"sunce":{"g":2,"surv":1,"grow":1.73},"liubiao":{"g":4,"surv":1,"grow":0.67},"liuzhang":{"g":2,"surv":1,"grow":1.53},"zhanglu":{"g":5,"surv":0.17,"grow":0.17},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":4,"surv":0.67,"grow":0.67},"shixie":{"g":3,"surv":1,"grow":1.11}},"s207":{"cao":{"g":3,"surv":1,"grow":1.18},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":3,"surv":0.83,"grow":0.74},"sunquan":{"g":2,"surv":1,"grow":1.42},"liuzhang":{"g":2,"surv":1,"grow":1.4},"zhanglu":{"g":5,"surv":0,"grow":0},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsunkang":{"g":3,"surv":0.83,"grow":0.83},"shixie":{"g":3,"surv":1,"grow":1.11}},"s219":{"cao":{"g":3,"surv":1,"grow":0.9},"liubei":{"g":3,"surv":1,"grow":1.13},"sunquan":{"g":2,"surv":1,"grow":1.21},"gongsungong":{"g":5,"surv":0.17,"grow":0.17},"menghuo":{"g":5,"surv":0,"grow":0}},"s227":{"wei":{"g":3,"surv":1,"grow":0.84},"shu":{"g":2,"surv":1,"grow":1.29},"wu":{"g":3,"surv":1,"grow":1.13},"gongsungong":{"g":3,"surv":0.83,"grow":0.83}}};
 /* 성향: 의리·실리·야망 (연의 속 행보 기준 지정, 나머지는 능력치로 추정) */
 const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘어가지 않는다. 포상 효과는 작다',실리:'세력이 강하고 재정이 넉넉하면 충성하지만, 형세가 기울면 흔들린다. 포상에 민감하다',야망:'충성이 쉽게 떨어지고, 충성이 낮은 태수는 도시를 들고 독립할 수 있다. 작위를 크게 반긴다'};
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
@@ -1713,6 +1713,7 @@ function fireTactic(u){
  }
  if(used){S.fx.push({h:(tg||u).h,t:'tac',n:t,f:u.f,from:u.h});if(u.f===S.player||(tg&&tg.f===S.player))S.blog.push(`${nm(lead(u))} 「${t}」${tg&&tg!==u?` → ${nm(lead(tg))}대`:''}`)}
  return used}
+function goalsReached(u){const g=tgtGoals(u);return g.includes(u.h)}
 function adjHostileSite(u){for(const n of ring(u.h)){const s=G.siteAt[n];if(s>=0){const o=siteO(SITES[s]);if(!o||(o!==u.f&&hostile(u.f,o)&&!ally(u.f,o)))return s}}return null}
 function siege(u,si,mul=1){
  const s=SITES[si],P=s.k==='city'?S.cities[s.id]:S.passes[s.id];const o=P.o;
@@ -1754,6 +1755,7 @@ function stepDay(){
     if(maxSt(u,1)>=85&&maxSt(e,1)>=85&&rnd()<.025)duel(u,e)}continue}
   const ts=u.tgt&&u.tgt.k==='site'?u.tgt.v:null;
   if(ts!=null&&hdist(u.h,SITES[ts].h)===1){const o=siteO(SITES[ts]);if(!friendly(o,u.f)&&(!o||hostile(u.f,o))){u.eng=1;if(u.s.c===0)siege(u,ts);continue}}
+  if(u.tgt&&u.tgt.k!=='ret'){const as=adjHostileSite(u);if(as!=null&&(u.tgt.k!=='site'||u.tgt.v===as||goalsReached(u))){u.eng=1;if(u.tgt.k!=='site')u.tgt={k:'site',v:as};if(u.s.c===0)siege(u,as);continue}}
  }
  for(const u of S.units.slice()){if(u.tr<1||u.mor<=0){const k=enemiesNear(u,2)[0];const msg=`${nm(lead(u))}대가 ${u.tr<1?'전멸':'궤주'}했다.`;if(u.f===S.player)log(msg,S.player,'bad');else if(k&&k.f===S.player)log(msg,S.player,'good');disband(u,k?k.f:null)}}
  rebuildOcc();
@@ -2017,13 +2019,13 @@ function aiTurn(f){
   if(u.idle>8&&u.tgt.k!=='ret'){u.tgt={k:'ret'};u.path=null}});
  const cities=facCities(f);
  /* 방어 */
- cities.forEach(cid=>{const C=S.cities[cid],h=G.SI[cid].h;const th=S.units.filter(e=>e.f!==f&&hostile(f,e.f)&&!friendly(f,e.f)&&hdist(e.h,h)<=5);if(!th.length)return;
+ cities.forEach(cid=>{const C=S.cities[cid],h=G.SI[cid].h;if((C.dcd||0)>S.T)return;const th=S.units.filter(e=>e.f!==f&&hostile(f,e.f)&&!friendly(f,e.f)&&(hdist(e.h,h)<=2||(hdist(e.h,h)<=5&&e.tgt&&e.tgt.k==='site'&&SITES[e.tgt.v].id===cid)));if(!th.length)return;
   const sum=th.reduce((a,e)=>a+e.tr,0);if(mine.some(u=>u.home===cid&&u.tgt.k==='unit'))return;
-  const offs=cityOffs(cid,f);if(offs.length&&C.tr>sum*.7&&C.tr>4000){const e=th.reduce((b,x)=>hdist(x.h,h)<hdist(b.h,h)?x:b);const sq=aiSquad(offs);const u=deploy(f,cid,sq,Math.min(C.tr*.7,sum*1.3),'방원',{k:'unit',v:e.id});if(u)mine.push(u)}});
+  const offs=cityOffs(cid,f);if(offs.length&&C.tr>sum*.7&&C.tr>4000){const e=th.reduce((b,x)=>hdist(x.h,h)<hdist(b.h,h)?x:b);const sq=aiSquad(offs);const u=deploy(f,cid,sq,Math.min(C.tr*.7,sum*1.3),'방원',{k:'unit',v:e.id});if(u){mine.push(u);C.dcd=S.T+4}}});
  /* 공격 */
  const maxU=Math.min(10,2+Math.floor(cities.length*.7));
  const waves=1+Math.floor(cities.length/9);const usedC=new Set();
- for(let wv=0;wv<waves;wv++){if(!(mine.length<maxU&&rnd()<.55*F.aggr))break;
+ for(let wv=0;wv<waves;wv++){if((F.cd||0)>S.T||!(mine.length<maxU&&rnd()<.55*F.aggr))break;
   let best=null;
   cities.forEach(cid=>{if(usedC.has(cid))return;const C=S.cities[cid];const offs=cityOffs(cid,f);if(!offs.length||C.tr<5000)return;const avail=C.tr*.75;
    G.SI[cid].adj.forEach(k=>{const T=S.cities[SITES[k].id];const o=T.o;if(o===f||(o&&(truce(f,o)||friendly(f,o))))return;
@@ -2037,7 +2039,7 @@ function aiTurn(f){
    const probe={f,o:[offs[0]]};const goals=ring(SITES[best.k].h).filter(h=>G.land[h]&&G.siteAt[h]<0);
    if(!findPath(probe,G.SI[best.cid].h,goals)){const p=findPath(probe,G.SI[best.cid].h,goals,{ip:true});if(p){const ph=p.find(h=>G.siteAt[h]>=0&&SITES[G.siteAt[h]].k==='pass');if(ph!=null)tgt={k:'site',v:G.siteAt[ph]}}}
    let pool=offs.slice().sort((a,b)=>st(b,0)-st(a,0));
-   usedC.add(best.cid);for(let j=0;j<n&&pool.length;j++){const sq=aiSquad(pool);pool=pool.filter(x=>!sq.includes(x));const T=SITES[tgt.v];const form=T.k==='pass'||(S.cities[T.id]&&S.cities[T.id].dur>4000&&j===n-1&&n>1)?'충차':rnd()<.3?'학익':'봉시';const nu=deploy(f,best.cid,sq,best.avail/n,form,tgt);if(nu)mine.push(nu)}
+   usedC.add(best.cid);F.cd=S.T+Math.round(5/Math.max(.25,F.aggr))+(wv>0?0:0);for(let j=0;j<n&&pool.length;j++){const sq=aiSquad(pool);pool=pool.filter(x=>!sq.includes(x));const T=SITES[tgt.v];const form=T.k==='pass'||(S.cities[T.id]&&S.cities[T.id].dur>4000&&j===n-1&&n>1)?'충차':rnd()<.3?'학익':'봉시';const nu=deploy(f,best.cid,sq,best.avail/n,form,tgt);if(nu)mine.push(nu)}
   }
  }
  /* 땅 넓히기 */
@@ -2259,7 +2261,7 @@ addEventListener('resize',()=>{if(S)resize()});
 function focus(h,k){if(k)cam.k=k;cam.x=HX[h]-cw/2/cam.k;cam.y=HY[h]-ch*.38/cam.k;clampCam();draw()}
 function hitTest(px,py){const wx=cam.x+px/cam.k,wy=cam.y+py/cam.k;
  let bu=null,bd=24;S.units.forEach(u=>{const d=Math.hypot(sx(u._x??HX[u.h])-px,sy(u._y??HY[u.h])-6-py);if(d<bd){bd=d;bu=u}});if(bu)return{k:'unit',v:bu.id,h:bu.h};
- let bs=null;bd=22;SITES.forEach(s=>{const d=Math.hypot(sx(HX[s.h])-px,sy(HY[s.h])-py);if(d<bd){bd=d;bs=s}});if(bs)return{k:bs.k,v:bs.id,h:bs.h};
+ let bs=null;bd=1e9;SITES.forEach(s=>{const x=sx(HX[s.h]),y=sy(HY[s.h]);const dx=Math.abs(x-px),dy=py-y;const r=s.k==='city'?30:24;if(dx<r&&dy>-r&&dy<r+(s.k==='city'?26:12)){const d=Math.hypot(dx,dy*.7);if(d<bd){bd=d;bs=s}}});if(bs)return{k:bs.k,v:bs.id,h:bs.h};
  const h=hexAt(wx,wy);if(h<0||!G.land[h])return null;const d=G.distOf[h];return d>=0?{k:'dist',v:d,h}:{k:'hex',v:h,h}}
 
 /* ── 선택 / 상황 카드 ── */
@@ -2307,7 +2309,7 @@ $('ctx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(a==='retgt'){const uid=sel.v;startPick('새 목표를 지도에서 누르세요',t=>{const tg=toTarget(t,P);if(!tg)return toast('목표로 삼을 수 없는 곳이에요');res(C_.retarget(P,uid,tg));const u=unitById(uid);if(u)u.path=findPath(u,u.h,tgtGoals(u));draw()})}
  else if(a==='recall'){res(C_.recall(P,sel.v))}});
 function nearestMine(h){let b=null,bd=1e9;facCities(S.player).forEach(id=>{const d=hdist(G.SI[id].h,h);if(d<bd&&cityOffs(id,S.player).length){bd=d;b=id}});return b}
-function toTarget(t,f){if(!t)return null;if(t.k==='city'||t.k==='pass'){return{k:'site',v:G.SI[t.v].i}}if(t.k==='unit'){const u=unitById(t.v);if(u&&u.f!==f)return{k:'unit',v:u.id};return null}if(t.k==='dist'){return{k:'hex',v:t.h}}return{k:'hex',v:t.h}}
+function toTarget(t,f){if(!t)return null;if(t.h!=null&&G.siteAt[t.h]>=0&&(t.k==='dist'||t.k==='hex')){const s=SITES[G.siteAt[t.h]];return{k:'site',v:s.i}}if(t.k==='city'||t.k==='pass'){return{k:'site',v:G.SI[t.v].i}}if(t.k==='unit'){const u=unitById(t.v);if(u&&u.f!==f)return{k:'unit',v:u.id};return null}if(t.k==='dist'){return{k:'hex',v:t.h}}return{k:'hex',v:t.h}}
 
 /* ── 시트·모달 ── */
 let sheetFn=null;
