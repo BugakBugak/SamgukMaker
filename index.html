@@ -1744,7 +1744,7 @@ function newGame(sid,pf,opt){
   C.tr=C.o?Math.round(Math.min(pop/55+n*1300+t*1500,6000+t*9000+pop/45)*(.9+rnd()*.2)):Math.round(Math.min(pop/250+t*500,6000))});
  PASSES.forEach(p=>{const s=G.SI[p[0]];const o=S.cities[SITES[s.reg].id].o;S.passes[p[0]]={o,dur:2500,dmax:2500,sg:0}});
  /* 삼국지14식 영토: 처음엔 도시 주변과 각 지역의 중심부만 지배한다. 나머지는 지역 담당관이 넓히거나 부대가 밟아 칠한다 */
- for(let i=0;i<NH;i++)if(G.land[i]){const k=G.reg[i],o=S.cities[SITES[k].id].o;let own=0;if(o){const d=G.distOf[i];if(hdist(i,SITES[k].h)<=MS+2||(d>=0&&hdist(i,G.dists[d].core)<=MS))own=FI(o)+1}S.own[i]=own}
+ for(let i=0;i<NH;i++)if(G.land[i]){const k=G.reg[i],o=S.cities[SITES[k].id].o;let own=0;if(o){const d=G.distOf[i];if(hdist(i,SITES[k].h)<=MS*2+2||(d>=0&&hdist(i,G.dists[d].core)<=MS*2))own=FI(o)+1}S.own[i]=own}
  G.dists.forEach(d=>{const p=S.cities[SITES[d.c].id].pop;S.dist.push({lv:clamp(1+Math.round(p/450000)+rint(0,1),1,7),xp:0,off:null})});
  Object.values(S.facs).forEach(F=>{const n=Object.values(S.cities).filter(c=>c.o===F.id).length;F.gold=1500+n*450;F.food=20000+n*6000;let r=0;for(let k=0;k<=5;k++)if(n>=RANKS[k].c)r=k;F.rank=r;F.fame=Math.max(RANKS[r].fm,n*30);F.reb=(sc.reb||'').split(' ').includes(F.id);F.ord=RANKS[F.rank].o;
   S.fl.forEach(g=>{if(g!==F.id)F.rel[g]=50})});
@@ -1794,6 +1794,8 @@ function defPow(u){let p=(st(lead(u),0)*.7+maxSt(u,2)*.3)/70*FORMS[u.form].df;if
 function tgtGoals(u){const t=u.tgt;if(!t)return[];
  if(t.k==='site'){const s=SITES[t.v];const o=siteO(s);if(friendly(o,u.f))return[s.h];return ring(s.h).filter(h=>G.land[h]&&G.siteAt[h]<0)}
  if(t.k==='hex')return[t.v];
+ /* 영토 점령: 지역 안에서 아직 우리 것이 아닌 칸을 차례로 밟아 칠한다 */
+ if(t.k==='area'){const d=G.dists[t.v];if(!d)return[];const me=FI(u.f)+1;const l=d.hx.filter(h=>G.land[h]&&S.own[h]!==me&&G.siteAt[h]<0&&!(OCC[h]&&OCC[h]!==u.id)&&!ally(fOf(h),u.f));return l.sort((a,b)=>hdist(a,u.h)-hdist(b,u.h)).slice(0,10)}
  if(t.k==='unit'){const e=S.units.find(x=>x.id===t.v);if(!e)return[];return ring(e.h).filter(h=>G.land[h])}
  if(t.k==='ret'){const s=G.SI[u.home];return s?[s.h]:[]}
  return[]}
@@ -2037,7 +2039,7 @@ function domestic(){
    if(d.ty==='농'&&(hasTr(D.off,'둔전')))r*=1.5;if(d.ty==='상'&&hasTr(D.off,'상재'))r*=1.5;if(d.ty==='병'&&hasTr(D.off,'모병'))r*=1.4;
    if(d.ty==='농'&&pol(o,'farm'))r*=1.3;if(d.ty==='상'&&pol(o,'comm'))r*=1.3;
    D.xp+=r;const need=20+D.lv*12;if(D.xp>=need&&D.lv<10){D.lv++;D.xp=0;if(o===S.player)log(`${d.n}의 ${d.ty==='농'?'농업':d.ty==='상'?'상업':'병영'}이 ${D.lv}단계가 되었다.`,S.player,'')}
-   let n=(1+Math.floor(st(D.off,4)/45))*2;const reach=MS+D.lv;for(const h of d.hx){if(n<=0)break;if(S.own[h]===0&&hdist(h,d.core)<=reach&&ring(h).some(x=>fOf(x)===o)){S.own[h]=FI(o)+1;n--}}
+   let n=(1+Math.floor(st(D.off,4)/45))*MS;const reach=MS*2+D.lv;for(const h of d.hx){if(n<=0)break;if(S.own[h]===0&&hdist(h,d.core)<=reach&&ring(h).some(x=>fOf(x)===o)){S.own[h]=FI(o)+1;n--}}
   }else if(S.T%3===0)D.xp=Math.max(0,D.xp-2)});
  for(let k=0;k<NC;k++){const id=SITES[k].id,C=S.cities[id],f=C.o;if(!f){C.tr=Math.min(C.tr+20,Math.max(C.tr,SITES[k].t*1500));C.dur=Math.min(C.dmax,C.dur+50);continue}
   const F=S.facs[f];
@@ -2768,8 +2770,8 @@ function renderCtx(){
  else if(sel.k==='mark'){h=`<div class="cx"><span class="ty 병" style="width:40px;height:40px">◆</span><div style="flex:1"><h3>${esc(sel.v)}<small>명소</small></h3>${spotHtml(sel.h)}</div><button class="x" data-a="x">×</button></div>`}
  else if(sel.k==='dist'){const d=G.dists[sel.v],D=S.dist[sel.v],o=distOwner(sel.v),mine=o===P;
   h=`<div class="cx"><span class="ty ${d.ty}" style="width:40px;height:40px">${d.ty}</span><div style="flex:1"><h3>${esc(d.n)}<small>${d.ty==='농'?'농업':d.ty==='상'?'상업':'병영'} ${D.lv}단계</small></h3><p>${o?esc(facName(o))+' 지배':'미지배'}${D.off!=null&&o?' · 담당 '+esc(nm(D.off)):''}</p>${sel.h!=null?`<p style="font-size:12.5px">지형 <b style="color:var(--ink)">${TER[G.ter[sel.h]].n}</b> · ${TER[G.ter[sel.h]].d}</p>`:''}${sel.h!=null?spotHtml(sel.h):''}</div><button class="x" data-a="x">×</button></div>
-  <div class="ca">${mine?`<button class="btn" data-a="dassign">담당관 임명</button>`:`<button class="btn" data-a="persuade">지역회유</button><button class="btn pri" data-a="dgo">이곳으로 출진</button>`}</div>`}
- else if(sel.k==='unit'){const u=unitById(sel.v);if(!u){sel=null;el.hidden=true;return}const mine=u.f===P;const tg=u.tgt;const tgn=tg.k==='site'?SITES[tg.v].n:tg.k==='hex'?(G.distOf[tg.v]>=0?G.dists[G.distOf[tg.v]].n:'지점'):tg.k==='unit'?(unitById(tg.v)?nm(lead(unitById(tg.v)))+'대':'적 부대'):'귀환';
+  <div class="ca">${(()=>{const left=d.hx.filter(h=>G.land[h]&&S.own[h]!==FI(P)+1&&!ally(fOf(h),P)).length;const sw=left?`<button class="btn pri" data-a="dsweep">${mine?'영토 회복':'영토 점령'} <small>${left}칸</small></button>`:'';return mine?`<button class="btn" data-a="dassign">담당관 임명</button>${sw}`:`<button class="btn" data-a="persuade">지역회유</button>${sw}<button class="btn" data-a="dgo">이곳으로 출진</button>`})()}</div>`}
+ else if(sel.k==='unit'){const u=unitById(sel.v);if(!u){sel=null;el.hidden=true;return}const mine=u.f===P;const tg=u.tgt;const tgn=tg.k==='site'?SITES[tg.v].n:tg.k==='area'?G.dists[tg.v].n+' 점령':tg.k==='hex'?(G.distOf[tg.v]>=0?G.dists[G.distOf[tg.v]].n:'지점'):tg.k==='unit'?(unitById(tg.v)?nm(lead(unitById(tg.v)))+'대':'적 부대'):'귀환';
   h=`<div class="cx">${sealH(u.f,40)}<div style="flex:1"><h3>${esc(nm(lead(u)))}대<small>${u.form}</small></h3><p>${esc(facName(u.f))} 세력 · ${TER[G.ter[u.h]].n} · 목표 ${esc(tgn)}${!u.sup?' · <span class="bad">병참 단절</span>':''}${u.enc?' · <span class="bad">포위됨</span>':''}</p></div><button class="x" data-a="x">×</button></div>
   <div class="cs"><div>병력<b>${man(u.tr)}</b></div><div>사기<b>${Math.round(u.mor)}</b></div><div>병량<b>${man(u.food)}</b></div><div>전법<b>${Math.round(u.g)}%</b></div></div>
   <div class="offs">${u.o.map(i=>`<button data-off="${i}">${pt(i,34)}</button>`).join('')}<span class="note" style="margin:0;align-self:center">전법 「${ROS[lead(u)].tac}」</span></div>
@@ -2790,6 +2792,7 @@ $('ctx').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(a==='cplot')plotSheet(sel.v);
  else if(a==='dassign'){const d=G.dists[sel.v];pickOff(cityOffs(SITES[d.c].id,P),d.ty==='농'?3:d.ty==='상'?2:1,`${d.n} 담당관`,i=>res(C_.district(P,sel.v,i)),true)}
  else if(a==='persuade'){const k=sel.v;pickOff(facOffs(P).filter(i=>canAct(i)),4,'회유할 무장 (매력)',i=>res(C_.plot(P,'persuade',i,k)))}
+ else if(a==='dsweep'){const d=G.dists[sel.v];const src=nearestMine(d.core);if(src==null)return toast('출진할 우리 도시가 없어요');deploySheet(src,{k:'area',v:sel.v})}
  else if(a==='dgo'){const d=G.dists[sel.v];const src=nearestMine(d.core);if(src==null)return toast('출진할 우리 도시가 없어요');deploySheet(src,{k:'hex',v:d.core})}
  else if(a==='retgt'){const uid=sel.v;startPick('새 목표를 지도에서 누르세요',t=>{const tg=toTarget(t,P);if(!tg)return toast('목표로 삼을 수 없는 곳이에요');res(C_.retarget(P,uid,tg));const u=unitById(uid);if(u)u.path=findPath(u,u.h,tgtGoals(u));draw()})}
  else if(a==='recall'){res(C_.recall(P,sel.v))}
@@ -2837,9 +2840,9 @@ function editStats(i){modal(`<h2>${esc(nm(i))} 능력치</h2><p class="note">바
 
 /* ── 도시 명령 ── */
 function deploySheet(cid,preset){
- const P=S.player,C=S.cities[cid];let chosen=[],form='어린',tr=Math.round(Math.min(C.tr*.7,15000)),multi=false;
+ const P=S.player,C=S.cities[cid];let chosen=[],form=preset&&preset.k==='area'?'학익':'어린',tr=Math.round(Math.min(C.tr*.7,15000)),multi=false;
  const fn=()=>{const offs=cityOffs(cid,P);tr=Math.min(tr,Math.floor(C.tr));
-  return`<p class="note">${G.SI[cid].n} · 병력 ${fmt(C.tr)} · 사기 ${Math.round(C.mor)}${preset?` · 목표 <b class="gold">${esc(preset.k==='site'?SITES[preset.v].n:G.distOf[preset.v]>=0?G.dists[G.distOf[preset.v]].n:'지점')}</b>`:''}</p>
+  return`<p class="note">${G.SI[cid].n} · 병력 ${fmt(C.tr)} · 사기 ${Math.round(C.mor)}${preset?` · 목표 <b class="gold">${esc(preset.k==='site'?SITES[preset.v].n:preset.k==='area'?G.dists[preset.v].n+' 영토 점령':G.distOf[preset.v]>=0?G.dists[G.distOf[preset.v]].n:'지점')}</b>`:''}</p>
   <div style="display:flex;gap:6px;margin:4px 0 2px"><button class="chip" data-mm="0" aria-pressed="${!multi}">한 부대 (최대 3명)</button><button class="chip" data-mm="1" aria-pressed="${multi}">각자 부대로 (최대 6부대)</button></div>
   <div class="sec">${multi?`무장 — 고른 무장마다 부대 하나씩, 병력은 똑같이 나눠요`:'무장 (최대 3명, 첫 번째가 대장)'}</div><div style="display:flex;justify-content:flex-end">${stHead}</div>
   ${offs.map(i=>{const k=chosen.indexOf(i);return`<button class="row" data-ch="${i}" style="${k>=0?'background:#2a2318':''}"><span class="seal" style="width:26px;height:26px;background:${k===0||(multi&&k>0)?'#c8372d':k>0?'#8a6a22':'#333'}">${multi?(k>=0?k+1:''):k===0?'將':k>0?'副':''}</span>${pt(i,36)}<div class="nmx"><b>${esc(nm(i))}</b><span>${esc(jobTxt(i))} · 「${ROS[i].tac}」</span></div>${stRow(i)}</button>`}).join('')||'<p class="note">출진할 무장이 없어요.</p>'}
@@ -3083,7 +3086,7 @@ function factionSheet(tab0){const P=S.player,F=S.facs[P];
    return`<div style="display:flex;justify-content:flex-end;font-size:11.5px;color:var(--dim);gap:0"><span style="width:4.2em;text-align:right">인구</span><span style="width:6.4em;text-align:right">병력/상한</span><span style="width:2.8em;text-align:right">치안</span><span style="width:3.4em;text-align:right">무장</span></div>${cs.map(id=>{const C=S.cities[id],k=G.SI[id].i,cap=capTr(k);const of=cityOffs(id,P),ac=of.filter(i=>S.offs[i].act!==S.T).length;const th=S.units.some(e=>e.f!==P&&hostile(P,e.f)&&!friendly(P,e.f)&&hdist(e.h,G.SI[id].h)<=3*MS);
     return`<button class="row" data-city="${id}"><div class="nmx"><b>${G.SI[id].n}${F.cap===id?' <span class="pe pe-실리">본거</span>':''}${th?' <span class="pe pe-야망">위협</span>':''}</b><div class="bar" style="margin-top:5px;width:90%"><i style="width:${Math.min(100,C.tr/cap*100)}%;background:${th?'var(--bad)':'var(--gold)'}"></i></div></div><span class="num" style="width:4.2em;text-align:right;font-weight:700">${man(C.pop)}</span><span class="num" style="width:6.4em;text-align:right;font-weight:700">${man(C.tr)}<span class="mute" style="font-weight:500">/${man(cap)}</span></span><span class="num" style="width:2.8em;text-align:right;font-weight:700;${C.ord<40?'color:var(--bad)':''}">${Math.round(C.ord)}</span><span class="num" style="width:3.4em;text-align:right;font-weight:700">${ac}<span class="mute" style="font-weight:500">/${of.length}</span></span></button>`}).join('')}<p class="note">무장 칸은 이번 순에 행동할 수 있는 수 / 전체 수예요. 누르면 그 도시로 이동해요.</p>`}
   if(tab==='units'){const us=S.units.filter(u=>u.f===P);if(!us.length)return'<p class="note">출진 중인 부대가 없어요. 도시를 눌러 「출진」하세요.</p>';
-   return us.map(u=>{const tg=u.tgt,tgn=tg.k==='site'?SITES[tg.v].n+' 공격':tg.k==='hex'?(G.distOf[tg.v]>=0?G.dists[G.distOf[tg.v]].n:'지점')+' 점령':tg.k==='unit'?'적 부대 추격':'귀환 중';const tags=[!u.sup&&'병참 단절',u.enc&&'포위됨',u.s.c&&'혼란'].filter(Boolean);
+   return us.map(u=>{const tg=u.tgt,tgn=tg.k==='site'?SITES[tg.v].n+' 공격':tg.k==='area'?G.dists[tg.v].n+' 점령':tg.k==='hex'?(G.distOf[tg.v]>=0?G.dists[G.distOf[tg.v]].n:'지점')+' 점령':tg.k==='unit'?'적 부대 추격':'귀환 중';const tags=[!u.sup&&'병참 단절',u.enc&&'포위됨',u.s.c&&'혼란'].filter(Boolean);
     return`<button class="row" data-unit="${u.id}">${pt(lead(u),40)}<div class="nmx"><b>${esc(nm(lead(u)))}대 <small class="mute" style="font-weight:500;font-size:13px">${u.form}</small></b><span>${esc(tgn)}${tags.length?' · <span class="bad">'+tags.join(', ')+'</span>':''}</span><div class="bar" style="margin-top:4px"><i style="width:${Math.min(100,u.mor)}%;background:${u.mor<30?'var(--bad)':'var(--good)'}"></i></div></div><div style="text-align:right"><b class="num">${man(u.tr)}</b><div class="mute" style="font-size:12px">사기 ${Math.round(u.mor)}</div></div></button>`}).join('')}
   if(tab==='log')return S.log.slice().reverse().filter(l=>!l.f||l.f===P||l.k==='big').slice(0,200).map(l=>`<div class="lg ${l.k}"><time>${l.y}년 ${l.m}월 ${'상중하'[l.x]}순</time>${esc(J(l.t))}</div>`).join('');
   if(tab==='world'){const fs=S.fl.filter(f=>S.facs[f].alive).sort((a,b)=>facCities(b).length-facCities(a).length||power(b)-power(a));const mx=Math.max(...fs.map(f=>facCities(f).length));
