@@ -1246,7 +1246,8 @@ const TER=[
  {n:'숲',mv:1.5,df:1.12,fd:1,c:'#9fb582',d:'느리고 방어 +12%, 화계에 약함'},
  {n:'구릉',mv:1.3,df:1.12,fd:1,c:'#d2bf96',d:'조금 느리고 방어 +12%'},
  {n:'습지',mv:2,df:.9,fd:1.1,c:'#a9bba6',d:'느리고 방어 -10%, 불이 잘 안 붙음'},
- {n:'황야',mv:1.15,df:1,fd:1.4,c:'#e6d3a2',d:'빠르지만 병량 소모 +40%'}];
+ {n:'황야',mv:1.15,df:1,fd:1.4,c:'#e6d3a2',d:'빠르지만 병량 소모 +40%'},
+ {n:'나루',mv:1,df:.95,fd:1,c:'#b7c9c9',d:'강을 평지처럼 건널 수 있는 나루터'}];
 /* 지형 분포 (경도, 위도, 반경) */
 const MARSH=[[113.2,30.0,1.0,.45],[112.6,29.15,.55,.4],[116.3,29.1,.45,.6],[120.2,31.2,.35,.3],[116.1,35.4,.35,.25],[117.6,33.0,.7,.3],[119.4,33.3,.5,.4],[115.4,33.4,.35,.25],[121.2,31.0,.5,.3]];
 const FOREST=[[110.5,24.6,3.2,1.8],[117.3,26.3,1.7,1.9],[104.6,25.6,2.6,1.7],[107.6,31.0,1.6,1.3],[110.8,28.2,1.6,1.3],[118.6,29.6,1.3,1.0],[124.2,41.3,1.6,1.0],[102.5,30.5,1.0,1.2],[114.2,26.6,1.2,1.0],[106.2,34.0,1.0,.5],[111.6,31.8,.9,.6],[116,31,1.2,.5]];
@@ -1274,6 +1275,48 @@ const CITY=[
 ['chaisang','시상','柴桑',116.0,29.7,1,'양'],['jianan','건안','建安',118.3,27.0,1,'양'],['nanhai','남해','南海',113.3,23.1,2,'교'],
 ['jiaozhi','교지','交趾',105.8,21.0,1,'교'],['cangwu','창오','蒼梧',111.3,23.5,1,'교']];
 const STATE_NAME={유:'유주',병:'병주',기:'기주',청:'청주',서:'서주',연:'연주',예:'예주',양:'양주',사:'사예',옹:'옹주',량:'량주',익:'익주',형:'형주',교:'교주'};
+/* 현(縣): 각 도시 영역 안의 실제 지명. 지역(구역)의 이름과 위치가 된다. [이름, 경도, 위도] */
+const COUNTY=[
+['탁현',116.0,39.5],['범양',115.6,39.1],['어양',116.85,40.4],['광양',116.3,39.6],['무종',117.4,40.0],['상곡',115.5,40.45],['대군',114.6,39.8],
+['토은',118.2,40.2],['영지',118.7,39.85],['비여',119.1,39.95],['노룡',118.9,40.5],['양락',119.6,41.0],
+['안시',122.6,40.6],['요대',122.9,41.6],['문현',121.9,39.9],['답씨',121.5,39.1],['현도',123.9,41.8],
+['양곡',112.85,38.1],['자씨',111.9,37.35],['기현',112.35,37.4],['계휴',111.9,37.0],['이석',111.2,37.5],['마읍',112.45,39.3],['음관',112.8,39.0],['미직',113.4,37.9],
+['장자',112.9,36.05],['호관',113.2,36.1],['둔류',112.85,36.4],['고도',112.9,35.75],['평양',111.5,36.1],['안읍',111.25,35.1],['피씨',110.9,35.6],
+['회현',113.1,35.1],['온현',113.0,34.95],['야왕',112.95,35.15],['산양',113.3,35.3],['조가',114.2,35.6],
+['한단',114.5,36.6],['거록',115.0,37.2],['광평',114.95,36.7],['감릉',115.7,37.1],['신도',115.6,37.6],['노노',115.0,38.5],['원씨',114.5,37.8],['진정',114.6,38.15],['낙성',116.1,38.6],['내황',114.9,35.95],['탕음',114.35,35.9],['무안',114.2,36.7],
+['고성',116.4,38.45],['동광',116.5,37.85],['장무',117.4,38.3],['고당',116.2,36.85],['낙릉',117.3,37.7],
+['동평릉',117.2,36.65],['역성',117.0,36.62],['임치',118.3,36.85],['고원',117.8,37.1],['평수',119.3,37.0],['황현',120.5,37.6],['동모',121.3,37.3],['고밀',119.75,36.4],
+['팽성',117.2,34.25],['패현',116.9,34.75],['개양',118.35,35.05],['담현',118.35,34.6],['광릉',119.4,32.4],['해서',119.2,34.0],['우이',118.5,33.0],['동성',117.75,32.9],['동완',118.8,35.8],
+['견성',115.5,35.6],['동아',116.2,36.3],['범현',115.5,36.0],['창읍',116.4,35.0],['거야',116.1,35.4],['정도',115.55,35.1],['봉고',117.1,36.2],['임성',116.6,35.4],
+['옹구',114.75,34.5],['봉구',114.4,35.0],['백마',114.6,35.55],['관도',114.1,34.75],
+['양적',113.5,34.15],['언릉',114.2,34.1],['영음',113.9,34.0],['겹현',113.2,33.75],['양성',113.05,34.45],['평여',114.6,32.95],['상채',114.3,33.25],['신식',114.7,32.4],['진현',114.9,33.7],['양하',114.6,34.05],['초현',116.0,33.85],['상현',116.6,33.95],['조양',114.9,33.25],
+['합비',117.3,31.85],['서성',116.95,31.45],['환현',116.6,30.55],['육안',116.5,31.75],['성덕',116.7,33.0],['종리',117.6,32.85],
+['언사',112.8,34.7],['공현',113.0,34.75],['형양',113.4,34.8],['밀현',113.4,34.5],['의양',112.15,34.5],['신성',112.2,34.2],
+['섬현',111.2,34.7],['면지',111.8,34.8],['노씨',111.05,34.05],['남전',109.3,34.15],['고릉',109.1,34.55],['화음',110.1,34.55],['연작',109.9,34.85],['하양',110.4,35.2],['괴리',108.5,34.3],['미현',107.75,34.25],['진창',107.4,34.35],
+['임경',107.5,35.5],['고평',106.3,36.0],['조나',106.0,35.2],['기성',105.3,34.75],['양무',104.25,35.0],['적도',103.9,35.4],['윤오',103.4,36.1],['영거',103.3,36.7],['장액',100.5,38.9],['고장',102.6,37.95],['하변',105.7,33.8],
+['면양',106.65,33.15],['성고',107.35,33.15],['서성',108.9,32.7],['포중',107.0,33.35],
+['부현',104.7,31.45],['면죽',104.2,31.35],['낙현',104.25,30.95],['낭중',106.0,31.55],['백수',105.6,32.6],['가맹',105.85,32.45],
+['점강',107.4,29.7],['강양',105.4,28.9],['탕거',107.1,31.2],['부릉',107.4,29.5],['구인',108.3,30.9],
+['비현',103.9,30.8],['임공',103.45,30.4],['무양',103.85,30.1],['남안',103.75,29.55],['북도',104.6,28.8],['광도',104.0,30.4],
+['전지',102.7,24.9],['곡정',103.8,25.5],['동라',103.2,26.1],['저란',106.4,26.8],['엽유',100.1,25.95],['불위',99.2,25.1],['월수',102.3,28.0],
+['신야',112.4,32.5],['섭현',113.3,33.6],['노양',112.9,33.75],['박망',112.95,33.25],['육양',112.0,33.0],['신양',113.9,32.1],
+['번성',112.15,32.05],['의성',112.25,31.7],['중려',111.85,31.85],['당양',111.8,30.85],['맥성',112.0,30.6],['화용',112.6,29.6],['공안',112.2,30.05],['이릉',111.3,30.7],['자귀',110.7,30.95],['무현',109.9,31.05],
+['방릉',110.75,32.1],['위흥',109.5,32.6],['기춘',115.4,30.2],['사선',113.9,29.9],['서릉',114.9,30.4],
+['원릉',110.4,28.4],['충현',110.0,29.3],['익양',112.35,28.6],['상향',112.5,27.7],['예릉',113.5,27.7],['나현',113.1,28.8],
+['뇌양',112.85,26.4],['임무',112.6,25.3],['천릉',111.0,25.8],['영도',111.6,25.5],['소릉',111.5,27.2],
+['말릉',118.85,31.85],['완릉',118.7,30.95],['우저',118.5,31.6],['곡아',119.6,32.0],['단도',119.45,32.15],['오정',120.1,30.85],
+['전당',120.2,30.25],['비릉',119.95,31.8],['무석',120.3,31.55],['해염',120.9,30.55],
+['산음',120.6,30.0],['상우',120.85,30.05],['여요',121.15,30.05],['임해',121.4,28.85],['영녕',120.65,28.0],
+['남창',115.9,28.7],['파양',116.7,29.0],['여릉',115.0,27.1],['심양',115.8,29.75],['해혼',115.8,29.0],['노릉',114.9,26.8],
+['후관',119.3,26.1],['남평',118.2,26.65],['한흥',117.5,27.4],
+['번우',113.3,23.1],['증성',113.8,23.3],['게양',116.4,23.5],['광신',111.3,23.5],['임하',111.55,24.4],['포산',109.6,23.4],['합포',109.2,21.65],['용편',105.9,21.05],['미령',105.7,21.3],['구진',105.8,19.9]];
+/* 나루: 강을 건너는 곳. 그 칸은 평지처럼 빨리 건넌다 */
+const PORTS=[['맹진',112.65,34.85],['백마진',114.6,35.6],['연진',114.25,35.15],['포판진',110.35,34.85],['우저진',118.45,31.65],['광릉진',119.4,32.25],['하구',114.15,30.55],['강진',112.25,30.25],['이릉진',111.3,30.65],['환구',116.6,30.45],['유수구',117.85,31.6]];
+/* 명소·옛 전장 */
+const LANDMARK=[['관도',114.15,34.72,'200년 조조가 오소의 군량을 불태워 원소를 크게 꺾은 곳'],['적벽',113.9,29.82,'208년 손권·유비 연합이 화공으로 조조의 대군을 무찌른 곳'],['장판파',111.8,30.9,'208년 조운이 아두를 품고 달리고 장비가 다리를 막아선 곳'],
+['오장원',107.6,34.25,'234년 제갈량이 북벌 중 숨을 거둔 곳'],['정군산',106.6,33.1,'219년 황충이 하후연을 벤 곳'],['이릉',111.25,30.75,'222년 육손이 화공으로 유비를 대파한 곳'],['소요진',117.3,31.95,'215년 장료가 800기로 손권의 10만 대군을 휘저은 곳'],
+['박망파',112.95,33.2,'제갈량이 첫 출사에서 하후돈을 불로 물리쳤다고 전하는 곳'],['맥성',112.0,30.58,'219년 관우가 마지막으로 몸을 의탁한 작은 성'],['기산',105.3,34.05,'제갈량 북벌의 전진기지'],['낙봉파',104.35,31.1,'214년 방통이 화살에 맞아 쓰러진 곳'],
+['오소',114.35,35.05,'원소의 군량 기지. 조조의 기습으로 불탔다'],['백랑산',119.6,41.4,'207년 조조가 오환을 무찌르고 답돈을 벤 곳'],['신정',113.7,34.4,'한나라 옛 정나라 땅'],['원문',116.8,34.62,'여포가 화극을 쏘아 유비와 기령을 화해시킨 곳'],['하비성',117.95,34.4,'198년 여포가 조조에게 사로잡힌 곳'],['동작대',114.3,36.4,'210년 조조가 세운 누대'],['백제성',109.55,31.05,'223년 유비가 제갈량에게 뒷일을 부탁한 곳'],['면죽관',104.2,31.4,'263년 제갈첨이 등애에게 막혀 전사한 곳'],['진창성',107.35,34.4,'학소가 제갈량의 공세를 20여 일 막아낸 성']];
 /* 관문: id, 이름, 경도, 위도 */
 const PASSES=[['hulao','호로관',113.35,34.75],['tong','동관',110.25,34.55],['yangping','양평관',106.2,33.25],['jiange','검각',105.75,32.35],['wuguan','무관',110.6,33.75],['jieting','가정',106.4,34.95]];
 
@@ -1496,6 +1539,9 @@ const G=(()=>{
   else if((ell(MTN,1.4,.3)&&nz>-.1)||(ell(HILL)&&nz>-.4))ter[i]=4;
   else if((lo<104.6&&la>35.4)||(la>40.7&&lo<118.5)||ell([[108.6,39.4,1.7,.9],[106,38,1.2,1]]))ter[i]=6;
   else if(ell(FOREST)&&nz>-.35)ter[i]=3}
+ /* 나루: 강 칸을 평지처럼 건너게 */
+ const near=(x,y,ok)=>{let b=-1,bd=1e9;for(let i=0;i<NH;i++)if(ok(i)){const d=(HX[i]-x)**2+(HY[i]-y)**2;if(d<bd){bd=d;b=i}}return b};
+ const ports=[];PORTS.forEach(([n,lo,la])=>{const x=X(lo),y=Y(la);const h=near(x,y,i=>land[i]&&ter[i]===1);if(h<0||Math.hypot(HX[h]-x,HY[h]-y)>HW*3)return;ter[h]=7;for(let k=0;k<6;k++){const m=NB[h*6+k];if(m>=0&&ter[m]===1)ter[m]=7}ports.push({n,h})});
  /* 거점 */
  const sites=[],siteAt=new Int16Array(NH).fill(-1);
  const place=(x,y)=>{let h=hexAt(x,y);if(!land[h]||siteAt[h]>=0){let b=-1,bd=1e9;for(let i=0;i<NH;i++)if(land[i]&&siteAt[i]<0){const d=(HX[i]-x)**2+(HY[i]-y)**2;if(d<bd){bd=d;b=i}}h=b}return h};
@@ -1536,17 +1582,27 @@ const G=(()=>{
  const R=seeded(14),dists=[],distOf=new Int16Array(NH).fill(-1),regHex=sites.slice(0,nc).map(()=>[]);
  for(let i=0;i<NH;i++)if(land[i])regHex[reg[i]].push(i);
  const DIRN=['동','남동','남','남서','서','북서','북','북동'];
+ /* 실제 현(縣) 위치를 지역 중심으로 쓴다 */
+ const cty=Array.from({length:nc},()=>[]);const taken=new Set();
+ COUNTY.forEach(([n,lo,la])=>{const x=X(lo),y=Y(la);const h=near(x,y,i=>land[i]&&siteAt[i]<0&&reg[i]>=0);if(h<0||Math.hypot(HX[h]-x,HY[h]-y)>HW*2.5||taken.has(h))return;const k=reg[h];if(hdist(h,sites[k].h)<MS+1)return;taken.add(h);cty[k].push({n,h})});
  for(let k=0;k<nc;k++){
   const hs=regHex[k].filter(h=>siteAt[h]<0),ch=sites[k].h,n=clamp(Math.round(hs.length/(16*MS*MS)),2,6);
   const cores=[];const md=new Float32Array(hs.length).fill(1e9);
   hs.forEach((h,j)=>md[j]=hdist(h,ch)<2*MS?-1:hdist(h,ch));
-  for(let t=0;t<n;t++){let bj=-1,bv=1;for(let j=0;j<hs.length;j++){const v=md[j]*(0.85+R()*0.3);if(v>bv){bv=v;bj=j}}if(bj<0)break;cores.push(hs[bj]);for(let j=0;j<hs.length;j++){const d=hdist(hs[j],hs[bj]);if(d<md[j])md[j]=d}}
+  const upd=c=>{for(let j=0;j<hs.length;j++){const d=hdist(hs[j],c);if(d<md[j])md[j]=d}};
+  /* 1) 현을 먼저: 서로 멀리 떨어진 것부터 */
+  const pool=cty[k].slice();
+  const rd=hs.map(h=>hdist(h,ch)).sort((a,b)=>a-b),rMed=rd[rd.length>>1]||1;
+  while(cores.length<n&&pool.length){let bi=0,bv=-1e9,bm=0;pool.forEach((c,j)=>{const dc=hdist(c.h,ch),m=Math.min(dc,...cores.map(o=>hdist(o.h,c.h)));const v=m-Math.max(0,dc-rMed*1.1)*1.2;if(v>bv){bv=v;bi=j;bm=m}});if(cores.length&&bm<1.5*MS)break;const c=pool.splice(bi,1)[0];cores.push(c);upd(c.h)}
+  /* 2) 모자라면 빈 쪽을 방위 이름으로 */
+  while(cores.length<n){let bj=-1,bv=1.5*MS;for(let j=0;j<hs.length;j++){const v=md[j]*(0.85+R()*0.3);if(v>bv){bv=v;bj=j}}if(bj<0)break;cores.push({h:hs[bj]});upd(hs[bj])}
   const used={};const types=['농','상','병'];const off=cores.length<3?0:Math.floor(R()*3);
-  cores.forEach((c,j)=>{const ang=Math.atan2(HY[c]-HY[ch],HX[c]-HX[ch]);let dn=DIRN[(Math.round(ang/(Math.PI/4))+8)%8];used[dn]=(used[dn]||0)+1;const nm=sites[k].n+' '+dn+(used[dn]>1?used[dn]:'');
-   dists.push({i:dists.length,c:k,core:c,n:nm,ty:types[(j+off)%3],hx:[]})});
+  cores.forEach((c,j)=>{let nm=c.n;if(!nm){const ang=Math.atan2(HY[c.h]-HY[ch],HX[c.h]-HX[ch]);let dn=DIRN[(Math.round(ang/(Math.PI/4))+8)%8];used[dn]=(used[dn]||0)+1;nm=sites[k].n+' '+dn+(used[dn]>1?used[dn]:'')}
+   dists.push({i:dists.length,c:k,core:c.h,n:nm,real:!!c.n,ty:types[(j+off)%3],hx:[]})});
  }
  for(let i=0;i<NH;i++)if(land[i]&&siteAt[i]<0){const k=reg[i];let b=-1,bd=1e9;for(const d of dists)if(d.c===k){const v=hdist(i,d.core);if(v<bd){bd=v;b=d.i}}if(b>=0){distOf[i]=b;dists[b].hx.push(i)}}
- return{land,ter,sites,SI,siteAt,reg,regHex,dists,distOf,nc,wild};
+ const marks=LANDMARK.map(([n,lo,la,d])=>{const h=near(X(lo),Y(la),i=>land[i]||wild[i]);return{n,h,d}});
+ return{land,ter,sites,SI,siteAt,reg,regHex,dists,distOf,nc,wild,ports,marks};
 })();
 const SITES=G.sites,NC=G.nc;
 
@@ -1586,7 +1642,7 @@ function resolve(name,y){const c=ROS.filter(r=>r.n===name);if(!c.length)return-1
 
 function newGame(sid,pf,opt){
  const sc=SCENARIOS.find(s=>s.id===sid);RNG=Math.random;buildRos(CUSTOM);
- S={v:6,cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
+ S={v:7,cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
  ROS.forEach(r=>{if(r.cust)r.home=r.loc0==='random'||!G.SI[r.loc0]?pick(CITY)[0]:r.loc0});
  ROS.forEach((r,i)=>{S.offs.push({f:null,c:r.home,st:r.a>sc.y?'unborn':sc.y>=r.d?'dead':'ronin',loy:70,job:null,u:0,act:-1,found:false,cap:null,mer:0,ov:STAT_OV[r.n]?STAT_OV[r.n].slice():null})});
  const taken=new Set();
@@ -2168,7 +2224,7 @@ function propAnswer(p,yes){const f=p.f;S.props=S.props.filter(x=>x!==p);if(!yes|
 function rle(a){let o=[],p=a[0],n=0;for(let i=0;i<a.length;i++){if(a[i]===p)n++;else{o.push(p,n);p=a[i];n=1}}o.push(p,n);return o}
 function unrle(r){const a=new Int16Array(NH);let k=0;for(let i=0;i<r.length;i+=2)for(let j=0;j<r[i+1];j++)a[k++]=r[i];return a}
 function serialize(){const c=Object.assign({},S,{own:rle(S.own),fx:[]});return JSON.stringify(c)}
-function deserialize(txt){const o=JSON.parse(txt);if(o&&o.v<6)throw new Error('old');if(!o||o.v!==6||!o.facs||!Array.isArray(o.offs))throw new Error('bad');buildRos(o.cust||[]);if(o.offs.length!==ROS.length)throw new Error('bad');o.own=unrle(o.own);o.fx=[];o.blog=[];return o}
+function deserialize(txt){const o=JSON.parse(txt);if(o&&o.v<7)throw new Error('old');if(!o||o.v!==7||!o.facs||!Array.isArray(o.offs))throw new Error('bad');buildRos(o.cust||[]);if(o.offs.length!==ROS.length)throw new Error('bad');o.own=unrle(o.own);o.fx=[];o.blog=[];return o}
 function load(o){S=o;rebuildOcc()}
 
 /* ───────── 화면 ───────── */
@@ -2329,7 +2385,14 @@ function render(){
  if(k>.75){ctx.font='800 9px Pretendard Variable,Pretendard,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
   G.dists.forEach((d,i)=>{const x=sx(HX[d.core]),y=sy(HY[d.core]);if(!vis(x,y))return;const o=distOwner(i);const r=k>1.3?8:6;
    ctx.fillStyle=o?S.facs[o].col:'#efe6d2';ctx.strokeStyle='#1c1b19';ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(x,y-r);ctx.lineTo(x+r,y);ctx.lineTo(x,y+r);ctx.lineTo(x-r,y);ctx.closePath();ctx.fill();ctx.stroke();
-   if(k>1.3){ctx.fillStyle=o?'#fff':'#1c1b19';ctx.fillText(d.ty,x,y+.5)}})}
+   if(k>1.3){ctx.fillStyle=o?'#fff':'#1c1b19';ctx.fillText(d.ty,x,y+.5)}
+   if(k>1.05){ctx.font=`700 ${k>1.6?11.5:10.5}px Pretendard Variable,Pretendard,sans-serif`;ctx.lineWidth=3;ctx.strokeStyle='rgba(246,239,224,.92)';ctx.strokeText(d.n,x,y+r+8);ctx.fillStyle='#2a241b';ctx.fillText(d.n,x,y+r+8);ctx.font='800 9px Pretendard Variable,Pretendard,sans-serif'}})}
+ /* 나루 · 명소 */
+ if(k>.7){ctx.textAlign='center';ctx.textBaseline='middle';
+  G.ports.forEach(p=>{const x=sx(HX[p.h]),y=sy(HY[p.h]);if(!vis(x,y))return;ctx.fillStyle='#2f5f78';ctx.strokeStyle='#f6efe0';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(x,y,7,0,7);ctx.fill();ctx.stroke();ctx.fillStyle='#fff';ctx.font='900 9px Hahmlet,serif';ctx.fillText('津',x,y+.5);
+   if(k>.95){ctx.font='700 10.5px Pretendard Variable,Pretendard,sans-serif';ctx.lineWidth=3;ctx.strokeStyle='rgba(246,239,224,.92)';ctx.strokeText(p.n,x,y+15);ctx.fillStyle='#21485c';ctx.fillText(p.n,x,y+15)}});
+  G.marks.forEach(m=>{const x=sx(HX[m.h]),y=sy(HY[m.h]);if(!vis(x,y))return;ctx.fillStyle='#7a2e22';ctx.strokeStyle='#f6efe0';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y-8);ctx.lineTo(x+6,y);ctx.lineTo(x,y+8);ctx.lineTo(x-6,y);ctx.closePath();ctx.fill();ctx.stroke();
+   ctx.font=`italic 700 ${k>1.2?12:11}px Hahmlet,serif`;ctx.lineWidth=3;ctx.strokeStyle='rgba(246,239,224,.92)';ctx.strokeText(m.n,x,y-15);ctx.fillStyle='#6a2418';ctx.fillText(m.n,x,y-15)})}
  SITES.forEach(s=>{const x=sx(HX[s.h]),y=sy(HY[s.h]);if(!vis(x,y,80))return;const o=siteO(s);const col=o?S.facs[o].col:'#9a9284';const sc=clamp(k*1.2,.72,1.5);
   if(s.k==='city'){const z=(7+s.t*2.4)*sc;ctx.fillStyle=col;ctx.strokeStyle='#15120e';ctx.lineWidth=1.6;ctx.beginPath();
    ctx.moveTo(x-z,y+z*.8);ctx.lineTo(x-z,y-z*.6);for(let i=0;i<3;i++){const a=x-z+i*z*2/3;ctx.lineTo(a,y-z);ctx.lineTo(a+z/3,y-z);ctx.lineTo(a+z/3,y-z*.6);ctx.lineTo(a+z*2/3,y-z*.6)}ctx.lineTo(x+z,y-z);ctx.lineTo(x+z,y+z*.8);ctx.closePath();ctx.fill();ctx.stroke();
@@ -2385,12 +2448,15 @@ addEventListener('resize',()=>{if(S)resize()});
 function focus(h,k){if(k)cam.k=k;cam.x=HX[h]-cw/2/cam.k;cam.y=HY[h]-ch*.38/cam.k;clampCam();draw()}
 function hitTest(px,py){const wx=cam.x+px/cam.k,wy=cam.y+py/cam.k;
  let bu=null,bd=24;S.units.forEach(u=>{const d=Math.hypot(sx(u._x??HX[u.h])-px,sy(u._y??HY[u.h])-6-py);if(d<bd){bd=d;bu=u}});if(bu)return{k:'unit',v:bu.id,h:bu.h};
+/*명소*/ if(cam.k>.7){let bm=null,bmd=13;G.marks.concat(G.ports).forEach(m=>{const d=Math.hypot(sx(HX[m.h])-px,sy(HY[m.h])-py);if(d<bmd){bmd=d;bm=m}});if(bm){const d=G.distOf[bm.h];return d>=0?{k:'dist',v:d,h:bm.h}:{k:'mark',v:bm.n,h:bm.h}}}
  let bs=null;bd=1e9;SITES.forEach(s=>{const x=sx(HX[s.h]),y=sy(HY[s.h]);const dx=Math.abs(x-px),dy=py-y;const r=s.k==='city'?30:24;if(dx<r&&dy>-r&&dy<r+(s.k==='city'?26:12)){const d=Math.hypot(dx,dy*.7);if(d<bd){bd=d;bs=s}}});if(bs)return{k:bs.k,v:bs.id,h:bs.h};
  const h=hexAt(wx,wy);if(h<0||!G.land[h])return null;const d=G.distOf[h];return d>=0?{k:'dist',v:d,h}:{k:'hex',v:h,h}}
 
 /* ── 선택 / 상황 카드 ── */
 let sel=null,pickCb=null;
 function tap(px,py){const t=hitTest(px,py);if(pickCb){if(t){const cb=pickCb;endPick();cb(t)}return}if(!t){select(null);return}select(t)}
+const spotAt=h=>G.marks.find(m=>hdist(m.h,h)<=1)||null,portAt=h=>G.ports.find(p=>hdist(p.h,h)<=1)||null;
+function spotHtml(h){const m=spotAt(h),p=G.ter[h]===7?null:portAt(h);return(m?`<p style="font-size:12.5px;margin-top:3px"><b style="color:#e0a58f">◆ ${esc(m.n)}</b> ${esc(m.d)}</p>`:'')+(p?`<p style="font-size:12.5px;margin-top:3px"><b style="color:#8fc3d8">津 ${esc(p.n)}</b> 강을 평지처럼 빨리 건널 수 있는 나루</p>`:'')}
 function select(t){sel=t&&t.k==='hex'?null:t;renderCtx();draw()}
 function startPick(txt,cb){pickCb=cb;$('pickTxt').textContent=txt;$('pickBar').hidden=false;$('ctx').hidden=true}
 function endPick(){pickCb=null;$('pickBar').hidden=true;renderCtx()}
@@ -2405,8 +2471,9 @@ function renderCtx(){
   h+=`<div class="ca">${mine?`<button class="btn pri" data-a="deploy">출진</button><button class="btn" data-a="dom">내정</button><button class="btn" data-a="mil">군사</button><button class="btn" data-a="offs">인재 <small>${act}/${offs.length}</small></button>`:`<button class="btn pri" data-a="attack">공격</button><button class="btn" data-a="cplot">계략</button>${o?`<button class="btn" data-a="cinfo">무장 보기</button>`:''}`}</div>`}
  else if(sel.k==='pass'){const s=G.SI[sel.v],P2=S.passes[sel.v],o=P2.o;
   h=`<div class="cx">${sealH(o,40)}<div style="flex:1"><h3>${s.n}<small>관문</small></h3><p>${o?esc(facName(o))+' 세력':'공백'} · 적은 함락 전까지 지나갈 수 없다</p></div><button class="x" data-a="x">×</button></div><div class="cs"><div>내구<b>${man(P2.dur)}</b></div></div>${o!==P?`<div class="ca"><button class="btn pri" data-a="attack">공격</button></div>`:''}`}
+ else if(sel.k==='mark'){h=`<div class="cx"><span class="ty 병" style="width:40px;height:40px">◆</span><div style="flex:1"><h3>${esc(sel.v)}<small>명소</small></h3>${spotHtml(sel.h)}</div><button class="x" data-a="x">×</button></div>`}
  else if(sel.k==='dist'){const d=G.dists[sel.v],D=S.dist[sel.v],o=distOwner(sel.v),mine=o===P;
-  h=`<div class="cx"><span class="ty ${d.ty}" style="width:40px;height:40px">${d.ty}</span><div style="flex:1"><h3>${esc(d.n)}<small>${d.ty==='농'?'농업':d.ty==='상'?'상업':'병영'} ${D.lv}단계</small></h3><p>${o?esc(facName(o))+' 지배':'미지배'}${D.off!=null&&o?' · 담당 '+esc(nm(D.off)):''}</p>${sel.h!=null?`<p style="font-size:12.5px">지형 <b style="color:var(--ink)">${TER[G.ter[sel.h]].n}</b> · ${TER[G.ter[sel.h]].d}</p>`:''}</div><button class="x" data-a="x">×</button></div>
+  h=`<div class="cx"><span class="ty ${d.ty}" style="width:40px;height:40px">${d.ty}</span><div style="flex:1"><h3>${esc(d.n)}<small>${d.ty==='농'?'농업':d.ty==='상'?'상업':'병영'} ${D.lv}단계</small></h3><p>${o?esc(facName(o))+' 지배':'미지배'}${D.off!=null&&o?' · 담당 '+esc(nm(D.off)):''}</p>${sel.h!=null?`<p style="font-size:12.5px">지형 <b style="color:var(--ink)">${TER[G.ter[sel.h]].n}</b> · ${TER[G.ter[sel.h]].d}</p>`:''}${sel.h!=null?spotHtml(sel.h):''}</div><button class="x" data-a="x">×</button></div>
   <div class="ca">${mine?`<button class="btn" data-a="dassign">담당관 임명</button>`:`<button class="btn" data-a="persuade">지역회유</button><button class="btn pri" data-a="dgo">이곳으로 출진</button>`}</div>`}
  else if(sel.k==='unit'){const u=unitById(sel.v);if(!u){sel=null;el.hidden=true;return}const mine=u.f===P;const tg=u.tgt;const tgn=tg.k==='site'?SITES[tg.v].n:tg.k==='hex'?(G.distOf[tg.v]>=0?G.dists[G.distOf[tg.v]].n:'지점'):tg.k==='unit'?(unitById(tg.v)?nm(lead(unitById(tg.v)))+'대':'적 부대'):'귀환';
   h=`<div class="cx">${sealH(u.f,40)}<div style="flex:1"><h3>${esc(nm(lead(u)))}대<small>${u.form}</small></h3><p>${esc(facName(u.f))} 세력 · ${TER[G.ter[u.h]].n} · 목표 ${esc(tgn)}${!u.sup?' · <span class="bad">병참 단절</span>':''}${u.enc?' · <span class="bad">포위됨</span>':''}</p></div><button class="x" data-a="x">×</button></div>
