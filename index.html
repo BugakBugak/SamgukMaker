@@ -1375,7 +1375,7 @@ f:[
 ];
 
 /* 세력 색 */
-const PALETTE={indigo:'#3b4c8f',amber:'#d2a12c',green:'#3d8a5a',teal:'#2f8c8c',salmon:'#d0745b',ink:'#3a3442',gold:'#c9a227',olive:'#7d7a33',blue:'#2f5fb0',plum:'#8e3f7e',red:'#c0392b',white:'#c9c4b8',slate:'#5b6b7d',purple:'#6d4a9c',brown:'#8a5a33',cyan:'#3a9cc0',sand:'#b9a06a',rust:'#a4502b',mauve:'#9a6f8e',khaki:'#9b8a55',moss:'#5f7a3a',steel:'#6f8090',grey:'#7a7a7a',lilac:'#a28bc4',crimson:'#9e1f3a',lavender:'#8b7bb8',orange:'#d9822b'};
+const PALETTE={indigo:'#3048b8',amber:'#e39f12',green:'#22994a',teal:'#0f9e9e',salmon:'#ec6c9e',ink:'#4b3a78',gold:'#c4b000',olive:'#78871c',blue:'#2a6de0',plum:'#a8338f',red:'#d02626',white:'#b4c2d8',slate:'#4f6a8a',purple:'#7a3fc4',brown:'#8b4a1c',cyan:'#1aa6d8',sand:'#c9963f',rust:'#b8480f',mauve:'#b55c92',khaki:'#9c8722',moss:'#4f7a14',steel:'#6684a8',grey:'#767676',lilac:'#a27ae4'};
 
 /* 시정(정책) */
 const POLICIES=[
@@ -2250,13 +2250,15 @@ const cv=$('cv'),ctx=cv.getContext('2d');let dpr=1,cw=360,ch=600,cam={x:0,y:0,k:
 const HC=[...Array(6)].map((_,i)=>{const a=Math.PI/180*(60*i-30);return[Math.cos(a)*HR,Math.sin(a)*HR]});
 let PATHS=null;
 function hexPath(p,h){const x=HX[h],y=HY[h];p.moveTo(x+HC[0][0],y+HC[0][1]);for(let i=1;i<6;i++)p.lineTo(x+HC[i][0],y+HC[i][1]);p.closePath()}
+function edgeIn(p,a,b,t){const mx=(HX[a]+HX[b])/2,my=(HY[a]+HY[b])/2,dx=HX[b]-HX[a],dy=HY[b]-HY[a],l=Math.hypot(dx,dy),px=-dy/l*HR/2,py=dx/l*HR/2,ox=(HX[a]-mx)*t,oy=(HY[a]-my)*t;p.moveTo(mx+px*.92+ox,my+py*.92+oy);p.lineTo(mx-px*.92+ox,my-py*.92+oy)}
 function edge(p,a,b){const mx=(HX[a]+HX[b])/2,my=(HY[a]+HY[b])/2,dx=HX[b]-HX[a],dy=HY[b]-HY[a],l=Math.hypot(dx,dy),px=-dy/l*HR/2,py=dx/l*HR/2;p.moveTo(mx+px,my+py);p.lineTo(mx-px,my-py)}
 function buildPaths(){
- const fac=S.fl.map(()=>new Path2D()),bord=new Path2D(),dist=new Path2D(),grid=new Path2D(),ty={농:new Path2D(),상:new Path2D(),병:new Path2D()};const wild=new Path2D(),wedge=new Path2D();for(let h=0;h<NH;h++)if(G.wild[h]){hexPath(wild,h);for(let k=0;k<6;k++){const n=NB[h*6+k];if(n>=0&&G.land[n])edge(wedge,h,n)}}
+ const fac=S.fl.map(()=>new Path2D()),rim=S.fl.map(()=>new Path2D()),creg=new Path2D(),bord=new Path2D(),dist=new Path2D(),grid=new Path2D(),ty={농:new Path2D(),상:new Path2D(),병:new Path2D()};const wild=new Path2D(),wedge=new Path2D();for(let h=0;h<NH;h++)if(G.wild[h]){hexPath(wild,h);for(let k=0;k<6;k++){const n=NB[h*6+k];if(n>=0&&G.land[n])edge(wedge,h,n)}}
  for(let h=0;h<NH;h++){if(!G.land[h])continue;const o=S.own[h];if(o)hexPath(fac[o-1],h);hexPath(grid,h);
   const d=G.distOf[h];if(d>=0)hexPath(ty[G.dists[d].ty],h);
-  for(let k=0;k<3;k++){const n=NB[h*6+[0,4,5][k]];if(n<0||!G.land[n])continue;if(S.own[n]!==o)edge(bord,h,n);else if(G.distOf[n]!==G.distOf[h]||G.reg[n]!==G.reg[h])edge(dist,h,n)}}
- PATHS={fac,bord,dist,grid,ty,wild,wedge};dirty=0}
+  for(let k=0;k<6;k++){const n=NB[h*6+k];if(n<0||!G.land[n]){if(o&&n>=0&&!G.land[n]&&G.wild[n])edgeIn(rim[o-1],h,n,.28);continue}if(S.own[n]!==o){if(o)edgeIn(rim[o-1],h,n,.28);if(n<h)continue;edge(bord,h,n)}else if(n<h)continue;
+   if(G.reg[n]!==G.reg[h])edge(creg,h,n);else if(G.distOf[n]!==G.distOf[h])edge(dist,h,n)}}
+ PATHS={fac,rim,creg,bord,dist,grid,ty,wild,wedge};dirty=0}
 /* 변경(이민족) 표시 */
 const TRIBE_OF={wuwei:'강족',anding:'강족',tianshui:'강족',jinyang:'흉노',shangdang:'흉노',ji:'선비',beiping:'선비',xiangping:'오환',yunnan:'남만',jianning:'남만',yongan:'남만',jiangzhou:'남만',jianan:'산월',kuaiji:'산월',wu:'산월',lujiang:'산월',chaisang:'산월',jiaozhi:'남이',cangwu:'남이',nanhai:'남이',guiyang:'무릉만',lingling:'무릉만',wuling:'무릉만',changsha:'무릉만'};
 let WILDL=null;function wildLabels(){const g={};for(let h=0;h<NH;h++)if(G.wild[h]){let b=0,bd=1e9;for(let k=0;k<NC;k++){const d=hdist(h,SITES[k].h);if(d<bd){bd=d;b=k}}const t=TRIBE_OF[SITES[b].id]||'이민족';(g[t]=g[t]||[]).push(h)}
@@ -2274,11 +2276,17 @@ function render(){
  ctx.setTransform(dpr*k,0,0,dpr*k,-cam.x*dpr*k,-cam.y*dpr*k);
  if(TERR){try{ctx.drawImage(TERR,0,0,W,H)}catch(e){TERR=null}}
  ctx.fillStyle='rgba(70,52,30,.2)';ctx.fill(PATHS.wild);ctx.strokeStyle='rgba(70,52,30,.45)';ctx.lineWidth=1.2/k;ctx.setLineDash([2/k,3/k]);ctx.stroke(PATHS.wedge);ctx.setLineDash([]);
- if(mode==='fac'){S.fl.forEach((f,i)=>{if(!S.facs[f].alive)return;ctx.globalAlpha=.4;ctx.fillStyle=S.facs[f].col;ctx.fill(PATHS.fac[i])});ctx.globalAlpha=1}
+ if(mode==='fac'){S.fl.forEach((f,i)=>{if(!S.facs[f].alive)return;ctx.globalAlpha=.5;ctx.fillStyle=S.facs[f].col;ctx.fill(PATHS.fac[i])});ctx.globalAlpha=1}
  else{const c={농:'#5f8a37',상:'#c09a2c',병:'#a33a30'};for(const t in c){ctx.globalAlpha=.32;ctx.fillStyle=c[t];ctx.fill(PATHS.ty[t])}ctx.globalAlpha=1}
- if(k>1.7){ctx.strokeStyle='rgba(0,0,0,.08)';ctx.lineWidth=.8/k;ctx.stroke(PATHS.grid)}
- if(k>.9){ctx.strokeStyle='rgba(30,25,18,.28)';ctx.lineWidth=1/k;ctx.setLineDash([3/k,3/k]);ctx.stroke(PATHS.dist);ctx.setLineDash([])}
- ctx.strokeStyle='rgba(20,15,10,.8)';ctx.lineWidth=Math.max(1.6/k,.9);ctx.stroke(PATHS.bord);
+ if(k>1.7){ctx.strokeStyle='rgba(0,0,0,.07)';ctx.lineWidth=.8/k;ctx.stroke(PATHS.grid)}
+ /* 지역(마을) 경계: 확대했을 때만 옅은 점선 */
+ if(k>1.1){ctx.strokeStyle='rgba(30,25,18,.32)';ctx.lineWidth=1/k;ctx.setLineDash([2.5/k,3/k]);ctx.stroke(PATHS.dist);ctx.setLineDash([])}
+ /* 도시 경계: 항상 실선 */
+ ctx.lineCap='round';ctx.strokeStyle='rgba(255,250,238,.6)';ctx.lineWidth=Math.max(3.4/k,1.7);ctx.stroke(PATHS.creg);
+ ctx.strokeStyle='rgba(28,22,14,.75)';ctx.lineWidth=Math.max(1.4/k,.8);ctx.stroke(PATHS.creg);
+ /* 세력 테두리: 안쪽에 세력색 띠 + 진한 경계선 */
+ if(mode==='fac'){S.fl.forEach((f,i)=>{if(!S.facs[f].alive)return;ctx.strokeStyle=S.facs[f].col;ctx.globalAlpha=.95;ctx.lineWidth=Math.max(3.4,4/k);ctx.stroke(PATHS.rim[i])});ctx.globalAlpha=1}
+ ctx.strokeStyle='rgba(18,12,6,.9)';ctx.lineWidth=Math.max(2/k,1.1);ctx.stroke(PATHS.bord);
  /* 선택 부대 경로 */
  const su=sel&&sel.k==='unit'?unitById(sel.v):null;
  if(su&&su.path&&su.path.length){ctx.strokeStyle='rgba(200,55,45,.9)';ctx.lineWidth=2.2/k;ctx.setLineDash([5/k,4/k]);ctx.beginPath();ctx.moveTo(HX[su.h],HY[su.h]);su.path.forEach(h=>ctx.lineTo(HX[h],HY[h]));ctx.stroke();ctx.setLineDash([])}
