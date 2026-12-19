@@ -214,7 +214,7 @@ input,textarea{font:16px var(--ui);color:var(--ink);background:var(--pn2);border
 <main id="stage">
 <canvas id="cv" aria-label="천하 지도"></canvas>
 <div id="quick"><button id="qCity" aria-label="도시 목록"></button><button id="qUnit" aria-label="부대 목록"></button></div>
-<div class="mc"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zhome" aria-label="본거지로"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button><button id="zmode" aria-label="지역 보기" aria-pressed="false" style="font-size:13px">지역</button></div>
+<div class="mc"><button id="zin" aria-label="확대">+</button><button id="zout" aria-label="축소">−</button><button id="zhome" aria-label="본거지로"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg></button><button id="zmode" aria-label="지도 보기 전환" aria-pressed="false" style="font-size:13px">지형</button></div>
 <div id="ticker"></div>
 <div id="pickBar" hidden><span id="pickTxt"></span><button class="btn sm ghost" id="pickNo" style="color:#fff;border-color:#fff">취소</button></div>
 <div id="prog" hidden><span id="progTxt"></span><div class="bar"><i id="progBar" style="width:0"></i></div><button class="btn sm ghost" id="skip">건너뛰기</button></div>
@@ -1237,7 +1237,20 @@ const ROSTER_SRC=`
 `;
 
 /* 묵운천하 데이터 — 능력치는 이 게임의 자체 설정(연의 평판 기준)이며, 게임 안 편집기로 바꿀 수 있다 */
-const MS=2;/* 지도 배율: 1이면 예전 크기 */
+const MS=2;
+/* 지형: mv 이동 비용, df 그 칸에 선 부대의 방어 배율, fd 병량 소모 배율 */
+const TER=[
+ {n:'평지',mv:1,df:1,fd:1,c:'#e3dccb',d:'이동·방어 보통'},
+ {n:'하천',mv:1.6,df:.85,fd:1,c:'#97b6c4',d:'건너기 느리고 물 위에서 싸우면 불리'},
+ {n:'산지',mv:2.4,df:1.3,fd:1.1,c:'#b9a888',d:'매우 느리지만 방어 +30%'},
+ {n:'숲',mv:1.5,df:1.12,fd:1,c:'#9fb582',d:'느리고 방어 +12%, 화계에 약함'},
+ {n:'구릉',mv:1.3,df:1.12,fd:1,c:'#d2bf96',d:'조금 느리고 방어 +12%'},
+ {n:'습지',mv:2,df:.9,fd:1.1,c:'#a9bba6',d:'느리고 방어 -10%, 불이 잘 안 붙음'},
+ {n:'황야',mv:1.15,df:1,fd:1.4,c:'#e6d3a2',d:'빠르지만 병량 소모 +40%'}];
+/* 지형 분포 (경도, 위도, 반경) */
+const MARSH=[[113.2,30.0,1.0,.45],[112.6,29.15,.55,.4],[116.3,29.1,.45,.6],[120.2,31.2,.35,.3],[116.1,35.4,.35,.25],[117.6,33.0,.7,.3],[119.4,33.3,.5,.4],[115.4,33.4,.35,.25],[121.2,31.0,.5,.3]];
+const FOREST=[[110.5,24.6,3.2,1.8],[117.3,26.3,1.7,1.9],[104.6,25.6,2.6,1.7],[107.6,31.0,1.6,1.3],[110.8,28.2,1.6,1.3],[118.6,29.6,1.3,1.0],[124.2,41.3,1.6,1.0],[102.5,30.5,1.0,1.2],[114.2,26.6,1.2,1.0],[106.2,34.0,1.0,.5],[111.6,31.8,.9,.6],[116,31,1.2,.5]];
+const HILL=[[117.6,36.2,1.3,.7],[120.4,29.6,1.0,.6],[110.6,36.2,1.2,1.0],[113.2,33.9,.6,.35],[118.2,32.2,.8,.4],[105.6,33.6,1.0,.6],[121.6,40.6,1.0,.5],[109.2,27.0,1.2,1.0]];/* 지도 배율: 1이면 예전 크기 */
 const W=1000*MS,H=950*MS;
 const X=lon=>((lon-99)*38+30)*MS,Y=lat=>((42.3-lat)*42+20)*MS;
 
@@ -1271,7 +1284,7 @@ const TRAITS={
  '패도':'공격 +10%, 모병 +20%','왕도':'충성 하락 없음, 등용 +15','인덕':'사기 회복 +, 부하 충성 유지','신산':'전법 게이지 +50%',
  '맹장':'공격 +15%','철벽':'방어 +20%','신속':'이동 +25%','명성':'지나간 주변 헥스까지 점령','둔전':'농업 개발 +50%',
  '상재':'상업 개발 +50%','모병':'모병 +30%','조련':'훈련 +40%','공성':'공성 피해 +60%','보급':'병량 소비 -40%',
- '변설':'외교·회유 +15','책사':'계략 성공 +15','수군':'강 지형 패널티 없음','산악':'산지 패널티 없음','위압':'인접 적 사기 감소','요술':'전법 게이지 +25%, 계략 +10'};
+ '변설':'외교·회유 +15','책사':'계략 성공 +15','수군':'하천·습지 이동 패널티 없음, 하천 방어 +20%','산악':'산지·숲·구릉에서 빠르게 이동','위압':'인접 적 사기 감소','요술':'전법 게이지 +25%, 계략 +10'};
 /* 전법 */
 const TACTICS={
  '돌격':'인접 적 1부대에 큰 피해','돌파':'인접 적에 피해 + 저지','난사':'2칸 안 적에 피해(반격 없음)','화계':'2칸 안 적에 피해 + 화상',
@@ -1474,8 +1487,15 @@ const G=(()=>{
  const rv=RIVERS.map(r=>r.map(([lo,la])=>[X(lo),Y(la)]));
  const segd=(x,y,[ax,ay],[bx,by])=>{const dx=bx-ax,dy=by-ay,t=clamp(((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy),0,1);return Math.hypot(x-ax-t*dx,y-ay-t*dy)};
  for(let i=0;i<NH;i++){const x=HX[i],y=HY[i];if(x<4||y<4||x>W-4||y>H-4||inPoly(x,y,sea))continue;land[i]=1;
-  if(MTN.some(([lo,la,rx,ry])=>((x-X(lo))/((rx*38+8)*MS))**2+((y-Y(la))/((ry*42+8)*MS))**2<=1))ter[i]=2;
-  else if(rv.some(r=>r.some((p,k)=>k&&segd(x,y,r[k-1],p)<7)))ter[i]=1}
+  const lo=(x/MS-30)/38+99,la=42.3-(y/MS-20)/42;
+  const ell=(L,s=1,pad=0)=>L.some(([a,b,rx,ry])=>((lo-a)/(rx*s+pad))**2+((la-b)/(ry*s+pad))**2<=1);
+  const nz=Math.sin(lo*2.3+la*1.7)*.45+Math.sin(lo*.9-la*3.1+1.7)*.35+Math.sin(lo*5.3+la*4.1+.4)*.2;
+  if(ell(MTN,1,8/40))ter[i]=2;
+  else if(rv.some(r=>r.some((p,k)=>k&&segd(x,y,r[k-1],p)<8.5)))ter[i]=1;
+  else if(ell(MARSH)&&nz>-.6)ter[i]=5;
+  else if((ell(MTN,1.4,.3)&&nz>-.1)||(ell(HILL)&&nz>-.4))ter[i]=4;
+  else if((lo<104.6&&la>35.4)||(la>40.7&&lo<118.5)||ell([[108.6,39.4,1.7,.9],[106,38,1.2,1]]))ter[i]=6;
+  else if(ell(FOREST)&&nz>-.35)ter[i]=3}
  /* 거점 */
  const sites=[],siteAt=new Int16Array(NH).fill(-1);
  const place=(x,y)=>{let h=hexAt(x,y);if(!land[h]||siteAt[h]>=0){let b=-1,bd=1e9;for(let i=0;i<NH;i++)if(land[i]&&siteAt[i]<0){const d=(HX[i]-x)**2+(HY[i]-y)**2;if(d<bd){bd=d;b=i}}h=b}return h};
@@ -1484,7 +1504,7 @@ const G=(()=>{
  const SI={};sites.forEach(s=>SI[s.id]=s);
  /* 영역: 인구 가중 다중 출발 다익스트라 (가산 가중 → 영역이 끊기지 않음) */
  const nc=CITY.length,reg=new Int16Array(NH).fill(-1),dist=new Float64Array(NH).fill(1e9),raw=new Float64Array(NH).fill(1e9),par=new Int32Array(NH).fill(-1);
- const cost=i=>ter[i]===2?3:ter[i]===1?1.6:1;
+ const cost=i=>ter[i]===2?3:TER[ter[i]].mv;
  const pops=CITY.map(c=>POP140[c[0]]||10),med=pops.slice().sort((a,b)=>a-b)[nc>>1];
  const bon=pops.map(p=>clamp(Math.log2(p/med)*1.1,-1.2,1.4)*MS),off=bon.map(b=>1.4*MS-b);
  const rmax=pops.map(p=>clamp(1+Math.sqrt(p)*.85,4.5,9)*MS);
@@ -1566,7 +1586,7 @@ function resolve(name,y){const c=ROS.filter(r=>r.n===name);if(!c.length)return-1
 
 function newGame(sid,pf,opt){
  const sc=SCENARIOS.find(s=>s.id===sid);RNG=Math.random;buildRos(CUSTOM);
- S={v:5,cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
+ S={v:6,cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
  ROS.forEach(r=>{if(r.cust)r.home=r.loc0==='random'||!G.SI[r.loc0]?pick(CITY)[0]:r.loc0});
  ROS.forEach((r,i)=>{S.offs.push({f:null,c:r.home,st:r.a>sc.y?'unborn':sc.y>=r.d?'dead':'ronin',loy:70,job:null,u:0,act:-1,found:false,cap:null,mer:0,ov:STAT_OV[r.n]?STAT_OV[r.n].slice():null})});
  const taken=new Set();
@@ -1619,7 +1639,7 @@ const distOwner=d=>fOf(G.dists[d].core);
 
 /* ── 길찾기 ── */
 class Heap{constructor(){this.a=[]}push(p,v){const a=this.a;a.push([p,v]);let i=a.length-1;while(i>0){const j=(i-1)>>1;if(a[j][0]<=a[i][0])break;[a[i],a[j]]=[a[j],a[i]];i=j}}pop(){const a=this.a,t=a[0],l=a.pop();if(a.length){a[0]=l;let i=0;for(;;){let m=i;const L=2*i+1,R=L+1;if(L<a.length&&a[L][0]<a[m][0])m=L;if(R<a.length&&a[R][0]<a[m][0])m=R;if(m===i)break;[a[i],a[m]]=[a[m],a[i]];i=m}}return t}get size(){return this.a.length}}
-function moveCost(u,h){const t=G.ter[h];let c=t===2?(u&&hasOff(u,'산악')?1.2:2.4):t===1?(u&&hasOff(u,'수군')?1:1.6):1;const o=fOf(h);if(o&&u&&!friendly(o,u.f))c*=1.15;return c}
+function moveCost(u,h){const t=G.ter[h];let c=TER[t].mv;if(u){if(hasOff(u,'산악')&&(t===2||t===3||t===4))c=Math.min(c,1.2);if(hasOff(u,'수군')&&(t===1||t===5))c=1}const o=fOf(h);if(o&&u&&!friendly(o,u.f))c*=1.15;return c}
 function passable(f,h,ignorePass){if(!G.land[h])return false;const s=G.siteAt[h];if(s<0)return true;const o=siteO(SITES[s]);if(o&&friendly(o,f))return true;if(ignorePass&&SITES[s].k==='pass')return true;return false}
 function findPath(u,from,goals,opts={}){
  const gs=new Set(goals);if(!gs.size)return null;if(gs.has(from))return[];
@@ -1636,7 +1656,7 @@ const hasOff=(u,t)=>u.o.some(i=>hasTr(i,t));
 const lead=u=>u.o[0];
 const maxSt=(u,k)=>Math.max(...u.o.map(i=>st(i,k)));
 function atkPow(u){let p=(st(lead(u),0)*.6+maxSt(u,1)*.4)/70*FORMS[u.form].a;if(hasOff(u,'맹장'))p*=1.15;if(hasOff(u,'패도'))p*=1.1;if(!u.sup)p*=.8;return p*(.55+u.mor/220)}
-function defPow(u){let p=(st(lead(u),0)*.7+maxSt(u,2)*.3)/70*FORMS[u.form].df;if(hasOff(u,'철벽'))p*=1.2;if(G.ter[u.h]===2)p*=1.25;if(u.s.w>0)p*=1.6;if(u.enc)p*=.75;return p}
+function defPow(u){let p=(st(lead(u),0)*.7+maxSt(u,2)*.3)/70*FORMS[u.form].df;if(hasOff(u,'철벽'))p*=1.2;p*=TER[G.ter[u.h]].df;if(G.ter[u.h]===1&&hasOff(u,'수군'))p*=1.2;if(u.s.w>0)p*=1.6;if(u.enc)p*=.75;return p}
 function tgtGoals(u){const t=u.tgt;if(!t)return[];
  if(t.k==='site'){const s=SITES[t.v];const o=siteO(s);if(friendly(o,u.f))return[s.h];return ring(s.h).filter(h=>G.land[h]&&G.siteAt[h]<0)}
  if(t.k==='hex')return[t.v];
@@ -1773,7 +1793,7 @@ function fireTactic(u){
   case'돌파':if(adj.length){const e=big(adj);D(e,2.5);e.s.p=2}break;
   case'일기당천':if(adj.length){const e=big(adj);D(e,4);e.mor-=15}break;
   case'난사':if(r2.length)D(big(r2),2.2);break;
-  case'화계':if(r2.length){const e=big(r2);D(e,1.6);e.s.b=3}break;
+  case'화계':if(r2.length){const e=big(r2);const t=G.ter[e.h];D(e,t===3?2.2:t===5||t===1?1.1:1.6);e.s.b=t===3?4:t===5||t===1?1:3}break;
   case'매복':if(r2.length){const e=big(r2);D(e,2);e.s.p=3}break;
   case'낙석':if(r2.length)D(big(r2),G.ter[u.h]===2?2.6:1.8);break;
   case'혼란':if(r3.length){const e=big(r3);e.s.c=3;tg=e;used=true}break;
@@ -1810,7 +1830,7 @@ function stepDay(){
   const F=S.facs[u.f];
   u.sup=sets[u.f]&&sets[u.f][u.h]?1:0;
   let encn=0;for(const n of ring(u.h)){const o=fOf(n);const e=OCC[n]&&unitById(OCC[n]);if(!G.land[n]||(o&&o!==u.f&&!friendly(o,u.f))||(e&&e.f!==u.f&&!friendly(e.f,u.f)))encn++}u.enc=encn>=5;
-  let use=u.tr*.004*(hasOff(u,'보급')?.6:1)*(pol(u.f,'supply')?.7:1);
+  let use=u.tr*.004*TER[G.ter[u.h]].fd*(hasOff(u,'보급')?.6:1)*(pol(u.f,'supply')?.7:1);
   if(u.sup){if(F.food>=use)F.food-=use;else{u.food-=use}}else{u.food-=use;u.mor-=3}
   if(u.food<0){u.food=0;u.tr*=.97;u.mor-=2}
   if(u.enc)u.mor-=1;
@@ -2148,7 +2168,7 @@ function propAnswer(p,yes){const f=p.f;S.props=S.props.filter(x=>x!==p);if(!yes|
 function rle(a){let o=[],p=a[0],n=0;for(let i=0;i<a.length;i++){if(a[i]===p)n++;else{o.push(p,n);p=a[i];n=1}}o.push(p,n);return o}
 function unrle(r){const a=new Int16Array(NH);let k=0;for(let i=0;i<r.length;i+=2)for(let j=0;j<r[i+1];j++)a[k++]=r[i];return a}
 function serialize(){const c=Object.assign({},S,{own:rle(S.own),fx:[]});return JSON.stringify(c)}
-function deserialize(txt){const o=JSON.parse(txt);if(o&&o.v<5)throw new Error('old');if(!o||o.v!==5||!o.facs||!Array.isArray(o.offs))throw new Error('bad');buildRos(o.cust||[]);if(o.offs.length!==ROS.length)throw new Error('bad');o.own=unrle(o.own);o.fx=[];o.blog=[];return o}
+function deserialize(txt){const o=JSON.parse(txt);if(o&&o.v<6)throw new Error('old');if(!o||o.v!==6||!o.facs||!Array.isArray(o.offs))throw new Error('bad');buildRos(o.cust||[]);if(o.offs.length!==ROS.length)throw new Error('bad');o.own=unrle(o.own);o.fx=[];o.blog=[];return o}
 function load(o){S=o;rebuildOcc()}
 
 /* ───────── 화면 ───────── */
@@ -2226,6 +2246,10 @@ function bake(){
   /* 땅 + 얼룩 */
   g.fillStyle='#e3dccb';g.fillRect(0,0,W,H);
   for(let i=0;i<260*MS*MS;i++){const x=R2()*W,y=R2()*H,r=(20+R2()*90)*MS;const gr=g.createRadialGradient(x,y,0,x,y,r);gr.addColorStop(0,`rgba(120,95,55,${.04+R2()*.05})`);gr.addColorStop(1,'rgba(120,95,55,0)');g.fillStyle=gr;g.fillRect(x-r,y-r,r*2,r*2)}
+  /* 지형 바탕색 (칸 단위) */
+  const hp=(h,s)=>{g.beginPath();g.moveTo(HX[h]+HC[0][0]*s,HY[h]+HC[0][1]*s);for(let i=1;i<6;i++)g.lineTo(HX[h]+HC[i][0]*s,HY[h]+HC[i][1]*s);g.closePath()};
+  const TH=[];for(let h=0;h<NH;h++)if((G.land[h]||G.wild[h])&&G.ter[h])TH.push(h);
+  TH.forEach(h=>{const t=G.ter[h];hp(h,1.06);g.fillStyle=TER[t].c;g.globalAlpha=t===1?.75:t===4?.5:.65;g.fill()});g.globalAlpha=1;
   /* 바다 */
   const cp=pj(COAST);const sea=()=>{g.beginPath();curve(cp);g.lineTo(W+40,H+40);g.lineTo(W+40,cp[0][1]);g.closePath()};
   sea();g.fillStyle='#bcc5c0';g.fill();
@@ -2237,10 +2261,16 @@ function bake(){
   /* 강 */
   g.lineCap='round';g.lineJoin='round';RIVERS.forEach(r=>{g.beginPath();curve(pj(r));g.strokeStyle='#bcc5c0';g.lineWidth=6;g.stroke()});
   RIVERS.forEach((r,i)=>{g.beginPath();curve(pj(r));g.strokeStyle='rgba(28,27,25,.55)';g.lineWidth=i<2?1.8:1.2;g.stroke()});
-  /* 산 */
-  let mt=[];MTN.forEach(([lo,la,rx,ry,n])=>{for(let i=0;i<Math.round(n*MS*1.6);i++){const x=X(lo+(R2()*2-1)*rx),y=Y(la+(R2()*2-1)*ry),w=(8+R2()*9)*(MS>1?1.35:1),h=w*(.7+R2()*.5);mt.push([x,y,w,h])}});mt.sort((a,b)=>a[1]-b[1]);
-  mt.forEach(([x,y,w,h])=>{g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x-w*.35,y-h*.95,x,y-h);g.quadraticCurveTo(x+w*.4,y-h*.6,x+w,y);g.closePath();g.fillStyle='#e3dccb';g.fill();g.fillStyle='rgba(28,27,25,.12)';g.fill();g.strokeStyle='rgba(28,27,25,.55)';g.lineWidth=1.2;g.stroke();
-   g.beginPath();g.moveTo(x,y-h);g.quadraticCurveTo(x+w*.12,y-h*.45,x+w*.3,y);g.strokeStyle='rgba(28,27,25,.3)';g.lineWidth=1;g.stroke()});
+  /* 지형 그림 */
+  const jt=()=>(R2()-.5)*HR*.7;
+  TH.forEach(h=>{const t=G.ter[h],x0=HX[h],y0=HY[h];
+   if(t===3){for(let i=0;i<2;i++){const x=x0+jt(),y=y0+jt()+2,r=2.6+R2()*1.4;g.strokeStyle='rgba(40,48,25,.6)';g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+r*1.3);g.stroke();g.beginPath();g.arc(x,y-r*.2,r,0,7);g.fillStyle='rgba(78,104,52,.75)';g.fill();g.stroke()}}
+   else if(t===4){for(let i=0;i<2;i++){const x=x0+jt(),y=y0+jt()+3,w=4+R2()*3;g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x,y-w*1.1,x+w,y);g.strokeStyle='rgba(70,52,30,.5)';g.lineWidth=1.1;g.stroke()}}
+   else if(t===5){g.strokeStyle='rgba(40,70,60,.55)';g.lineWidth=.9;for(let i=0;i<3;i++){const x=x0+jt(),y=y0+jt();g.beginPath();g.moveTo(x-4,y+2);g.lineTo(x+4,y+2);g.moveTo(x-1.5,y+2);g.lineTo(x-2.5,y-3);g.moveTo(x+1,y+2);g.lineTo(x+1.5,y-3.5);g.stroke()}}
+   else if(t===6){g.fillStyle='rgba(120,90,40,.4)';for(let i=0;i<5;i++){g.fillRect(x0+jt(),y0+jt(),1.3,1.3)}}});
+  /* 산: 산지 칸마다 하나씩 */
+  TH.filter(h=>G.ter[h]===2).map(h=>[HX[h]+jt()*.6,HY[h]+jt()*.5+4,8+R2()*5]).sort((a,b)=>a[1]-b[1]).forEach(([x,y,w])=>{const h=w*(.85+R2()*.45);g.beginPath();g.moveTo(x-w,y);g.quadraticCurveTo(x-w*.35,y-h*.95,x,y-h);g.quadraticCurveTo(x+w*.4,y-h*.6,x+w,y);g.closePath();g.fillStyle='#d8ccb0';g.fill();g.fillStyle='rgba(28,27,25,.14)';g.fill();g.strokeStyle='rgba(28,27,25,.6)';g.lineWidth=1.2;g.stroke();
+   g.beginPath();g.moveTo(x,y-h);g.quadraticCurveTo(x+w*.12,y-h*.45,x+w*.3,y);g.strokeStyle='rgba(28,27,25,.32)';g.lineWidth=1;g.stroke()});
   /* 종이 결 */
   for(let i=0;i<9000*MS*MS*.7;i++){g.fillStyle=`rgba(28,27,25,${R2()*.07})`;g.fillRect(R2()*W,R2()*H,.6+R2(),.6+R2())}
   TERR=c}catch(e){TERR=null}
@@ -2277,8 +2307,8 @@ function render(){
  ctx.setTransform(dpr*k,0,0,dpr*k,-cam.x*dpr*k,-cam.y*dpr*k);
  if(TERR){try{ctx.drawImage(TERR,0,0,W,H)}catch(e){TERR=null}}
  ctx.fillStyle='rgba(70,52,30,.2)';ctx.fill(PATHS.wild);ctx.strokeStyle='rgba(70,52,30,.45)';ctx.lineWidth=1.2/k;ctx.setLineDash([2/k,3/k]);ctx.stroke(PATHS.wedge);ctx.setLineDash([]);
- if(mode==='fac'){S.fl.forEach((f,i)=>{if(!S.facs[f].alive)return;ctx.globalAlpha=.5;ctx.fillStyle=S.facs[f].col;ctx.fill(PATHS.fac[i])});ctx.globalAlpha=1}
- else{const c={농:'#5f8a37',상:'#c09a2c',병:'#a33a30'};for(const t in c){ctx.globalAlpha=.32;ctx.fillStyle=c[t];ctx.fill(PATHS.ty[t])}ctx.globalAlpha=1}
+ if(mode==='fac'){S.fl.forEach((f,i)=>{if(!S.facs[f].alive)return;ctx.globalAlpha=.42;ctx.fillStyle=S.facs[f].col;ctx.fill(PATHS.fac[i])});ctx.globalAlpha=1}
+ else if(mode==='dist'){const c={농:'#5f8a37',상:'#c09a2c',병:'#a33a30'};for(const t in c){ctx.globalAlpha=.32;ctx.fillStyle=c[t];ctx.fill(PATHS.ty[t])}ctx.globalAlpha=1}
  if(k>1.7){ctx.strokeStyle='rgba(0,0,0,.07)';ctx.lineWidth=.8/k;ctx.stroke(PATHS.grid)}
  /* 지역(마을) 경계: 확대했을 때만 옅은 점선 */
  if(k>1.1){ctx.strokeStyle='rgba(30,25,18,.32)';ctx.lineWidth=1/k;ctx.setLineDash([2.5/k,3/k]);ctx.stroke(PATHS.dist);ctx.setLineDash([])}
@@ -2286,7 +2316,7 @@ function render(){
  ctx.lineCap='round';ctx.strokeStyle='rgba(255,250,238,.6)';ctx.lineWidth=Math.max(3.4/k,1.7);ctx.stroke(PATHS.creg);
  ctx.strokeStyle='rgba(28,22,14,.75)';ctx.lineWidth=Math.max(1.4/k,.8);ctx.stroke(PATHS.creg);
  /* 세력 테두리: 안쪽에 세력색 띠 + 진한 경계선 */
- if(mode==='fac'){S.fl.forEach((f,i)=>{if(!S.facs[f].alive)return;ctx.strokeStyle=S.facs[f].col;ctx.globalAlpha=.95;ctx.lineWidth=Math.max(3.4,4/k);ctx.stroke(PATHS.rim[i])});ctx.globalAlpha=1}
+ if(mode!=='dist'){S.fl.forEach((f,i)=>{if(!S.facs[f].alive)return;ctx.strokeStyle=S.facs[f].col;ctx.globalAlpha=.95;ctx.lineWidth=Math.max(3.4,4/k);ctx.stroke(PATHS.rim[i])});ctx.globalAlpha=1}
  ctx.strokeStyle='rgba(18,12,6,.9)';ctx.lineWidth=Math.max(2/k,1.1);ctx.stroke(PATHS.bord);
  /* 선택 부대 경로 */
  const su=sel&&sel.k==='unit'?unitById(sel.v):null;
@@ -2323,6 +2353,8 @@ function render(){
   const tags=[];if(!u.sup)tags.push(['단','#e06a5a']);if(u.enc)tags.push(['포','#e06a5a']);if(u.s.c)tags.push(['혼','#b07ad6']);if(u.s.p)tags.push(['저','#5aa0e0']);if(u.s.b)tags.push(['화','#ff8a3d']);
   tags.forEach(([t,c],i)=>{ctx.fillStyle=c;ctx.beginPath();ctx.arc(x+w/2+5,y-h/2+4+i*11,5.5,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.font='800 8.5px Pretendard Variable,Pretendard,sans-serif';ctx.fillText(t,x+w/2+5,y-h/2+4.5+i*11)});
   if(u.g>=90){ctx.strokeStyle='#ffd36a';ctx.lineWidth=2;ctx.strokeRect(x-w/2-2,y-h/2-2,w+4,h+4)}});
+ if(mode==='ter'){const L=[1,2,3,4,5,6];const bx=10,by=ch-150-L.length*22;ctx.fillStyle='rgba(15,13,10,.82)';ctx.beginPath();ctx.roundRect?ctx.roundRect(bx,by,222,L.length*22+14,10):ctx.rect(bx,by,222,L.length*22+14);ctx.fill();ctx.font='700 12.5px Pretendard Variable,Pretendard,sans-serif';ctx.textAlign='left';ctx.textBaseline='middle';
+  L.forEach((t,i)=>{const y=by+18+i*22;ctx.fillStyle=TER[t].c;ctx.fillRect(bx+10,y-7,16,14);ctx.fillStyle='#f6efe0';ctx.fillText(TER[t].n+'  이동 '+TER[t].mv+(TER[t].df!==1?' · 방어 '+(TER[t].df>1?'+':'')+Math.round((TER[t].df-1)*100)+'%':TER[t].fd>1?' · 병량↑':''),bx+32,y)})}
  /* 효과 */
  FX=FX.filter(f=>now-f.t0<f.life);
  FX.forEach(f=>{const p=(now-f.t0)/f.life,x=sx(HX[f.h]),y=sy(HY[f.h])-6;ctx.globalAlpha=1-p;
@@ -2348,7 +2380,7 @@ cv.addEventListener('pointerup',pup);cv.addEventListener('pointercancel',pup);
 cv.addEventListener('wheel',e=>{e.preventDefault();const b=cv.getBoundingClientRect();zoomAt(e.clientX-b.left,e.clientY-b.top,e.deltaY>0?1/1.15:1.15)},{passive:false});
 $('zin').onclick=()=>zoomAt(cw/2,ch/2,1.35);$('zout').onclick=()=>zoomAt(cw/2,ch/2,1/1.35);
 $('zhome').onclick=()=>{const c=S.facs[S.player].cap;const id=S.cities[c]&&S.cities[c].o===S.player?c:facCities(S.player)[0];if(id){focus(G.SI[id].h,1.1);select({k:'city',v:id})}};
-$('zmode').onclick=()=>{mode=mode==='fac'?'dist':'fac';$('zmode').setAttribute('aria-pressed',mode==='dist');draw();toast(mode==='dist'?'지역 보기: 농업·상업·병영':'세력 보기')};
+$('zmode').onclick=()=>{mode=mode==='fac'?'ter':mode==='ter'?'dist':'fac';$('zmode').textContent=mode==='fac'?'지형':mode==='ter'?'지역':'세력';$('zmode').setAttribute('aria-pressed',mode!=='fac');draw();toast(mode==='dist'?'지역 보기: 농업·상업·병영':mode==='ter'?'지형 보기: 산지·숲·구릉·습지·황야·하천':'세력 보기')};
 addEventListener('resize',()=>{if(S)resize()});
 function focus(h,k){if(k)cam.k=k;cam.x=HX[h]-cw/2/cam.k;cam.y=HY[h]-ch*.38/cam.k;clampCam();draw()}
 function hitTest(px,py){const wx=cam.x+px/cam.k,wy=cam.y+py/cam.k;
@@ -2374,10 +2406,10 @@ function renderCtx(){
  else if(sel.k==='pass'){const s=G.SI[sel.v],P2=S.passes[sel.v],o=P2.o;
   h=`<div class="cx">${sealH(o,40)}<div style="flex:1"><h3>${s.n}<small>관문</small></h3><p>${o?esc(facName(o))+' 세력':'공백'} · 적은 함락 전까지 지나갈 수 없다</p></div><button class="x" data-a="x">×</button></div><div class="cs"><div>내구<b>${man(P2.dur)}</b></div></div>${o!==P?`<div class="ca"><button class="btn pri" data-a="attack">공격</button></div>`:''}`}
  else if(sel.k==='dist'){const d=G.dists[sel.v],D=S.dist[sel.v],o=distOwner(sel.v),mine=o===P;
-  h=`<div class="cx"><span class="ty ${d.ty}" style="width:40px;height:40px">${d.ty}</span><div style="flex:1"><h3>${esc(d.n)}<small>${d.ty==='농'?'농업':d.ty==='상'?'상업':'병영'} ${D.lv}단계</small></h3><p>${o?esc(facName(o))+' 지배':'미지배'}${D.off!=null&&o?' · 담당 '+esc(nm(D.off)):''}</p></div><button class="x" data-a="x">×</button></div>
+  h=`<div class="cx"><span class="ty ${d.ty}" style="width:40px;height:40px">${d.ty}</span><div style="flex:1"><h3>${esc(d.n)}<small>${d.ty==='농'?'농업':d.ty==='상'?'상업':'병영'} ${D.lv}단계</small></h3><p>${o?esc(facName(o))+' 지배':'미지배'}${D.off!=null&&o?' · 담당 '+esc(nm(D.off)):''}</p>${sel.h!=null?`<p style="font-size:12.5px">지형 <b style="color:var(--ink)">${TER[G.ter[sel.h]].n}</b> · ${TER[G.ter[sel.h]].d}</p>`:''}</div><button class="x" data-a="x">×</button></div>
   <div class="ca">${mine?`<button class="btn" data-a="dassign">담당관 임명</button>`:`<button class="btn" data-a="persuade">지역회유</button><button class="btn pri" data-a="dgo">이곳으로 출진</button>`}</div>`}
  else if(sel.k==='unit'){const u=unitById(sel.v);if(!u){sel=null;el.hidden=true;return}const mine=u.f===P;const tg=u.tgt;const tgn=tg.k==='site'?SITES[tg.v].n:tg.k==='hex'?(G.distOf[tg.v]>=0?G.dists[G.distOf[tg.v]].n:'지점'):tg.k==='unit'?(unitById(tg.v)?nm(lead(unitById(tg.v)))+'대':'적 부대'):'귀환';
-  h=`<div class="cx">${sealH(u.f,40)}<div style="flex:1"><h3>${esc(nm(lead(u)))}대<small>${u.form}</small></h3><p>${esc(facName(u.f))} 세력 · 목표 ${esc(tgn)}${!u.sup?' · <span class="bad">병참 단절</span>':''}${u.enc?' · <span class="bad">포위됨</span>':''}</p></div><button class="x" data-a="x">×</button></div>
+  h=`<div class="cx">${sealH(u.f,40)}<div style="flex:1"><h3>${esc(nm(lead(u)))}대<small>${u.form}</small></h3><p>${esc(facName(u.f))} 세력 · ${TER[G.ter[u.h]].n} · 목표 ${esc(tgn)}${!u.sup?' · <span class="bad">병참 단절</span>':''}${u.enc?' · <span class="bad">포위됨</span>':''}</p></div><button class="x" data-a="x">×</button></div>
   <div class="cs"><div>병력<b>${man(u.tr)}</b></div><div>사기<b>${Math.round(u.mor)}</b></div><div>병량<b>${man(u.food)}</b></div><div>전법<b>${Math.round(u.g)}%</b></div></div>
   <div class="offs">${u.o.map(i=>`<button data-off="${i}">${pt(i,34)}</button>`).join('')}<span class="note" style="margin:0;align-self:center">전법 「${ROS[lead(u)].tac}」</span></div>
   ${mine?`<div class="ca"><button class="btn pri" data-a="retgt">목표 변경</button><button class="btn" data-a="recall">귀환</button></div>`:''}`}
