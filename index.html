@@ -1330,7 +1330,7 @@ const CNAME={};CITY.forEach(c=>CNAME[c[1]]=c[0]);
 
 /* 개성 */
 const TRAITS={
- '패왕':'공격 +100% (군주면 +200%). 전투 중 군주의 명령을 듣지 않고 스스로 싸운다. 군주와 인연이 없으면 충성이 크게 깎이고 상한이 생긴다',
+ '패왕':'공격 +100%, 전투 중 군주의 명령을 듣지 않고 스스로 싸운다. 군주가 되면 공격 +200%, 대신 인연 없는 신하들의 충성이 깎인다 (실리·야망 -50·상한 70, 의리 -20·상한 90)',
  '패도':'공격 +10%, 모병 +20%','왕도':'충성 하락 없음, 등용 +15','인덕':'사기 회복 +, 부하 충성 유지','신산':'전법 게이지 +50%',
  '맹장':'공격 +15%','철벽':'방어 +20%','신속':'이동 +25%','명성':'지나간 주변 헥스까지 점령','둔전':'농업 개발 +50%',
  '상재':'상업 개발 +50%','모병':'모병 +30%','조련':'훈련 +40%','공성':'공성 피해 +60%','보급':'병량 소비 -40%',
@@ -1992,7 +1992,11 @@ function stepDay(){
   if(u.tgt&&u.tgt.k==='ret'&&u.h===G.SI[u.home].h){if(returnUnit(u))continue}
   const goals=tgtGoals(u);
   if(!goals.length){u.idle++;if(u.tgt&&u.tgt.k!=='ret'&&u.tgt.k!=='hex')u.tgt={k:'ret'};continue}
-  if(goals.includes(u.h)){u.idle++;if(u.tgt.k==='site'&&G.siteAt[goals[0]]>=0&&friendly(siteO(SITES[G.siteAt[goals[0]]]),u.f)){u.tgt={k:'ret'}}if(u.tgt.k==='ret')returnUnit(u);continue}
+  if(goals.includes(u.h)){u.idle++;
+   /* 점령한(또는 아군) 도시에 들어서면 그 도시에 입성한다. 먼 본거지로 순간이동하지 않는다 */
+   if(u.tgt.k==='site'&&G.siteAt[u.h]>=0){const s=SITES[G.siteAt[u.h]];if(s.k==='city'&&S.cities[s.id].o===u.f){u.home=s.id;returnUnit(u);continue}if(friendly(siteO(s),u.f))u.tgt={k:'ret'}}
+   else if(u.tgt.k==='site'&&G.siteAt[goals[0]]>=0&&friendly(siteO(SITES[G.siteAt[goals[0]]]),u.f)){u.tgt={k:'ret'}}
+   if(u.tgt.k==='ret'&&u.h===G.SI[u.home].h)returnUnit(u);continue}
   if(!u.path||!u.path.length||(u.tgt.k==='unit')||S.T*10+S.day-u.pt>3){u.path=findPath(u,u.h,goals,{occ:OCC});u.pt=S.T*10+S.day;if(!u.path){u.idle++;continue}}
   let sp=FORMS[u.form].sp*(hasOff(u,'신속')?1.25:1)*(pol(u.f,'march')?1.15:1)*(u.sup?1:.6)*.85*(MS>=4?1.5:1);u.mp=Math.min(u.mp+sp,3*(MS>=4?1.5:1));
   while(u.path.length){const nx=u.path[0];const c=moveCost(u,nx);if(u.mp<c)break;
@@ -2008,8 +2012,10 @@ function stepDay(){
 
 /* ── 순 마감 ── */
 /* 패왕: 인연 없는 군주 밑에서는 충성이 깎이고 상한이 생기며, 부대는 스스로 싸운다 */
-function pwTick(){S.offs.forEach((o,i)=>{if(o.st!=='free'||!o.f||!hasTr(i,'패왕'))return;const F=S.facs[o.f];if(!F||F.ruler===i||bonded(i,o.f)){o.pwf=null;return}
-  const yi=ROS[i].pe==='의리';if(o.pwf!==o.f){o.loy=Math.max(0,o.loy-(yi?20:50));o.pwf=o.f}o.loy=Math.min(o.loy,yi?90:70)});
+function pwTick(){S.offs.forEach((o,i)=>{if(o.st!=='free'||!o.f){return}const F=S.facs[o.f];if(!F||F.ruler===i)return;
+  /* 군주가 패왕이면: 인연 없는 신하의 충성이 깎이고 상한이 생긴다 */
+  if(!hasTr(F.ruler,'패왕')||bonded(i,o.f)){o.pwr=null;return}
+  const yi=ROS[i].pe==='의리';if(o.pwr!==F.ruler){o.loy=Math.max(0,o.loy-(yi?20:50));o.pwr=F.ruler}o.loy=Math.min(o.loy,yi?90:70)});
  S.units.forEach(u=>{if(u.f!==S.player||!autoUnit(u))return;const bad=u.tgt.k==='ret'||u.idle>2||(u.tgt.k==='unit'&&!unitById(u.tgt.v))||(u.tgt.k==='site'&&friendly(siteO(SITES[u.tgt.v]),u.f));if(!bad||u.mor<20)return;
   const en=S.units.filter(e=>e.f!==u.f&&hostile(u.f,e.f)&&!friendly(u.f,e.f)&&hdist(e.h,u.h)<=8*MS).sort((a,b)=>hdist(a.h,u.h)-hdist(b.h,u.h))[0];
   if(en){u.tgt={k:'unit',v:en.id};u.path=null;u.idle=0;return}
