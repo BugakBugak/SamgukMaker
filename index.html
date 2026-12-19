@@ -1566,7 +1566,7 @@ function resolve(name,y){const c=ROS.filter(r=>r.n===name);if(!c.length)return-1
 
 function newGame(sid,pf,opt){
  const sc=SCENARIOS.find(s=>s.id===sid);RNG=Math.random;buildRos(CUSTOM);
- S={v:4,cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
+ S={v:5,cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
  ROS.forEach(r=>{if(r.cust)r.home=r.loc0==='random'||!G.SI[r.loc0]?pick(CITY)[0]:r.loc0});
  ROS.forEach((r,i)=>{S.offs.push({f:null,c:r.home,st:r.a>sc.y?'unborn':sc.y>=r.d?'dead':'ronin',loy:70,job:null,u:0,act:-1,found:false,cap:null,mer:0,ov:STAT_OV[r.n]?STAT_OV[r.n].slice():null})});
  const taken=new Set();
@@ -2148,7 +2148,7 @@ function propAnswer(p,yes){const f=p.f;S.props=S.props.filter(x=>x!==p);if(!yes|
 function rle(a){let o=[],p=a[0],n=0;for(let i=0;i<a.length;i++){if(a[i]===p)n++;else{o.push(p,n);p=a[i];n=1}}o.push(p,n);return o}
 function unrle(r){const a=new Int16Array(NH);let k=0;for(let i=0;i<r.length;i+=2)for(let j=0;j<r[i+1];j++)a[k++]=r[i];return a}
 function serialize(){const c=Object.assign({},S,{own:rle(S.own),fx:[]});return JSON.stringify(c)}
-function deserialize(txt){const o=JSON.parse(txt);if(o&&o.v<4)throw new Error('old');if(!o||o.v!==4||!o.facs||!Array.isArray(o.offs))throw new Error('bad');buildRos(o.cust||[]);if(o.offs.length!==ROS.length)throw new Error('bad');o.own=unrle(o.own);o.fx=[];o.blog=[];return o}
+function deserialize(txt){const o=JSON.parse(txt);if(o&&o.v<5)throw new Error('old');if(!o||o.v!==5||!o.facs||!Array.isArray(o.offs))throw new Error('bad');buildRos(o.cust||[]);if(o.offs.length!==ROS.length)throw new Error('bad');o.own=unrle(o.own);o.fx=[];o.blog=[];return o}
 function load(o){S=o;rebuildOcc()}
 
 /* ───────── 화면 ───────── */
