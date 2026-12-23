@@ -1548,7 +1548,7 @@ const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘�
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v12.1 (2026-12-24)';
+const CODE_VER='v12.2 (2026-12-24)';
 /* 13개 권역: 상위 지리 분류. 소유 단위가 아니라 집계·표시용 */
 const ZONES=['중원','하북','관중','서량','파촉','형주','양주','강동','영남','요동','만주','몽골 초원','서역 동부'];
 const ZONE_OF={};[['중원','puyang chenliu xuchang runan luoyang xiaopei xiapi langya jinan beihai pingyuan'],['하북','ji beiping jinyang shangdang ye nanpi'],['관중','changan hongnong'],['서량','wuwei tianshui anding'],['파촉','hanzhong zitong chengdu jiangzhou yongan jianning yunnan'],['형주','wan xinye xiangyang shangyong jiangling jiangxia wuling changsha guiyang lingling'],['양주','shouchun lujiang'],['강동','jianye wu kuaiji chaisang jianan'],['영남','nanhai jiaozhi cangwu'],['요동','xiangping']].forEach(([z,c])=>c.split(' ').forEach(id=>ZONE_OF[id]=ZONES.indexOf(z)));
@@ -3351,7 +3351,7 @@ function buildTile(ti,lod){const t={ti,lod,fac:{},rim:{},creg:new Path2D(),bord:
   for(let k=0;k<6;k++){const n=NB[h*6+k];if(n<0||!G.land[n]){if(o&&n>=0&&(G.wild[n]||G.blk[n]))edgeIn(fp(t.rim,o-1),h,n,.28);continue}if(own[n]!==o){if(o)edgeIn(fp(t.rim,o-1),h,n,.28);if(n<h)continue;edge(t.bord,h,n)}else if(n<h)continue;
    if(G.reg[n]!==G.reg[h])edge(t.creg,h,n);else if(G.distOf[n]!==d)edge(t.dist,h,n)}}
  return t}
-/* 영토색을 얼마나 덮을지: 산지·강은 절반, 숲·구릉·습지는 7할 (지형이 잿빛으로 묻히지 않게) */
+/* 영토색을 얼마나 덮을지: 산지·강은 3할, 숲·구릉·습지는 6할 (지형이 잿빛으로 묻히지 않게) */
 const TNT=[0,1000,1000,2000,2000,2000,0,1000,0];
 const TYN=['농','상','병'],TYI={농:0,상:1,병:2},FARK=.42;
 const getTile=(ti,lod)=>{const A=lod?PATHS.L:PATHS.T;return A[ti]||(A[ti]=buildTile(ti,lod))};
@@ -3377,7 +3377,7 @@ function drawTerritory(g,k,tiles){
  /* 막힌 경계: 험산과 변방 외곽은 끊기지 않는 굵은 선으로 */
  g.lineCap='round';g.strokeStyle='rgba(38,34,40,.8)';g.lineWidth=Math.max(1.6/k,1.6);g.setLineDash([5/k,3.5/k]);tiles.forEach(t=>g.stroke(t.wedge));g.setLineDash([]);
  g.strokeStyle='rgba(22,15,10,.92)';g.lineWidth=Math.max(2.4/k,2.6);tiles.forEach(t=>g.stroke(t.bedge));
- if(mode==='fac'){const al=k<.3?.36:.24;for(const i in JP){const f=S.fl[i%1000];if(!S.facs[f].alive)continue;g.globalAlpha=al*(i>=2000?.7:i>=1000?.5:1);g.fillStyle=S.facs[f].col;g.fill(JP[i])}}
+ if(mode==='fac'){const al=k<.3?.56:.46;for(const i in JP){const f=S.fl[i%1000];if(!S.facs[f].alive)continue;g.globalAlpha=al*(i>=2000?.6:i>=1000?.32:1);g.fillStyle=S.facs[f].col;g.fill(JP[i])}}
  else if(mode==='dist'){const c={농:'#5f8a37',상:'#c09a2c',병:'#a33a30'};g.globalAlpha=.32;for(const x in JP){g.fillStyle=c[x];g.fill(JP[x])}}
  else if(mode==='occ'){for(const j in JP){const o=distOwner(+j);if(o&&S.facs[o]){g.globalAlpha=.08+.62*occOf(+j,o);g.fillStyle=S.facs[o].col}else{g.globalAlpha=.3;g.fillStyle='#8d8473'}g.fill(JP[j])}}
  else if(mode==='sup'){if(JP[1]){g.globalAlpha=.42;g.fillStyle='#3f9a52';g.fill(JP[1])}if(JP[0]){g.globalAlpha=.6;g.fillStyle='#d2452f';g.fill(JP[0])}}
