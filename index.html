@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta name="theme-color" content="#100e0b">
 <title>삼국 전략 시뮬레이션</title>
-<meta name="claude:search" content="수묵화풍 지도 위에서 헥스 영토를 색칠하며 천하통일을 노리는 모바일 삼국지 전략 시뮬레이션 게임입니다. 184년 황건적의 난부터 227년 출사표까지 7개 시나리오에서 세력을 골라 내정, 출진, 전법, 병참, 계략, 외교, 인재 등용으로 중국을 통일합니다. 검은 옻칠 바탕에 금색 테두리와 붉은 낙관으로 꾸민 턴제 역사 전략 게임입니다.">
+<meta name="claude:search" content="수묵화풍 지도 위에서 헥스 영토를 색칠하며 천하통일을 노리는 모바일 삼국지 전략 시뮬레이션 게임입니다. 184년 황건적의 난부터 227년 출사표까지 역사 시나리오 7개와 가상 시나리오 7개에서 세력을 골라 내정, 출진, 전법, 병참, 계략, 외교, 인재 등용으로 중국을 통일합니다. 검은 옻칠 바탕에 금색 테두리와 붉은 낙관으로 꾸민 턴제 역사 전략 게임입니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -235,7 +235,7 @@ input,textarea{font:16px var(--ui);color:var(--ink);background:var(--pn2);border
 <rect x="0" y="0" width="400" height="320" fill="url(#hfade)"/>
 </svg>
 <div class="tag" id="gTag">삼국지 14 오마주 · 비공식 팬 게임</div>
-<div class="logo"><h1><span id="gName"></span><span class="stamp">天下<br>統一</span></h1><div class="sub">184 황건적의 난 ― 227 출사표 · 7개 시나리오 · 무장 1,000명</div></div>
+<div class="logo"><h1><span id="gName"></span><span class="stamp">天下<br>統一</span></h1><div class="sub">184 황건적의 난 ― 227 출사표 · 시나리오 14개 · 무장 1,000명</div></div>
 </div>
 <div class="tw" id="tw"></div>
 </section>
@@ -1365,6 +1365,7 @@ const CNAME={};CITY.forEach(c=>CNAME[c[1]]=c[0]);
 /* 개성 */
 const TRAITS={
  '패왕':'공격 4배, 전투 중 군주의 명령을 듣지 않고 스스로 싸운다. 지휘관으로 출병하면 사기 80 미만인 부대의 사기가 80으로 오르고, 이끄는 동안 사기 하락을 절반만 받는다. 군주가 되면 공격 6배, 대신 인연 없는 신하들의 충성이 깎인다 (실리·야망 -50·상한 70, 의리 -20·상한 90)',
+ '민웅':'군주이면 부하의 충성이 100으로 고정된다. 야망 성향은 80 이하로 떨어지는 것만 막고, 패왕 개성은 제외된다. 지휘관으로 출병하면 부대가 전멸해도 붙잡히지 않는다. (코드로만 해금)',
  '패도':'공격 +10%, 모병 +20%','왕도':'충성 하락 없음, 등용 +15','인덕':'사기 회복 +, 부하 충성 유지','신산':'전법 게이지 +50%',
  '맹장':'공격 +15%','철벽':'방어 +20%','신속':'이동 +25%','명성':'지나간 주변 헥스까지 점령','둔전':'농업 개발 +50%',
  '상재':'상업 개발 +50%','모병':'모병 +30%','조련':'훈련 +40%','공성':'공성 피해 +60%','보급':'병량 소비 -40%',
@@ -1505,7 +1506,69 @@ f:[
  'liubiao|purple|유표|양양 신야 강릉 강하 완 장사 무릉 영릉 계양|유표 채모 괴월 괴량 한숭 황조@강하 장윤@신야 황충@장사 한현@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양 유기 이적',
  'zhangyan|steel|장연|상당|장연',
  'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
- 'shixie|salmon|사섭|교지 창오 남해|사섭 사일@창오 사휘@남해']}
+ 'shixie|salmon|사섭|교지 창오 남해|사섭 사일@창오 사휘@남해']},
+{id:'if3',iff:1,e:'xuchang',k:'cao:대장군 yuan:대장군 sunce:장군 liubiao:주목 liuzhang:주목 liubei:장군',p:'yuan-liubei:ally:24 liubiao-yuan:truce:12 liubiao-cao:truce:12 mateng-hansui:ally:36',rel:'cao-yuan:5 cao-sunce:5 cao-liubei:8 liubiao-sunce:20 liubei-sunce:52 liuzhang-zhanglu:18',res:'yuan:1.3',fd:'cao:.35',tr:'여강:1.9 진류:1.4',lf:'손책:226 저수:207 전풍:206 순우경:206 고람:210 유벽:206 공도:206',loy:'장굉:35 전풍:48 허유:60 장합:70',ev:'liugil@1 jangletter@2 hwangjo@4',y:200,m:8,r:'제갈량@양양 방통@양양 서서@양양',t:'소패왕, 죽지 않다',d:'사냥터의 자객을 한당이 막아 내 손책이 살아남았다. 배후를 조조로 의심한 손책은 혼인 동맹을 끊고, 관도에서 조조와 원소가 맞선 사이 주유·태사자와 함께 강을 건너 허도를 노린다. 조조는 군량이 부족한 채 남북으로 적을 맞았고, 황조는 비어 있는 강동을 엿본다.',
+f:[
+ 'cao|blue|조조|허창 진류 복양 하비 소패 낭야 낙양 홍농 장안 완 수춘|조조@진류 순욱 장굉 만총 조인 하후돈 이통 진군 화흠 모개 조휴 순유@진류 곽가@진류 가후@진류 하후연@진류 장료@진류 서황@진류 허저@진류 조홍@진류 조순@진류 우금@복양 악진@복양 정욱@복양 이전@복양 장패@낭야 진등@하비 종요@장안 장기@장안 장수@완 유엽@수춘',
+ 'yuan|gold|원소|업 남피 평원 제남 북해 계 북평 진양 상당|원소 원상 장합 고람 순우경 저수 전풍 허유 곽도 심배 봉기 순심 신평 신비 한맹 원담@평원 왕수@북해 최염@남피 견초@남피 원희@계 초촉@계 장남@계 전주@북평 고간@진양 곽원@진양',
+ 'sunce|red|손책|오 건업 회계 시상 여강|손책@여강 주유@여강 태사자@여강 정보@여강 황개@여강 한당@여강 장흠@여강 여몽@여강 진무@여강 손권 장소 주태 주치 고옹 노숙@건업 여범@건업 손익@건업 서성@건업 능조@회계 우번@회계 주연@회계 보즐@시상 반장@시상',
+ 'liubei|green|유비|여남|유비 관우 장비 조운 미축 손건 간옹 미방 유벽 공도',
+ 'liubiao|purple|유표|양양 신야 강릉 강하 장사 무릉 영릉 계양|유표 채모 괴월 괴량 한숭 이적 유기 장윤@신야 문빙@신야 황조@강하 감녕@강하 한현@장사 유반@장사 황충@장사 위연@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양',
+ 'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 법정 황권 장송 맹달 장임@재동 오의@재동 엄안@강주 오반@강주 옹개@건녕',
+ 'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+ 'mateng|teal|마등|무위 천수|마등 마휴 마대 마초@천수 방덕@천수',
+ 'hansui|khaki|한수|안정|한수 염행 성의',
+ 'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+ 'shixie|salmon|사섭|교지 창오 남해|사섭 사일@창오 사휘@남해']},
+{id:'if4',iff:1,e:'xuchang',k:'cao:대장군 yuan:대장군 lubu:장군 sunce:장군 liubiao:주목 liuzhang:주목 liubei:주목',p:'liubiao-zhangxiu:ally:24 mateng-hansui:ally:36 liubiao-yuan:truce:12',vas:'cao>lubu:1 cao>liubei:1',rel:'cao-lubu:46 cao-liubei:38 lubu-liubei:34 lubu-yuan:18 cao-yuan:22 cao-yuanshu:10 yuanshu-yuan:66 yuanshu-sunce:18 yuanshu-liubei:18 zhangxiu-cao:25 liubiao-sunce:20 liuzhang-zhanglu:18',res:'yuan:1.35 yuanshu:.4',tr:'낙양:1.5',lf:'여포:214 고순:212 위월:209 차주:206 동승:203 안량:206 문추:206 저수:207 전풍:206 순우경:206 고람:210',loy:'동승:15',ev:'uidaejo@2 liuescape@6',y:199,m:4,r:'제갈량@양양 방통@양양 서서@양양 유훈@여강 유엽@여강 화흠@시상',t:'백문루의 침묵',d:'하비 백문루에서 유비가 입을 다물자 조조는 여포를 살려 장수로 거두었다. 여포는 고순·장료와 함께 하내에 주둔해 원소를 막지만 처자는 허도에 인질로 있다. 동승의 의대조에 유비는 이미 이름을 올렸고, 여포는 아직 답하지 않았다.',
+f:[
+ 'cao|blue|조조|허창 진류 복양 여남 하비 낭야 홍농 장안|조조 순욱 순유 곽가 허저 조순 진군 모개 동승 조휴 하후돈@진류 하후연@진류 조홍@진류 서황@진류 정욱@복양 우금@복양 악진@복양 이전@복양 조인@여남 만총@여남 이통@여남 차주@하비 진등@하비 장패@낭야 종요@장안 장기@장안',
+ 'lubu|crimson|여포|낙양|여포 고순 장료 위월',
+ 'liubei|green|유비|소패|유비 관우 장비 미축 손건 간옹 미방',
+ 'yuan|gold|원소|업 남피 평원 제남 북해 계 북평 진양 상당|원소 원상 안량 문추 장합 고람 저수 전풍 허유 심배 곽도 봉기 순우경 순심 신평 신비 한맹 원담@북해 왕수@북해 최염@남피 견초@남피 원희@계 초촉@계 장남@계 전주@북평 고간@진양 곽원@진양',
+ 'yuanshu|amber|원술|수춘|원술 기령 장훈 뇌박 진란 양홍 염상 원요',
+ 'sunce|red|손책|오 건업 회계|손책@건업 주유@건업 정보@건업 황개@건업 한당@건업 태사자@건업 여범@건업 장흠@건업 여몽@건업 진무@건업 노숙@건업 장소 장굉 손권 주태 주치 고옹 손익 능조@회계 우번@회계 주연@회계',
+ 'zhangxiu|slate|장수|완|장수 가후 호거아',
+ 'liubiao|purple|유표|양양 신야 강릉 강하 장사 무릉 영릉 계양|유표 채모 괴월 괴량 한숭 이적 유기 장윤@신야 문빙@강릉 황조@강하 감녕@강하 한현@장사 유반@장사 황충@장사 위연@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양',
+ 'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 법정 황권 장송 맹달 장임@재동 오의@재동 엄안@강주 오반@강주 옹개@건녕',
+ 'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+ 'mateng|teal|마등|무위 천수|마등 마휴 마대 마초@천수 방덕@천수',
+ 'hansui|khaki|한수|안정|한수 염행 성의',
+ 'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+ 'shixie|salmon|사섭|교지 창오 남해|사섭 사일@창오 사휘@남해']},
+{id:'if5',iff:1,e:'ye',k:'yuanshang:대장군 yuantan:장군 gaogan:주목 yuanxi:주목 cao:대장군 sunquan:장군 liubiao:주목 liuzhang:주목 liubei:주목',p:'yuanxi-yuanshang:truce:12 yuanxi-yuantan:truce:12 gaogan-yuanshang:truce:24 mateng-hansui:ally:36',rel:'yuanshang-yuantan:5 gaogan-cao:12 cao-yuanshang:20 cao-yuantan:22 cao-liubei:20 liubei-yuantan:42 liubei-yuanshang:42 gaogan-yuantan:40 mateng-cao:52 mateng-gaogan:52 liubiao-sunquan:20 liuzhang-zhanglu:18',res:'yuantan:.8 cao:.8',tr:'업:1.8 남피:1.6 진양:2.2 상당:1.6',lf:'저수:210 전풍:210 순우경:209 고람:211 곽원:211',loy:'장합:58 허유:60',ev:'macheung@2 janghap@8',y:202,m:6,r:'저수@업 전풍@업 제갈량@양양 방통@양양 서서@양양 장수@완 유엽@수춘',t:'원소의 유산',d:'허유의 허도 기습책을 받아들인 원소가 관도에서 이겼다. 조조는 관중으로 물러났고 헌제는 업으로 옮겨졌다. 그러나 원소가 후계를 정하지 않은 채 병사하자, 헌제를 쥔 원상과 장자 원담이 정면으로 맞선다. 천하 최대의 세력이 넷으로 갈라졌다.',
+f:[
+ 'yuanshang|gold|원상|업 남피|원상 심배 봉기 장합 순우경 순심 최염@남피 견초@남피',
+ 'yuantan|rust|원담|평원 제남 북해 복양 진류 허창|원담 신평 신비 곽도 왕수@북해 고람@진류 허유@허창',
+ 'yuanxi|olive|원희|계 북평|원희 초촉 장남 전주@북평 선우보@북평',
+ 'gaogan|plum|고간|진양 상당|고간 곽원',
+ 'cao|blue|조조|장안 낙양 홍농|조조 순욱 순유 가후 정욱 종요 장기 허저 하후연 조홍 조휴 조순 진군 화흠 모개 만총 곽가@낙양 하후돈@낙양 조인@낙양 장료@낙양 서황@낙양 우금@낙양 악진@낙양 이전@낙양',
+ 'liubei|green|유비|하비 소패 낭야 여남|유비 미축 손건 간옹 미방 진등 관우@소패 장비@여남 조운@여남 장패@낭야',
+ 'sunquan|red|손권|오 건업 회계 시상 여강|손권 장소 장굉 주치 고옹 주태 주유@건업 노숙@건업 여범@건업 서성@건업 정보@시상 태사자@시상 황개@시상 여몽@여강 한당@여강 장흠@여강 진무@여강 능조@회계 우번@회계 주연@회계 보즐@시상 반장@시상',
+ 'liubiao|purple|유표|양양 신야 강릉 강하 장사 무릉 영릉 계양|유표 채모 괴월 괴량 한숭 이적 유기 장윤@신야 문빙@신야 황조@강하 감녕@강하 한현@장사 유반@장사 황충@장사 위연@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양',
+ 'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 법정 황권 장송 맹달 장임@재동 오의@재동 엄안@강주 오반@강주 옹개@건녕',
+ 'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+ 'mateng|teal|마등|무위 천수|마등 마휴 마대 마초@천수 방덕@천수',
+ 'hansui|khaki|한수|안정|한수 염행 성의',
+ 'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+ 'shixie|salmon|사섭|교지 창오 남해|사섭 사일@창오 사휘@남해']},
+{id:'if6',iff:1,e:'xuchang',hy:226,k:'caopi:왕:위 caoang:대장군 caoren:장군 luoyang:장군 liubei:왕:한중 sunquan:장군',p:'caoren-caoang:truce:9 caoren-caopi:truce:9 luoyang-caoang:truce:6 luoyang-caopi:truce:6',rel:'caoang-caopi:3 liubei-sunquan:18 liubei-caoang:25 liubei-caoren:22 sunquan-caoren:24',res:'caoang:1.4',tr:'낙양:1.6 장안:1.6',lf:'조앙:238 전위:229 하후돈:224',loy:'조식:42 가후:88',cp:'우금@sunquan@건업',ev:'liubk@1 insu@2 gwanmang@7',y:220,m:2,r:'',t:'장남의 귀환',d:'완성에서 전위가 길을 열어 조앙이 살아남았고, 태자가 되었다. 220년 정월 조조가 낙양에서 죽자 조비가 유언을 내세워 업에서 위왕을 칭한다. 장안의 조앙은 전위·조창과 함께 맞서고, 허도의 헌제는 아무도 쥐지 못했다. 하후돈은 낙양에서 위왕의 인수를 지키고, 조인·장료는 전선에서 형세를 살핀다.',
+f:[
+ 'caoang|cyan|조앙|장안 홍농 안정 천수 무위|조앙 전위 조창 조홍 두습 왕쌍 장합@천수 곽회@천수 학소@안정 장기@무위',
+ 'caopi|blue|조비|업 남피 평원 북해 제남 계 북평 진양 상당 복양 진류|조비 사마의 진군 오질 가후 화흠 왕랑 조식 종요 신비 유엽 조진@진류 조휴@진류 하후상@복양 고유 조엄 진교 손례@계 전예@북평',
+ 'luoyang|grey|하후돈|낙양|하후돈 가규',
+ 'caoren|steel|조인|완 신야 양양 여남 수춘 하비 소패 낭야|조인 문빙@신야 서황@양양 만총@여남 장료@수춘 장패@낭야',
+ 'liubei|green|유비|성도 재동 강주 영안 건녕 한중 상용|유비 제갈량 황권 마량 유파 허정 장완 비의 동윤 마속 마충 이적 양의 등지 장익 법정 관흥 오의@재동 오반@재동 장비@재동 장포@재동 이엄@강주 조운@강주 엄안@영안 위연@한중 황충@한중 마초@한중 마대@한중 왕평@한중 진식@한중 유봉@상용 맹달@상용',
+ 'sunquan|red|손권|건업 오 회계 여강 시상 건안 강하 강릉 무릉 영릉 장사 계양 남해 창오 교지|손권 장소 고옹 보즐 손소 우번 감택 여범 서성 정봉 육손@강릉 제갈근@강릉 주연@강릉 반장@강릉 미방@강릉 부사인@강릉 반준@무릉 주태@여강 주환@여강 손환@강하 전종@회계 한당@장사 주방 사섭@교지 사일@창오 사휘@교지',
+ 'gongsungong|moss|공손공|양평|공손공 공손연',
+ 'menghuo|orange|맹획|운남|맹획 축융 맹우 올돌골 목록대왕 옹개 고정']},
+{id:'if7',iff:1,e:'xuchang',hy:221,k:'cao:왕:위 liubei:왕:한중 sunquan:장군',p:'cao-sunquan:ally:24',rel:'cao-liubei:5 sunquan-liubei:20',tr:'한중:1.6 신야:1.5 완:1.4 장안:1.2',lf:'관우:226 관평:242 조루:236 왕보:236 주창:231 여몽:222 장비:227 유비:226 유봉:236 황충:223 하후돈:222',loy:'미방:50 부사인:46 맹달:60 조식:55',cp:'우금@liubei@강릉',sk:'여몽:3',ev:'mibang@2 cheondo@3 osun@4',y:220,m:3,r:'',t:'형주는 떨어지지 않는다',d:'관우가 왕보의 간언을 받아들여 조루에게 강릉을 맡겼고, 여몽의 기습은 봉화대에서 막혔다. 번성을 함락한 관우는 완과 허도를 위협하고, 유비는 한중에서 장안을 향해 출병한다. 위왕이 된 조비는 천도를 두고 흔들리고, 손권은 위와 손잡아 관우의 뒤를 다시 노린다.',
+f:[
+ 'liubei|green|유비|성도 재동 강주 영안 건녕 한중 상용 강릉 양양 신야 무릉 영릉|유비@한중 장비@한중 조운@한중 마초@한중 황충@한중 위연@한중 법정@한중 마대@한중 왕평@한중 진식@한중 제갈량 황권 이엄 유파 허정 장완 비의 동윤 마속 마충 양의 등지 장익 관흥 오의@재동 오반@재동 장포@재동 엄안@영안 관우@신야 관평@신야 주창@신야 요화@양양 왕보@양양 마량@양양 이적@양양 조루@강릉 미방@강릉 부사인@강릉 반준@강릉 유봉@상용 맹달@상용',
+ 'cao|blue|조비|업 허창 낙양 완 장안 홍농 진류 복양 여남 수춘 하비 소패 낭야 제남 북해 평원 남피 계 북평 진양 상당 안정 천수 무위|조비 사마의 가후 진군 화흠 왕랑 오질 조식 종요 신비 유엽 하후돈@낙양 조홍@낙양 조창@낙양 조휴@허창 하후상@허창 고유 조엄 진교 가규@낙양 조인@완 서황@완 만총@여남 문빙@완 조진@장안 장합@장안 하후무@장안 곽회@천수 왕쌍@천수 학소@안정 장기@무위 장료@수춘 장패@낭야 손례@계 전예@북평',
+ 'sunquan|red|손권|건업 오 회계 여강 시상 건안 강하 장사 계양 남해 창오 교지|손권 장소 고옹 보즐 손소 우번 감택 여범 서성 정봉 육손@시상 여몽@시상 제갈근@장사 주연@강하 반장@강하 손환@강하 주태@여강 주환@여강 전종@회계 한당@장사 주방 사섭@교지 사일@창오 사휘@교지',
+ 'gongsungong|moss|공손공|양평|공손공 공손연',
+ 'menghuo|orange|맹획|운남|맹획 축융 맹우 올돌골 목록대왕 옹개 고정']}
 ];
 
 /* 세력 색 */
@@ -1544,7 +1607,7 @@ const FORMS={
 if(0)module.exports={W,H,X,Y,CITY,STATE_NAME,PASSES,CNAME,TRAITS,TACTICS,SCENARIOS,PALETTE,POLICIES,RANKS,FORMS};
 
 /* 동명이인 지정 (생년) */
-const BIRTH={순욱:163,조홍:169,장제:144,양홍:152,유표:142,조표:151,우금:159,조앙:175,주태:171,유기:174,장소:156,노숙:172,손소:188,정봉:190,손환:197,허정:152,마충:187,장포:198,조예:205,유선:207};
+const BIRTH={장남:168,순욱:163,조홍:169,장제:144,양홍:152,유표:142,조표:151,우금:159,조앙:175,주태:171,유기:174,장소:156,노숙:172,손소:188,정봉:190,손환:197,허정:152,마충:187,장포:198,조예:205,유선:207};
 /* 재야 대기 위치 보정 (명부 소재가 말년 거점인 무장) */
 const HOME_FIX={제갈량:'양양',방통:'양양',마량:'양양',마속:'양양',서서:'양양',황월영:'양양',제갈균:'양양',이적:'양양',요화:'양양',주창:'양양',조운:'남피',간옹:'계',손건:'북해',미축:'하비',미방:'하비',왕평:'강주',강유:'천수',감녕:'강주',노숙:'수춘',여몽:'여남',주유:'여강',육손:'오',제갈근:'낭야',주태:'수춘',장흠:'수춘',소교:'여강',대교:'여강',사마의:'낙양',사마랑:'낙양',사마부:'낙양',사마사:'낙양',사마소:'낙양',장료:'진양',고순:'진양',진궁:'복양',가후:'무위',전위:'진류',허저:'소패',법정:'장안',장송:'성도',태사자:'북해',황충:'완',위연:'신야'};
 /* 140년 무렵 호적 인구(만, 군국 단위를 도시에 배분한 추정치) */
@@ -1567,13 +1630,13 @@ const eraMult=(cid,y)=>{let k=0;ERA_Y.forEach((v,i)=>{if(y>=v)k=i});for(const r 
 const AGGR={조조:1.1,조비:.8,조예:.7,원소:.8,원술:.75,원상:.7,원희:.6,원담:.7,여포:1.1,동탁:.9,이각:.8,손견:1.05,손책:1.1,손권:.8,유비:.9,유선:.75,유표:.35,유기:.4,유종:.3,유장:.3,유언:.4,사섭:.25,공손도:.5,공손강:.4,공손공:.3,장로:.4,장위:.5,마등:.8,마초:1.0,한수:.8,공손찬:.95,유우:.3,도겸:.5,공융:.3,유대:.5,장막:.5,장양:.4,한복:.35,엄백호:.5,왕랑:.4,장연:.6,유요:.6,하진:.7,장각:1.0,맹획:.7};
 
 /* 난이도: AI 모의전(6회 × 6년) 결과 — g 1(매우 쉬움)~5(매우 어려움), surv 생존률, grow 도시 증감 배율 */
-const DIFF={"s184":{"han":{"g":2,"surv":1,"grow":1.9},"yellow":{"g":3,"surv":0.83,"grow":0.89},"liubei":{"g":2,"surv":1,"grow":3},"liang":{"g":2,"surv":1,"grow":3.67},"shixie":{"g":1,"surv":1,"grow":2.83}},"s190":{"dong":{"g":3,"surv":1,"grow":1.17},"yuan":{"g":2,"surv":1,"grow":3.83},"hanfu":{"g":3,"surv":0.83,"grow":1},"cao":{"g":4,"surv":0.67,"grow":0.67},"yuanshu":{"g":1,"surv":1,"grow":2.67},"sunjian":{"g":2,"surv":1,"grow":6.83},"gongsun":{"g":4,"surv":0.67,"grow":0.67},"liuyu":{"g":4,"surv":0.5,"grow":0.5},"liubei":{"g":2,"surv":1,"grow":1.33},"liubiao":{"g":4,"surv":0.67,"grow":0.46},"liuyan":{"g":2,"surv":1,"grow":1.61},"taoqian":{"g":1,"surv":1,"grow":2},"kongrong":{"g":3,"surv":0.83,"grow":0.83},"liudai":{"g":4,"surv":0.5,"grow":0.25},"zhangmiao":{"g":4,"surv":0.5,"grow":0.83},"mateng":{"g":5,"surv":0.33,"grow":0.33},"hansui":{"g":5,"surv":0.17,"grow":0.17},"gongsundu":{"g":3,"surv":0.83,"grow":0.83},"zhangyang":{"g":5,"surv":0.33,"grow":0.33},"shixie":{"g":3,"surv":1,"grow":1.06},"yanbaihu":{"g":3,"surv":0.83,"grow":1.17},"wanglang":{"g":5,"surv":0.33,"grow":0.33}},"s194":{"cao":{"g":3,"surv":1,"grow":0.75},"lubu":{"g":4,"surv":0.67,"grow":0.67},"liubei":{"g":2,"surv":1,"grow":1.22},"yuan":{"g":2,"surv":1,"grow":1.96},"gongsun":{"g":3,"surv":0.83,"grow":0.83},"yuanshu":{"g":4,"surv":0.83,"grow":0.58},"sunce":{"g":2,"surv":1,"grow":1.83},"liuyao":{"g":3,"surv":1,"grow":1.17},"yanbaihu":{"g":2,"surv":1,"grow":1.33},"wanglang":{"g":5,"surv":0.17,"grow":0.17},"kongrong":{"g":4,"surv":0.67,"grow":0.67},"lijue":{"g":4,"surv":1,"grow":0.56},"mateng":{"g":4,"surv":0.67,"grow":0.42},"hansui":{"g":4,"surv":0.5,"grow":0.5},"zhanglu":{"g":3,"surv":0.83,"grow":1},"liuzhang":{"g":2,"surv":1,"grow":1.67},"liubiao":{"g":2,"surv":1,"grow":1.35},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":0.89}},"s200":{"cao":{"g":3,"surv":1,"grow":0.79},"yuan":{"g":2,"surv":1,"grow":1.27},"liubei":{"g":5,"surv":0,"grow":0},"sunce":{"g":1,"surv":1,"grow":2.5},"liubiao":{"g":4,"surv":1,"grow":0.44},"liuzhang":{"g":2,"surv":1,"grow":1.6},"zhanglu":{"g":3,"surv":0.83,"grow":0.83},"mateng":{"g":4,"surv":1,"grow":0.58},"hansui":{"g":3,"surv":1,"grow":1},"gongsundu":{"g":3,"surv":0.83,"grow":0.83},"shixie":{"g":3,"surv":1,"grow":0.72}},"s207":{"cao":{"g":2,"surv":1,"grow":1.23},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":4,"surv":1,"grow":0.69},"sunquan":{"g":2,"surv":1,"grow":1.25},"liuzhang":{"g":2,"surv":1,"grow":1.53},"zhanglu":{"g":4,"surv":0.67,"grow":0.83},"mateng":{"g":5,"surv":0.17,"grow":0.08},"hansui":{"g":5,"surv":0,"grow":0},"gongsunkang":{"g":5,"surv":0.17,"grow":0.17},"shixie":{"g":3,"surv":0.83,"grow":1}},"s219":{"cao":{"g":3,"surv":1,"grow":0.74},"liubei":{"g":3,"surv":1,"grow":0.95},"sunquan":{"g":2,"surv":1,"grow":1.6},"gongsungong":{"g":4,"surv":0.67,"grow":0.67},"menghuo":{"g":3,"surv":1,"grow":1}},"s227":{"wei":{"g":4,"surv":1,"grow":0.67},"shu":{"g":2,"surv":1,"grow":1.48},"wu":{"g":2,"surv":1,"grow":1.37},"gongsungong":{"g":3,"surv":0.83,"grow":0.83}},"if1":{"cao":{"g":3,"surv":1,"grow":0.83},"gongsun":{"g":2,"surv":1,"grow":1.35},"yuan":{"g":5,"surv":0.33,"grow":0.67},"liubei":{"g":5,"surv":0.33,"grow":0.5},"sunce":{"g":1,"surv":1,"grow":2.33},"liubiao":{"g":4,"surv":1,"grow":0.52},"liuzhang":{"g":2,"surv":1,"grow":1.47},"zhanglu":{"g":4,"surv":0.67,"grow":0.67},"mateng":{"g":4,"surv":1,"grow":0.58},"hansui":{"g":4,"surv":0.67,"grow":0.67},"gongsundu":{"g":4,"surv":0.67,"grow":0.67},"shixie":{"g":3,"surv":1,"grow":0.72}},"if2":{"cao":{"g":5,"surv":0.33,"grow":0.67},"lubu":{"g":3,"surv":0.83,"grow":1.17},"liubei":{"g":3,"surv":1,"grow":0.89},"yuan":{"g":2,"surv":1,"grow":1.54},"gongsun":{"g":2,"surv":1,"grow":1.5},"yuanshu":{"g":3,"surv":1,"grow":0.75},"sunce":{"g":2,"surv":1,"grow":1.67},"liuyao":{"g":3,"surv":1,"grow":1.17},"yanbaihu":{"g":2,"surv":1,"grow":1.5},"wanglang":{"g":4,"surv":0.67,"grow":0.67},"kongrong":{"g":4,"surv":0.67,"grow":0.67},"lijue":{"g":3,"surv":1,"grow":0.72},"mateng":{"g":3,"surv":1,"grow":0.75},"hansui":{"g":4,"surv":0.5,"grow":0.5},"zhanglu":{"g":4,"surv":0.67,"grow":1.17},"liuzhang":{"g":2,"surv":1,"grow":1.3},"liubiao":{"g":3,"surv":1,"grow":1.17},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":1.06}}};
+const DIFF={"s184":{"han":{"g":2,"surv":1,"grow":1.9},"yellow":{"g":3,"surv":0.83,"grow":0.89},"liubei":{"g":2,"surv":1,"grow":3},"liang":{"g":2,"surv":1,"grow":3.67},"shixie":{"g":1,"surv":1,"grow":2.83}},"s190":{"dong":{"g":3,"surv":1,"grow":1.17},"yuan":{"g":2,"surv":1,"grow":3.83},"hanfu":{"g":3,"surv":0.83,"grow":1},"cao":{"g":4,"surv":0.67,"grow":0.67},"yuanshu":{"g":1,"surv":1,"grow":2.67},"sunjian":{"g":2,"surv":1,"grow":6.83},"gongsun":{"g":4,"surv":0.67,"grow":0.67},"liuyu":{"g":4,"surv":0.5,"grow":0.5},"liubei":{"g":2,"surv":1,"grow":1.33},"liubiao":{"g":4,"surv":0.67,"grow":0.46},"liuyan":{"g":2,"surv":1,"grow":1.61},"taoqian":{"g":1,"surv":1,"grow":2},"kongrong":{"g":3,"surv":0.83,"grow":0.83},"liudai":{"g":4,"surv":0.5,"grow":0.25},"zhangmiao":{"g":4,"surv":0.5,"grow":0.83},"mateng":{"g":5,"surv":0.33,"grow":0.33},"hansui":{"g":5,"surv":0.17,"grow":0.17},"gongsundu":{"g":3,"surv":0.83,"grow":0.83},"zhangyang":{"g":5,"surv":0.33,"grow":0.33},"shixie":{"g":3,"surv":1,"grow":1.06},"yanbaihu":{"g":3,"surv":0.83,"grow":1.17},"wanglang":{"g":5,"surv":0.33,"grow":0.33}},"s194":{"cao":{"g":3,"surv":1,"grow":0.75},"lubu":{"g":4,"surv":0.67,"grow":0.67},"liubei":{"g":2,"surv":1,"grow":1.22},"yuan":{"g":2,"surv":1,"grow":1.96},"gongsun":{"g":3,"surv":0.83,"grow":0.83},"yuanshu":{"g":4,"surv":0.83,"grow":0.58},"sunce":{"g":2,"surv":1,"grow":1.83},"liuyao":{"g":3,"surv":1,"grow":1.17},"yanbaihu":{"g":2,"surv":1,"grow":1.33},"wanglang":{"g":5,"surv":0.17,"grow":0.17},"kongrong":{"g":4,"surv":0.67,"grow":0.67},"lijue":{"g":4,"surv":1,"grow":0.56},"mateng":{"g":4,"surv":0.67,"grow":0.42},"hansui":{"g":4,"surv":0.5,"grow":0.5},"zhanglu":{"g":3,"surv":0.83,"grow":1},"liuzhang":{"g":2,"surv":1,"grow":1.67},"liubiao":{"g":2,"surv":1,"grow":1.35},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":0.89}},"s200":{"cao":{"g":3,"surv":1,"grow":0.79},"yuan":{"g":2,"surv":1,"grow":1.27},"liubei":{"g":5,"surv":0,"grow":0},"sunce":{"g":1,"surv":1,"grow":2.5},"liubiao":{"g":4,"surv":1,"grow":0.44},"liuzhang":{"g":2,"surv":1,"grow":1.6},"zhanglu":{"g":3,"surv":0.83,"grow":0.83},"mateng":{"g":4,"surv":1,"grow":0.58},"hansui":{"g":3,"surv":1,"grow":1},"gongsundu":{"g":3,"surv":0.83,"grow":0.83},"shixie":{"g":3,"surv":1,"grow":0.72}},"s207":{"cao":{"g":2,"surv":1,"grow":1.23},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":4,"surv":1,"grow":0.69},"sunquan":{"g":2,"surv":1,"grow":1.25},"liuzhang":{"g":2,"surv":1,"grow":1.53},"zhanglu":{"g":4,"surv":0.67,"grow":0.83},"mateng":{"g":5,"surv":0.17,"grow":0.08},"hansui":{"g":5,"surv":0,"grow":0},"gongsunkang":{"g":5,"surv":0.17,"grow":0.17},"shixie":{"g":3,"surv":0.83,"grow":1}},"s219":{"cao":{"g":3,"surv":1,"grow":0.74},"liubei":{"g":3,"surv":1,"grow":0.95},"sunquan":{"g":2,"surv":1,"grow":1.6},"gongsungong":{"g":4,"surv":0.67,"grow":0.67},"menghuo":{"g":3,"surv":1,"grow":1}},"s227":{"wei":{"g":4,"surv":1,"grow":0.67},"shu":{"g":2,"surv":1,"grow":1.48},"wu":{"g":2,"surv":1,"grow":1.37},"gongsungong":{"g":3,"surv":0.83,"grow":0.83}},"if1":{"cao":{"g":3,"surv":1,"grow":0.83},"gongsun":{"g":2,"surv":1,"grow":1.35},"yuan":{"g":5,"surv":0.33,"grow":0.67},"liubei":{"g":5,"surv":0.33,"grow":0.5},"sunce":{"g":1,"surv":1,"grow":2.33},"liubiao":{"g":4,"surv":1,"grow":0.52},"liuzhang":{"g":2,"surv":1,"grow":1.47},"zhanglu":{"g":4,"surv":0.67,"grow":0.67},"mateng":{"g":4,"surv":1,"grow":0.58},"hansui":{"g":4,"surv":0.67,"grow":0.67},"gongsundu":{"g":4,"surv":0.67,"grow":0.67},"shixie":{"g":3,"surv":1,"grow":0.72}},"if2":{"cao":{"g":5,"surv":0.33,"grow":0.67},"lubu":{"g":3,"surv":0.83,"grow":1.17},"liubei":{"g":3,"surv":1,"grow":0.89},"yuan":{"g":2,"surv":1,"grow":1.54},"gongsun":{"g":2,"surv":1,"grow":1.5},"yuanshu":{"g":3,"surv":1,"grow":0.75},"sunce":{"g":2,"surv":1,"grow":1.67},"liuyao":{"g":3,"surv":1,"grow":1.17},"yanbaihu":{"g":2,"surv":1,"grow":1.5},"wanglang":{"g":4,"surv":0.67,"grow":0.67},"kongrong":{"g":4,"surv":0.67,"grow":0.67},"lijue":{"g":3,"surv":1,"grow":0.72},"mateng":{"g":3,"surv":1,"grow":0.75},"hansui":{"g":4,"surv":0.5,"grow":0.5},"zhanglu":{"g":4,"surv":0.67,"grow":1.17},"liuzhang":{"g":2,"surv":1,"grow":1.3},"liubiao":{"g":3,"surv":1,"grow":1.17},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":1.06}},"if3":{"cao":{"g":4,"surv":1,"grow":0.7},"yuan":{"g":3,"surv":1,"grow":1.15},"sunce":{"g":1,"surv":1,"grow":2.33},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":3,"surv":1,"grow":0.73},"liuzhang":{"g":2,"surv":1,"grow":1.5},"zhanglu":{"g":4,"surv":0.67,"grow":0.67},"mateng":{"g":4,"surv":0.83,"grow":0.58},"hansui":{"g":3,"surv":1,"grow":1},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":0.94}},"if4":{"cao":{"g":2,"surv":1,"grow":1.21},"lubu":{"g":4,"surv":0.5,"grow":0.5},"liubei":{"g":5,"surv":0.17,"grow":0.17},"yuan":{"g":3,"surv":1,"grow":1.04},"yuanshu":{"g":5,"surv":0,"grow":0},"sunce":{"g":1,"surv":1,"grow":2.72},"zhangxiu":{"g":4,"surv":0.5,"grow":0.67},"liubiao":{"g":3,"surv":1,"grow":0.88},"liuzhang":{"g":2,"surv":1,"grow":1.57},"zhanglu":{"g":5,"surv":0.33,"grow":0.33},"mateng":{"g":4,"surv":0.83,"grow":0.67},"hansui":{"g":3,"surv":0.83,"grow":0.83},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":1}},"if5":{"yuanshang":{"g":1,"surv":1,"grow":2.33},"yuantan":{"g":4,"surv":0.67,"grow":0.22},"yuanxi":{"g":2,"surv":1,"grow":1.25},"gaogan":{"g":4,"surv":0.67,"grow":0.42},"cao":{"g":2,"surv":1,"grow":1.44},"liubei":{"g":2,"surv":1,"grow":1.38},"sunquan":{"g":2,"surv":1,"grow":1.63},"liubiao":{"g":3,"surv":1,"grow":1.08},"liuzhang":{"g":2,"surv":1,"grow":1.47},"zhanglu":{"g":2,"surv":1,"grow":1.67},"mateng":{"g":4,"surv":0.83,"grow":0.5},"hansui":{"g":5,"surv":0.17,"grow":0.17},"gongsundu":{"g":4,"surv":0.67,"grow":0.67},"shixie":{"g":3,"surv":1,"grow":0.83}},"if6":{"caoang":{"g":4,"surv":0.83,"grow":0.2},"caopi":{"g":3,"surv":1,"grow":1.09},"luoyang":{"g":4,"surv":0.67,"grow":0.83},"caoren":{"g":4,"surv":1,"grow":0.65},"liubei":{"g":2,"surv":1,"grow":1.45},"sunquan":{"g":3,"surv":1,"grow":1.19},"gongsungong":{"g":3,"surv":0.83,"grow":0.83},"menghuo":{"g":4,"surv":0.5,"grow":0.5}},"if7":{"liubei":{"g":4,"surv":1,"grow":0.43},"cao":{"g":3,"surv":1,"grow":0.96},"sunquan":{"g":2,"surv":1,"grow":1.64},"gongsungong":{"g":4,"surv":0.67,"grow":0.67},"menghuo":{"g":3,"surv":1,"grow":1}}};
 /* 성향: 의리·실리·야망 (연의 속 행보 기준 지정, 나머지는 능력치로 추정) */
 const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘어가지 않는다. 포상 효과는 작다',실리:'세력이 강하고 재정이 넉넉하면 충성하지만, 형세가 기울면 흔들린다. 포상에 민감하다',야망:'충성이 쉽게 떨어지고, 충성이 낮은 태수는 도시를 들고 독립할 수 있다. 작위를 크게 반긴다'};
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v12.4 (2026-12-24)';
+const CODE_VER='v12.5 (2026-12-24)';
 /* 13개 권역: 상위 지리 분류. 소유 단위가 아니라 집계·표시용 */
 const ZONES=['중원','하북','관중','서량','파촉','형주','양주','강동','영남','요동','만주','몽골 초원','서역 동부'];
 const ZONE_OF={};[['중원','puyang chenliu xuchang runan luoyang xiaopei xiapi langya jinan beihai pingyuan'],['하북','ji beiping jinyang shangdang ye nanpi'],['관중','changan hongnong'],['서량','wuwei tianshui anding'],['파촉','hanzhong zitong chengdu jiangzhou yongan jianning yunnan'],['형주','wan xinye xiangyang shangyong jiangling jiangxia wuling changsha guiyang lingling'],['양주','shouchun lujiang'],['강동','jianye wu kuaiji chaisang jianan'],['영남','nanhai jiaozhi cangwu'],['요동','xiangping']].forEach(([z,c])=>c.split(' ').forEach(id=>ZONE_OF[id]=ZONES.indexOf(z)));
@@ -1851,6 +1914,20 @@ function initTerritory(){OWNG++;S.own.fill(0);RO=new Int32Array(G.dists.length*R
    while(q.size&&have<want){const[dv,h]=q.pop();if(dv>dd.get(h))continue;if(S.own[h]!==oi){setOwn(h,oi);have++}
     for(let s=0;s<6;s++){const m=NB[h*6+s];if(m<0||!inD.has(m))continue;const nd=dv+cost(m);if(nd<(dd.get(m)??1e9)){dd.set(m,nd);q.push(nd,m)}}}})}
  OWND.length=0;OWND.push(-1)}
+/* 시나리오 추가 설정: 속국·포로·도시별 병력·병량·와병. rel은 속국을 맺은 뒤 다시 적용한다 */
+function scenExtra(sc){const L=k=>(sc[k]||'').split(' ').filter(Boolean);
+ L('vas').forEach(t=>{const m=t.match(/^(.+)>(.+):(\d)$/);if(!S.facs[m[1]]||!S.facs[m[2]])return;const V=S.facs[m[2]];V.lord=m[1];V.vl=+m[3];V.vlT=0;setPact(m[1],m[2],'vas')});
+ if(sc.vas)L('rel').forEach(t=>{const[ab,v]=t.split(':'),[x,y]=ab.split('-');if(S.facs[x]&&S.facs[y])S.facs[x].rel[y]=S.facs[y].rel[x]=+v});
+ L('tr').forEach(t=>{const[n,m]=t.split(':'),C=S.cities[CNAME[n]];if(C)C.tr=Math.round(C.tr*m)});
+ L('fd').forEach(t=>{const[f,m]=t.split(':');if(S.facs[f])S.facs[f].food=Math.round(S.facs[f].food*m)});
+ L('cp').forEach(t=>{const[n,f,c]=t.split('@'),i=resolve(n,sc.y);if(i>=0&&S.facs[f]&&S.offs[i].st!=='dead')Object.assign(S.offs[i],{f:null,st:'cap',cap:f,u:0,c:CNAME[c],job:null,capT:0,loy:80})});
+ L('sk').forEach(t=>{const[n,v]=t.split(':'),i=resolve(n,sc.y);if(i>=0)sick(i,+v,'지병')});
+ if(sc.hy)S.hy=sc.hy}
+/* 민웅: 군주이면 부하 충성을 100으로 고정한다. 야망 성향은 80 이하로만 내려가지 않고, 패왕 개성은 제외 */
+const mwFac=f=>!!f&&!!S.facs[f]&&hasTr(S.facs[f].ruler,'민웅');
+const mwFix=(i,f)=>mwFac(f)&&S.facs[f].ruler!==i&&!hasTr(i,'패왕')&&ROS[i].pe!=='야망';
+function mwAll(){if(!S||!S.facs)return;let any=0;for(const f in S.facs)if(S.facs[f].alive&&mwFac(f)){any=1;break}if(!any)return;
+ S.offs.forEach((o,i)=>{if(o.st!=='free'||!mwFac(o.f)||S.facs[o.f].ruler===i||hasTr(i,'패왕'))return;o.loy=ROS[i].pe==='야망'?Math.max(81,o.loy):100})}
 function newGame(sid,pf,opt){
  const sc=SCENARIOS.find(s=>s.id===sid);RNG=Math.random;buildRos(CUSTOM);
  /* 가상 시나리오: 역사와 달리 살아남은 무장 */
@@ -1897,6 +1974,7 @@ function newGame(sid,pf,opt){
  (sc.loy||'').split(' ').forEach(t=>{if(!t)return;const[n,v]=t.split(':');const i=resolve(n,sc.y);if(i>=0&&S.offs[i].f)S.offs[i].loy=+v});
  if(sid==='s190'){const co=['yuan','hanfu','cao','yuanshu','sunjian','gongsun','liubei','liubiao','taoqian','kongrong','liudai','zhangmiao','mateng','hansui'];co.forEach(a=>co.forEach(b=>{if(a!==b&&S.facs[a]&&S.facs[b]){S.facs[a].pact[b]={t:'truce',u:12};S.facs[a].rel[b]=70}}))}
  initSys(sc);
+ scenExtra(sc);
  Object.keys(S.facs).forEach(f=>aiAssign(f,true));
  log(`${sc.y}년 ${sc.m}월, ${sc.t}. ${facName(pf)} 세력의 천하 쟁패가 시작되었다.`,pf,'big');
  return S;
@@ -2028,10 +2106,11 @@ function escapeP(i,f,ctx){const o=S.offs[i],F=S.facs[f],pe=ROS[i].pe;let routes,
  let p=BAL.esc+(ctx.kind==='city'?-14:0)+(st(i,1)-60)*.55+(st(i,0)-60)*.35+routes*7;
  if(enc)p-=30;if(ctx.wiped)p-=10;if(hasTr(i,'신속'))p+=15;if(hasTr(i,'맹장'))p+=8;if(F&&F.ruler===i)p+=28;if(pe==='야망')p+=6;else if(pe==='실리')p+=4;if(!hasHome)p-=15;
  return{p:clamp(Math.round(p),8,92),enc,routes,home:hasHome?SITES[home].id:null}}
-function surrenderP(i,f,by){const o=S.offs[i],F=S.facs[f],pe=ROS[i].pe;if(!F||F.ruler===i||bonded(i,f))return 0;
+function surrenderP(i,f,by){const o=S.offs[i],F=S.facs[f],pe=ROS[i].pe;if(!F||F.ruler===i||bonded(i,f)||mwFix(i,f))return 0;
  let p=pe==='실리'?26:pe==='야망'?16:2;p+=(60-o.loy)*.5;if(power(by)>power(f)*1.5)p+=12;if(pe==='야망'&&S.facs[by].rank>F.rank)p+=8;return clamp(Math.round(p),0,70)}
 function fate(i,by,ctx){const o=S.offs[i],f=o.f,pe=ROS[i].pe,F=S.facs[f];const E=escapeP(i,f,ctx);const rel=f===S.player||by===S.player;
  const say=(t,k)=>{if(rel)log(t,S.player,k)};const me=f===S.player;
+ /* 민웅: 지휘관으로 나간 싸움에서는 부대가 전멸해도 반드시 빠져나온다 */if(ctx.kind==='field'&&ctx.lead&&hasTr(i,'민웅'))E.p=100;
  if(rnd()*100<E.p){clearJobs(i);if(E.home){o.c=E.home;say(`${nm(i)}이(가) ${E.enc?'포위를 뚫고':'혼전 속에'} ${G.SI[E.home].n}(으)로 달아났다 (탈출 ${E.p}%).`,me?'':'bad')}else{toRonin(i);say(`${nm(i)}이(가) 몸을 빼 달아나 재야로 숨었다.`,'')}return'esc'}
  const pd=(pe==='의리'?(E.enc?24:14):8)+(ctx.lead?4:0);
  if(rnd()*100<pd){say(`${nm(i)}이(가) 끝까지 맞서 싸우다 전사했다.`,me?'bad':'good');die(i,rel);return'die'}
@@ -2112,8 +2191,9 @@ function rebel(i,cid,from){const id='r'+i+'_'+S.T;const used=Object.values(S.fac
  if(from===S.player)S.props.push({k:'event',t:'반란',d:`${G.SI[cid].n} 태수 ${nm(i)}이(가) 야심을 품고 독립했다. 충성이 낮은 야망가에게 도시를 맡길 때는 조심해야 한다.`})}
 function eliminate(f,by){
  const F=S.facs[f];if(!F.alive)return;F.alive=false;
+ const mw=new Set(S.units.filter(u=>u.f===f&&hasTr(lead(u),'민웅')).map(u=>lead(u)));
  S.units.filter(u=>u.f===f).forEach(u=>{S.units=S.units.filter(x=>x!==u);u.o.forEach(i=>{S.offs[i].u=0;S.offs[i].c=SITES[nearestCityAny(u.h)].id})});
- S.offs.forEach((o,i)=>{if(o.f===f&&o.st==='free'){if(i===F.ruler&&by&&rnd()<.6)capture(i,by);else toRonin(i)}if(o.st==='cap'&&o.cap===f)toRonin(i)});
+ S.offs.forEach((o,i)=>{if(o.f===f&&o.st==='free'){if(i===F.ruler&&by&&!mw.has(i)&&rnd()<.6)capture(i,by);else toRonin(i)}if(o.st==='cap'&&o.cap===f)toRonin(i)});
  for(let h=0;h<NH;h++)if(S.own[h]===FI(f)+1)setOwn(h,0);S.dist.forEach((D,j)=>{if(D.o===f)setDistOwner(j,null)});
  onElim(f,by);
  log(`${nm(F.ruler)} 세력이 멸망했다.`,S.player,f===S.player?'bad':'big');
@@ -2274,7 +2354,7 @@ function stepDay(){S.units.forEach(x=>x._rd=0);
 
 /* ── 순 마감 ── */
 /* 패왕: 인연 없는 군주 밑에서는 충성이 깎이고 상한이 생기며, 부대는 스스로 싸운다 */
-function pwTick(){S.offs.forEach((o,i)=>{if(o.st!=='free'||!o.f){return}const F=S.facs[o.f];if(!F||F.ruler===i)return;
+function pwTick(){mwAll();S.offs.forEach((o,i)=>{if(o.st!=='free'||!o.f){return}const F=S.facs[o.f];if(!F||F.ruler===i)return;
   /* 군주가 패왕이면: 인연 없는 신하의 충성이 깎이고 상한이 생긴다 */
   if(!hasTr(F.ruler,'패왕')||bonded(i,o.f)){o.pwr=null;return}
   const yi=ROS[i].pe==='의리';if(o.pwr!==F.ruler){o.loy=Math.max(0,o.loy-(yi?20:50));o.pwr=F.ruler}o.loy=Math.min(o.loy,yi?90:70)});
@@ -2289,7 +2369,7 @@ function endTurn(){pwTick();
  S.T++;
  Object.values(S.facs).forEach(F=>{if(!F.alive)return;const nd=S.dist.filter((d,k)=>distOwner(k)===F.id).length;F.ord=Math.min(RANKS[F.rank].o,F.ord+3+Math.floor(nd/12))});
  S.offs.forEach(o=>{if(o.act<S.T-1)o.act=-1});
- S.day=0;sysTurn();
+ S.day=0;sysTurn();mwAll();
  checkEnd();
 }
 function checkEnd(){if(S.over)return;if(!S.facs[S.player].alive)S.over={win:false};else if(facCities(S.player).length===NC)S.over={win:true}}
@@ -2339,7 +2419,7 @@ function monthly(){
  const eh=empHolder();
  Object.values(S.facs).forEach(F=>{if(!F.alive)return;const n=facCities(F.id).length;F.fame+=n*.6+(eh===F.id?4:0);
   if((S.m===1||S.m===7)&&(S.emp?!F.reb:true)&&F.rank<R_COURT){const nx=RANKS[F.rank+1];if(n>=nx.c&&F.fame>=nx.fm&&rnd()<.75){F.rank++;F.ord=Math.min(F.ord+2,RANKS[F.rank].o);log(S.emp?`조정에서 ${nm(F.ruler)}을(를) ${RANKS[F.rank].n}에 임명했다.`:`${nm(F.ruler)}이(가) ${RANKS[F.rank].n}을(를) 자칭했다.`,F.id===S.player?F.id:null,F.id===S.player?'big':'')}}});
- if(S.emp&&S.y>=220&&!S.flags.hanEnd){S.flags.hanEnd=1;const h=empHolder();S.emp=null;if(h&&S.facs[h]){const F=S.facs[h];F.rank=Math.max(F.rank,R_EMP);F.st=F.st||STATE_OF[nm(F.ruler)]||G.SI[F.cap].n;F.ord=RANKS[F.rank].o;log(`헌제가 ${nm(F.ruler)}에게 선양하여 4백 년 한 왕조가 막을 내렸다. ${facTitle(h)}가 즉위했다.`,null,'big');if(h===S.player)S.props.push({k:'event',t:'선양',d:'헌제가 제위를 우리에게 넘겼다. 이제 우리가 천하의 주인이다.'})}else log('한 왕조가 막을 내렸다.',null,'big')}
+ if(S.emp&&S.y>=(S.hy||220)&&!S.flags.hanEnd){S.flags.hanEnd=1;const h=empHolder();S.emp=null;if(h&&S.facs[h]){const F=S.facs[h];F.rank=Math.max(F.rank,R_EMP);F.st=F.st||STATE_OF[nm(F.ruler)]||G.SI[F.cap].n;F.ord=RANKS[F.rank].o;log(`헌제가 ${nm(F.ruler)}에게 선양하여 4백 년 한 왕조가 막을 내렸다. ${facTitle(h)}가 즉위했다.`,null,'big');if(h===S.player)S.props.push({k:'event',t:'선양',d:'헌제가 제위를 우리에게 넘겼다. 이제 우리가 천하의 주인이다.'})}else log('한 왕조가 막을 내렸다.',null,'big')}
  for(let k=0;k<NC;k++){const id=SITES[k].id,C=S.cities[id];let farm=0;S.dist.forEach((D,j)=>{if(G.dists[j].c===k&&G.dists[j].ty==='농'&&distOwner(j)===C.o)farm+=D.lv});
   /* 자연 증가: 잘 다스려도 한 해 1% 안팎. 어지러우면 줄어든다 */const g=C.o?(C.ord-65)/60000+farm*.00001+((C.hs??50)-52)/60000-(C.fam||0)/6000:-.0005;const mx=POP140[id]*10000*1.3;C.pop=Math.round(clamp(C.pop*(1+g),2000,mx))}
  Object.values(S.facs).forEach(F=>{if(!F.alive)return;const I=income(F.id);F.gold+=I.g-I.sal-I.pc;F.food+=I.fd-I.use;
@@ -2353,6 +2433,7 @@ function monthly(){
    if(o.ttl)ch*=pe==='야망'?.5:.25;if(o.loy>floor&&rnd()<ch)o.loy=Math.max(floor,o.loy-d)});
   if(F.id===S.player&&S.m===7)log(`추수의 달. 병량 수입이 두 배가 되었다 (+${I.fd}).`,F.id,'good');
  });
+ mwAll();
  /* 야망: 독립 */
  Object.values(S.facs).forEach(F=>{if(!F.alive)return;const cs=facCities(F.id);if(cs.length<3)return;
   cs.forEach(cid=>{if(cid===F.cap||!S.cities[cid]||S.cities[cid].o!==F.id)return;const g=gov(cid);if(g<0||g===F.ruler)return;const o=S.offs[g];
@@ -2412,7 +2493,81 @@ function runJob(cid,kind,i){const C=S.cities[cid],f=C.o,F=S.facs[f],k=G.SI[cid].
 /* ── 가상 시나리오 사건 ── */
 const offN=n=>{const i=ROS.findIndex(r=>r.n===n&&S.offs[r.i]&&S.offs[r.i].st!=='dead'&&S.offs[r.i].st!=='unborn');return i};
 const addLoy=(n,v)=>{const i=offN(n);if(i>=0&&S.offs[i].st==='free')S.offs[i].loy=clamp(S.offs[i].loy+v,0,100)};
+const AF=f=>!!S.facs[f]&&S.facs[f].alive;
+const relBoth=(a,b,v)=>{for(const[x,y]of[[a,b],[b,a]])if(S.facs[x]&&S.facs[y])S.facs[x].rel[y]=clamp((S.facs[x].rel[y]??50)+v,0,100)};
+/* 사건으로 끝나는 약속: 배신으로 치지 않고 우호만 떨어진다 */
+const unpact=(a,b,v)=>{delete S.facs[a].pact[b];delete S.facs[b].pact[a];SYSC.w=null;relBoth(a,b,v)};
 const SCEN_EV={
+ /* 소패왕 IF */
+ liugil:{t:'유비의 갈림길',fac:'liubei',need:()=>AF('liubei')&&AF('sunce')&&AF('yuan'),
+  d:'여남의 유비에게 두 사자가 찾아왔다. 북쪽의 원소는 약속대로 허도의 뒤를 어지럽히라 재촉하고, 강을 건너온 손책은 함께 허도로 가자고 한다. 천자를 모신다면 두 사람은 언젠가 부딪칠 것이다.',
+  o:['손책과 손잡는다 (손책과 동맹 2년 / 원소와의 동맹은 끝난다)','원소와의 동맹을 지킨다 (원소 우호↑, 병량 1만 / 손책 우호↓)'],ai:()=>rnd()<.45?0:1,
+  run(k){if(k===0){unpact('liubei','yuan',-22);setPact('liubei','sunce','ally',72,1);return'유비가 손책과 손을 잡고 원소와의 맹약을 접었다.'}
+   relBoth('liubei','yuan',12);relBoth('liubei','sunce',-12);S.facs.liubei.food+=10000;return'유비는 원소와의 동맹을 지켰다. 원소가 병량을 보냈다.'}},
+ jangletter:{t:'장굉의 밀서',fac:'sunce',need:()=>{const i=offN('장굉');return i>=0&&S.offs[i].f==='cao'&&S.offs[i].st==='free'&&AF('sunce')},
+  d:'사신으로 갔다가 허도에 머물게 된 장굉이 밀서를 보내왔다. "허도의 인심이 흔들리고 있습니다. 돌아갈 수도 있고, 남아서 길을 열 수도 있습니다."',
+  o:['돌아오게 한다 (장굉 복귀)','허도에 남아 내응하게 한다 (허창 치안·사기↓)'],ai:()=>rnd()<.5?0:1,
+  run(k){const i=offN('장굉');if(k===0){clearJobs(i);Object.assign(S.offs[i],{f:'sunce',st:'free',loy:95,c:S.facs.sunce.cap,u:0,ttl:null});return'장굉이 허도를 빠져나와 손책에게 돌아왔다.'}
+   const C=S.cities.xuchang;if(C.o==='cao'){C.ord=Math.max(15,C.ord-22);C.mor=Math.max(20,C.mor-15)}return'허도에 손책이 온다는 소문이 퍼져 민심과 군심이 흔들린다.'}},
+ hwangjo:{t:'황조의 동진',fac:'liubiao',need:()=>{const i=offN('황조');return i>=0&&S.offs[i].f==='liubiao'&&AF('sunce')&&!warOf('liubiao','sunce')},
+  d:'강하의 황조가 청한다. "손책이 북으로 간 사이 강동이 비었습니다. 손견의 일로 저들은 어차피 우리를 원수로 여깁니다. 지금 치지 않으면 다음은 강하입니다."',
+  o:['황조에게 강동을 치게 한다 (손책과 전쟁, 강하 병력↑)','중립을 지킨다 (손책과 정전 1년)'],ai:()=>rnd()<.65?0:1,
+  run(k){if(k===0){unpact('liubiao','sunce',-20);startWar('liubiao','sunce',null);S.cities.jiangxia.tr=Math.round(S.cities.jiangxia.tr*1.25);return'유표가 황조의 출병을 허락했다. 손책의 등 뒤가 위태로워졌다.'}
+   setPact('liubiao','sunce','truce',36,1);return'유표는 황조를 말리고 중립을 지켰다.'}},
+ /* 백문루 IF */
+ uidaejo:{t:'의대조',fac:'lubu',need:()=>AF('lubu')&&S.facs.lubu.lord==='cao'&&offN('동승')>=0,
+  d:'동승이 허리띠 속에 감춘 천자의 조서를 전해 왔다. "동탁을 벤 장군이라면 조조도 벨 수 있소. 유비는 이미 이름을 올렸소." 허도에는 여포의 처자가 인질로 있다.',
+  o:['거사에 가담한다 (조조와 전쟁, 정통성↑·유비와 정전 / 처자를 버려 권위↓)','조조에게 알린다 (금 2,000·조조 우호↑ / 동승은 처형)','답을 미룬다 (조조의 의심↑)'],ai:()=>rint(0,2),
+  run(k){const i=offN('동승'),kill=()=>{if(i>=0&&S.offs[i].st!=='dead')die(i,true)};
+   if(k===0){const F=S.facs.lubu;breakPact('lubu','cao');startWar('lubu','cao',null);F.leg=clamp(F.leg+14,0,100);F.auth=clamp(F.auth-8,0,100);const C=S.cities.xuchang;if(C.o==='cao')C.ord=Math.max(15,C.ord-20);if(AF('liubei')&&!ally('lubu','liubei'))setPact('lubu','liubei','truce',36,1);kill();return'여포가 천자의 조서를 받들어 하내에서 군사를 일으켰다. 허도의 동승은 붙잡혀 죽었다.'}
+   if(k===1){S.facs.lubu.gold+=2000;relBoth('lubu','cao',22);if(AF('liubei'))relBoth('liubei','cao',-20);kill();return'여포가 조서의 일을 조조에게 알렸다. 동승은 처형되고, 조조는 유비를 의심하기 시작했다.'}
+   relBoth('lubu','cao',-14);return'여포는 끝내 답하지 않았다. 침묵이 길어질수록 조조의 의심도 깊어진다.'}},
+ liuescape:{t:'새장을 나서다',fac:'liubei',need:()=>AF('liubei')&&S.facs.liubei.lord==='cao',
+  d:'북으로 가려는 원술을 막는다는 명분으로 유비가 군사를 얻었다. 의대조에 이름을 올린 이상 조조 곁에 오래 있을 수는 없다. 관우와 장비가 결단을 재촉한다.',
+  o:['조조를 떠나 자립한다 (조조와 전쟁, 병사 5,000과 병량 1만)','조금 더 때를 기다린다 (조조 우호↑)'],ai:()=>rnd()<.85?0:1,
+  run(k){if(k===0){const F=S.facs.liubei;breakPact('liubei','cao');startWar('liubei','cao',null);S.cities[F.cap].tr+=5000;F.food+=10000;const C=S.cities.xiapi;if(C.o==='cao'){C.ord=Math.max(15,C.ord-22);C.mor=Math.max(20,C.mor-12)}return'유비가 조조의 손을 벗어나 서주에서 깃발을 들었다.'}
+   relBoth('liubei','cao',10);return'유비는 채소밭을 가꾸며 때를 기다린다.'}},
+ /* 원소의 유산 IF */
+ macheung:{t:'관중의 저울',fac:'mateng',need:()=>AF('mateng')&&AF('cao')&&AF('gaogan'),
+  d:'조조의 종요와 고간의 곽원이 모두 사자를 보내왔다. 조조는 관중을 함께 지키자 하고, 고간은 조조를 몰아내고 관중을 나누자고 한다.',
+  o:['조조와 손잡는다 (조조와 동맹 3년 / 고간과 전쟁)','고간과 손잡는다 (고간과 동맹 3년 / 조조와 전쟁)','어느 쪽에도 답하지 않는다'],ai:()=>{const r=rnd();return r<.55?0:r<.8?1:2},
+  run(k){if(k===2){relBoth('mateng','cao',-6);relBoth('mateng','gaogan',-6);return'마등은 두 사자를 모두 돌려보냈다.'}const a=k?'gaogan':'cao',b=k?'cao':'gaogan';unpact('mateng',b,-20);setPact('mateng',a,'ally',108,1);startWar('mateng',b,null);return`마등이 ${k?'고간':'조조'}의 손을 잡았다. ${k?'조조는 서쪽에서도 적을 맞게 되었다.':'고간의 관중 진출이 어려워졌다.'}`}},
+ janghap:{t:'장합의 실망',fac:'yuanshang',need:()=>{const i=offN('장합');return i>=0&&S.offs[i].f==='yuanshang'&&S.offs[i].st==='free'},
+  d:'곽도와 다투다 원상에게 온 장합이 이번에는 심배와 봉기의 견제를 받고 있다. "싸워 이겨도 참소를 당하니 누구를 위해 싸우는가." 장합의 한숨이 진중에 퍼진다.',
+  o:['장합에게 군권을 맡긴다 (장합 충성↑ / 심배·봉기↓)','심배의 뜻을 따른다 (심배·봉기↑ / 장합 크게↓)'],ai:()=>rnd()<.35?0:1,
+  run(k){if(k===0){addLoy('장합',28);['심배','봉기'].forEach(n=>addLoy(n,-12));return'원상이 장합에게 군권을 맡겼다. 심배와 봉기는 불만을 감추지 않는다.'}
+   addLoy('장합',-28);['심배','봉기'].forEach(n=>addLoy(n,6));return'원상은 심배의 손을 들어 주었다. 장합의 마음이 원씨에게서 멀어진다.'}},
+ /* 장남의 귀환 IF */
+ liubk:{t:'복수인가, 북벌인가',fac:'liubei',need:()=>AF('liubei')&&AF('sunquan')&&AF('caoang'),
+  d:'관우를 잃은 유비 앞에 위나라가 둘로 갈라졌다는 소식이 닿았다. 장비는 손권에게 원수를 갚자 하고, 제갈량과 조운은 지금이야말로 관중을 칠 때라고 간한다.',
+  o:['손권에게 복수한다 (손권과 전쟁, 온 군의 사기↑ / 조앙과 정전 1년)','관중을 친다 (조앙과 전쟁 / 손권과 정전 2년)'],ai:()=>rnd()<.5?0:1,
+  run(k){if(k===0){setPact('liubei','caoang','truce',36,1);unpact('liubei','sunquan',-15);startWar('liubei','sunquan',null);facCities('liubei').forEach(c=>{S.cities[c].mor=Math.min(100,S.cities[c].mor+10)});return'유비가 관우의 원수를 갚겠다며 형주로 군사를 돌렸다.'}
+   setPact('liubei','sunquan','truce',72,1);startWar('liubei','caoang',null);addLoy('장비',-8);return'유비가 원한을 누르고 관중을 향해 북벌에 나섰다.'}},
+ insu:{t:'위왕의 인수',fac:'luoyang',need:()=>AF('luoyang')&&!S.facs.luoyang.lord&&(AF('caoang')||AF('caopi')),
+  d:'낙양에는 조조의 영구와 위왕의 인수가 있다. 조앙과 조비의 사자가 같은 날 도착해 인수를 내놓으라 한다. 인수를 받는 쪽이 위나라의 주인을 자처할 것이다.',
+  o:['태자 조앙에게 보낸다 (조앙에게 복속, 조앙 정통성↑)','업의 조비에게 보낸다 (조비에게 복속, 조비 정통성↑)','낙양을 닫고 중립을 지킨다 (둘 다 우호↓)'],ai:()=>{const r=rnd();return r<.4?0:r<.75?1:2},
+  run(k){const w=k===0?'caoang':'caopi';if(k===2||!AF(w)){relBoth('luoyang','caoang',-8);relBoth('luoyang','caopi',-8);return'낙양의 성문이 닫혔다. 인수의 주인은 아직 정해지지 않았다.'}
+   setVassal(w,'luoyang',1);const F=S.facs[w];F.leg=clamp(F.leg+14,0,100);F.auth=clamp(F.auth+6,0,100);return`위왕의 인수가 ${k?'조비':'조앙'}에게 넘어갔다. 낙양의 군사도 그 뒤를 따른다.`}},
+ gwanmang:{t:'전선의 선택',fac:'caoren',need:()=>AF('caoren')&&!S.facs.caoren.lord&&(AF('caoang')||AF('caopi')),
+  d:'유비와 손권을 막으며 형세를 살피던 조인·장료에게 더는 미룰 수 없는 때가 왔다. 군량은 업에서 오고, 태자의 이름은 장안에 있다.',
+  o:['조앙을 따른다 (조앙에게 복속)','조비를 따른다 (조비에게 복속)','전선을 지키며 따로 선다'],ai:()=>{const a=AF('caoang')?power('caoang')*1.25:0,b=AF('caopi')?power('caopi'):0,r=rnd();return r<.15?2:rnd()<a/Math.max(1,a+b)?0:1},
+  run(k){const w=k===0?'caoang':'caopi';if(k===2||!AF(w)){S.facs.caoren.auth=clamp(S.facs.caoren.auth+5,0,100);return'조인은 어느 쪽에도 서지 않고 전선을 지키기로 했다.'}setVassal(w,'caoren',0);return`조인과 장료의 전선 군단이 ${k?'조비':'조앙'}을(를) 따르기로 했다.`}},
+ /* 형주 IF */
+ mibang:{t:'강릉의 불씨',fac:'liubei',need:()=>['미방','부사인'].some(n=>{const i=offN(n);return i>=0&&S.offs[i].f==='liubei'&&S.offs[i].st==='free'}),
+  d:'우금과 수만 포로를 먹이느라 강릉의 군량이 빠듯하다. 보급이 늦은 미방과 부사인을 관우가 크게 꾸짖었고, 두 사람은 벌을 두려워하고 있다.',
+  o:['죄를 엄히 묻는다 (권위↑ / 미방·부사인 충성 크게↓)','달래고 상을 내린다 (금 800 / 두 사람 충성↑)'],ai:()=>rnd()<.6?0:1,
+  run(k){const F=S.facs.liubei;if(k===0){F.auth=clamp(F.auth+4,0,100);['미방','부사인'].forEach(n=>addLoy(n,-22));return'두 사람은 벌을 받았다. 강릉의 분위기가 무겁게 가라앉는다.'}
+   F.gold=Math.max(0,F.gold-800);['미방','부사인'].forEach(n=>addLoy(n,24));return'유비가 사람을 보내 두 사람을 달랬다. 강릉의 불안이 가라앉았다.'}},
+ cheondo:{t:'천도 논의',fac:'cao',need:()=>AF('cao')&&S.emp&&S.emp.c==='xuchang'&&S.cities.xuchang.o==='cao'&&S.cities.ye.o==='cao',
+  d:'번성이 떨어져 허도가 관우의 칼끝에 놓였다. 천자를 업으로 옮기자는 말과, 물러서면 중원의 인심을 잃는다는 말이 조정에서 맞선다.',
+  o:['천자를 업으로 옮긴다 (황제가 안전해진다 / 허창 사기·치안↓, 권위↓)','허도를 지킨다 (업의 군사를 허창으로 보내고 권위↑)'],ai:()=>rnd()<.4?0:1,
+  run(k){const F=S.facs.cao,C=S.cities.xuchang;if(k===0){S.emp.c='ye';C.mor=Math.max(20,C.mor-14);C.ord=Math.max(15,C.ord-14);F.auth=clamp(F.auth-6,0,100);return'천자의 수레가 업으로 떠났다. 남은 허도의 백성은 관우가 온다고 수군거린다.'}
+   const n=Math.round(S.cities.ye.tr*.3);S.cities.ye.tr-=n;march('cao','xuchang',n,S.cities.ye.mor,S.cities.ye.drl??50,hdist(G.SI.ye.h,G.SI.xuchang.h));F.auth=clamp(F.auth+5,0,100);return'조비는 천도를 물리쳤다. 업의 군사가 허도로 향한다.'}},
+ osun:{t:'형주를 다시 노리다',fac:'sunquan',need:()=>AF('sunquan')&&AF('liubei')&&!warOf('sunquan','liubei'),
+  d:'관우의 주력이 북쪽 번성과 완에 쏠려 있다. 육손이 아뢴다. "이번에는 상선이 아니라 대군이 필요합니다. 위가 앞을 막아 주는 지금뿐입니다."',
+  o:['위와 함께 형주를 친다 (유비와 전쟁)','움직이지 않는다 (유비와 정전 1년 / 조비 우호↓)'],ai:()=>rnd()<.75?0:1,
+  run(k){if(k===0){unpact('sunquan','liubei',-15);startWar('sunquan','liubei',null);facCities('sunquan').forEach(c=>{S.cities[c].mor=Math.min(100,S.cities[c].mor+6)});return'손권이 위와 때를 맞춰 형주로 군사를 보냈다.'}
+   setPact('sunquan','liubei','truce',36,1);relBoth('sunquan','cao',-15);return'손권은 군사를 거두었다. 유비는 등 뒤의 걱정을 덜었다.'}},
  /* 여포 IF: 진궁의 요구 */
  chengong:{t:'진궁의 요구',fac:'lubu',need:()=>{const i=offN('진궁');return i>=0&&S.offs[i].f==='lubu'&&S.offs[i].st==='free'},
   d:'진궁이 아뢴다. "장군께서는 싸움에는 천하무적이나 다스림에는 뜻이 없으십니다. 연주의 정사를 제게 맡겨 주십시오. 그래야 백성이 안정되고 원소와 원술의 견제를 견딜 수 있습니다." 위속·송헌·후성 등 무장들은 문사가 실권을 쥐는 것을 못마땅해한다.',
@@ -2475,7 +2630,7 @@ const C_={
  search(f,i){const o=S.offs[i];if(!canAct(i)||o.f!==f)return R(0,'이번 순에 이미 행동했어요');if(!spend(f))return R(0,'명령서가 부족해요');o.act=S.T;
   gm(i,'srh',1.2);return R(1,srhStep(f,o.c,i,1))},
  recruit(f,i,j){const o=S.offs[i],t=S.offs[j];if(!canAct(i)||o.f!==f)return R(0,'이번 순에 이미 행동했어요');if(!spend(f))return R(0,'명령서가 부족해요');o.act=S.T;
-  gm(i,'dip',.5);let p;if(t.st==='ronin')p=45+(ef(i,4)-50)*.9+Math.min(8,fameO(i)/40)+(relv(i,j))*.25;else if(t.st==='cap'&&t.cap===f)p=35+(st(i,4)-t.loy*.6);else{if(S.facs[t.f]&&S.facs[t.f].ruler===j)return R(1,'군주는 등용할 수 없다.');if(bonded(j,t.f))return R(1,`${nm(j)}은(는) 군주와의 인연을 저버리지 않는다.`);p=15+(st(i,4)-t.loy)*.9}
+  gm(i,'dip',.5);let p;if(t.st==='ronin')p=45+(ef(i,4)-50)*.9+Math.min(8,fameO(i)/40)+(relv(i,j))*.25;else if(t.st==='cap'&&t.cap===f)p=35+(st(i,4)-t.loy*.6);else{if(S.facs[t.f]&&S.facs[t.f].ruler===j)return R(1,'군주는 등용할 수 없다.');if(bonded(j,t.f))return R(1,`${nm(j)}은(는) 군주와의 인연을 저버리지 않는다.`);if(mwFix(j,t.f))return R(1,`${nm(j)}은(는) ${nm(S.facs[t.f].ruler)}을(를) 떠날 생각이 조금도 없다.`);p=15+(st(i,4)-t.loy)*.9}
   const pe=ROS[j].pe;if(t.st==='cap'){p+=pe==='의리'?(st(S.facs[f].ruler,4)>=90?-5:-25):pe==='실리'?10:0}else if(t.st==='free'){p+=pe==='의리'?-20:pe==='실리'?(power(f)>power(t.f)?15:0):5}else{p+=pe==='의리'?(st(S.facs[f].ruler,4)-70)/2:pe==='실리'?Math.min(15,S.facs[f].fame/150):0}
   p+=relv(S.facs[f].ruler,j)*.15;if(hasTr(i,'변설')||hasTr(f&&S.facs[f].ruler,'왕도'))p+=15;if(pol(f,'talent'))p+=15;
   if(chance(p)){const was=t.f;if(was===S.player&&was!==f)log(`${nm(j)}이(가) ${facName(f)}군의 꾐에 넘어가 떠났다!`,S.player,'bad');clearJobs(j);Object.assign(t,{f,st:'free',loy:rint(70,85),cap:null,u:0,c:t.st==='cap'?(S.cities[t.c]&&S.cities[t.c].o===f?t.c:o.c):o.c,found:true});if(was&&was!==f)log(`${nm(j)}이(가) 우리 세력으로 넘어왔다.`,f,'good');return R(1,`${nm(j)} 등용에 성공했다!`)}
@@ -2688,7 +2843,7 @@ function distInit(j){const D=S.dist[j],d=G.dists[j];D.irr??=Math.round(clamp(22+
 function facBase(F,sc){const h=empHolder()===F.id;const imp={wei:72,shu:70,wu:58};let leg=26+F.rank*4.2+(h?12:0);if(imp[F.id])leg=imp[F.id];if(F.reb)leg=8;if(F.id==='han')leg=64;facInit(F,{leg:Math.round(clamp(leg,5,90)),auth:Math.round(clamp(38+F.rank*2.4+(st(F.ruler,4)-60)*.35+(st(F.ruler,0)-60)*.15,20,90))})}
 /* 역사 속 후계 구도 (그 시점에 세력에 있고 미성년이 아니면 후계로 시작) */
 const HEIR0={조조:'조비',원소:'원상',유비:'유선',손견:'손책',손책:'손권',손권:'손등',공손도:'공손강',유표:'유종',유언:'유장',마등:'마초',사섭:'사휘',도겸:'도상',조비:'조예',공손찬:'공손속'};
-const WAR0={s184:'yellow-han',s190:'dong-yuan dong-cao dong-sunjian dong-yuanshu dong-zhangmiao dong-gongsun dong-liubiao gongsun-liuyu',s194:'cao-lubu liubiao-sunce',s200:'cao-yuan cao-liubei sunce-liubiao',s207:'cao-liubei cao-liubiao sunquan-liubiao',s219:'cao-liubei',s227:'wei-shu wei-wu',if1:'gongsun-yuan',if2:'cao-lubu'};
+const WAR0={s184:'yellow-han',s190:'dong-yuan dong-cao dong-sunjian dong-yuanshu dong-zhangmiao dong-gongsun dong-liubiao gongsun-liuyu',s194:'cao-lubu liubiao-sunce',s200:'cao-yuan cao-liubei sunce-liubiao',s207:'cao-liubei cao-liubiao sunquan-liubiao',s219:'cao-liubei',s227:'wei-shu wei-wu',if1:'gongsun-yuan',if2:'cao-lubu',if3:'cao-yuan cao-sunce cao-liubei',if4:'cao-yuanshu',if5:'yuanshang-yuantan cao-gaogan',if6:'caoang-caopi',if7:'cao-liubei'};
 function initSys(sc){SYSC={};S.day=0;Object.assign(S,{eid:1,ev:[],evs:{},wars:[],clm:[],mis:[],coop:[],corps:[],loot:[],trb:[],mov:[],it:{},dis:[],wx:[0,0,0,0,0],intel:{},clue:{},tie:{},tk:[],y0:S.y,kidn:0,tacQ:[],cl:{},blog:[]});
  S.opt.tac??=1;Object.values(S.facs).forEach(F=>facBase(F,sc));CITY.forEach(c=>cityInit(c[0]));S.dist.forEach((D,j)=>distInit(j));
  ITEMS.forEach(([id,n,ty,b,src])=>{let own=null;for(const x of src.split('|')){if(!x)continue;if(x[0]==='@'){own={o:'hid',v:x.slice(1)};break}const i=resolve(x,S.y);if(i>=0&&['free','ronin'].includes(S.offs[i].st)){own={o:'off',v:i};break}}
@@ -2974,7 +3129,7 @@ function heirScore(f,i,old){const F=S.facs[f];let kin=0;if(isChild(i,old)||S.tk.
 function heirFeud(f,i,c){const F=S.facs[f];tie(i,c,-30,'원한');S.offs[i].loy=Math.max(0,S.offs[i].loy-15);if(f===S.player)log(`${nm(i)}이(가) 후계 결정에 불만을 품었다.`,f,'bad');const cid=S.offs[i].c;const p=.18+(60-F.leg)/220+(ROS[i].pe==='야망'?.22:0)+(50-F.auth)/220;if(cid&&!S.offs[i].u&&cid!==F.cap&&S.cities[cid]&&S.cities[cid].o===f&&facCities(f).length>=3&&rnd()<p)rebel(i,cid,f)}
 const rebelMul=(f,g,cid)=>{const F=S.facs[f],C=S.cities[cid];let gr=0,n=0;S.dist.forEach((D,j)=>{if(G.dists[j].c===G.SI[cid].i){gr+=D.gr;n++}});return clamp(1.5-F.auth/90+(45-C.hs)/120+infl(g)/160-(tru(g)-50)/200-gr/Math.max(1,n)/200,.25,2.4)};
 /* 찬탈: 군사적으로 성공해도 정통성은 따로 무너진다 */
-function coupCheck(){aliveF().forEach(f=>{const F=S.facs[f];if(F.auth>=38||facOffs(f).length<6)return;const c=cliques(f)[0];if(!c||c.sh<27)return;const i=c.ld,o=S.offs[i];if(ROS[i].pe==='의리'||bonded(i,f)||o.loy>=45||o.u)return;if(rnd()>.05*(1.2-F.auth/50))return;
+function coupCheck(){mwAll();aliveF().forEach(f=>{const F=S.facs[f];if(F.auth>=38||facOffs(f).length<6)return;const c=cliques(f)[0];if(!c||c.sh<27)return;const i=c.ld,o=S.offs[i];if(ROS[i].pe==='의리'||bonded(i,f)||o.loy>=45||o.u)return;if(rnd()>.05*(1.2-F.auth/50))return;
  if(f===S.player){if(o.c&&o.c!==F.cap&&S.cities[o.c].o===f&&facCities(f).length>=3)rebel(i,o.c,f);else{o.loy=0;toRonin(i);F.auth=clamp(F.auth-5,0,100);S.props.push({k:'event',t:'정변 미수',d:`${nm(i)}이(가) 무리를 모아 정변을 꾀하다 발각되어 달아났다. 군주의 권위가 낮고 파벌이 커지면 이런 일이 일어난다.`})}return}
  const old=F.ruler;F.ruler=i;F.leg=clamp(F.leg-38,0,100);F.auth=clamp(46,0,100);o.loy=100;F.aggr=(AGGR[ROS[i].n]??.8);S.offs[old].loy=30;if(rnd()<.5)die(old,true);else{clearJobs(old);S.offs[old].st='ret';S.offs[old].rf=f}
  facOffs(f).forEach(j=>{if(j===i)return;const d=c.ms.includes(j)?12:ROS[j].pe==='의리'?-26:-10;S.offs[j].loy=clamp(S.offs[j].loy+d,0,100)});evt('coup',{a:f,i,t:`${nm(i)}이(가) ${nm(old)}을(를) 몰아내고 권력을 잡았다`});intent(f,'succ',null,aiCause(f,'succ'));aliveF().forEach(g=>{if(g!==f)S.facs[g].rel[f]=Math.max(0,(S.facs[g].rel[f]??50)-10)});log(`${nm(i)}이(가) ${nm(old)}을(를) 몰아내고 세력을 차지했다! 그러나 정통성은 땅에 떨어졌다.`,null,'big')})}
@@ -3329,6 +3484,9 @@ Object.assign(CG,{
  gentry(f,i){if(st(i,4)<60||S.facs[f].gold<500)return null;let b=null;S.dist.forEach((D,j)=>{if(D.o===f&&D.gr<-20&&D.gp>45&&(!b||D.gr<b.gr))b={j,gr:D.gr,gn:D.gn}});if(!b)return null;return{ck:'gentry',t:`${G.dists[b.j].n} 호족 회유`,line:`${G.dists[b.j].n}의 ${b.gn}씨 가문이 우리에게 등을 돌리고 있습니다. 예물을 보내 마음을 얻어야 세금이 제대로 걷힙니다.`,conf:null,q:.65,opts:['채택 — 예물을 보낸다 (금 150)','기각'],data:{j:b.j}}},
  heir(f,i){const F=S.facs[f];if(F.heir!=null||ageOf(F.ruler)<45)return null;const l=facOffs(f).filter(j=>j!==F.ruler&&bonded(j,f));if(!l.length)return null;const best=l.map(j=>({j,v:heirScore(f,j,F.ruler).v+relv(i,j)*.4})).sort((a,b)=>b.v-a.v)[0].j;return{ck:'heir',t:'후계를 정하소서',line:`주공의 춘추가 ${ageOf(F.ruler)}이십니다. 후계를 분명히 해 두지 않으면 훗날 나라가 갈라집니다. ${josa(nm(best),'이','가')} 마땅하다고 봅니다.`,conf:null,q:.7,opts:[`${nm(best)}을(를) 후계로 세운다`,'아직 이르다'],data:{j:best}}}});
 const CDO={relief:(f,p)=>C_.relief(f,p.data.c,p.data.n).msg,tax:f=>C_.tax(f,S.facs[f].tax-1).msg,peace:(f,p)=>C_.diplo(f,'peace',p.i,p.data.g,0,{terms:{gold:p.data.gold,pow:true},pro:1}).msg,spy:(f,p)=>C_.spy(f,p.i,'mil',p.data.c).msg,gentry:(f,p)=>C_.gentry(f,p.data.j,'gift',p.i).msg,heir:(f,p)=>C_.heir(f,p.data.j).msg};
+
+/* 민웅: 어떤 명령으로 충성이 바뀌어도 바로 고정값으로 돌린다 */
+Object.keys(C_).forEach(k=>{const g=C_[k];if(typeof g==='function')C_[k]=function(...a){const r=g.apply(C_,a);mwAll();return r}});
 
 /* ───────── 화면 ───────── */
 const GAME_NAME='삼국 전략 시뮬레이션';
@@ -3871,18 +4029,19 @@ function sysSheet(){
   else if(b.dataset.ovr){STAT_OV={};store.del('mk3.ov');S.offs.forEach(o=>o.ov=null);Object.keys(PTC).forEach(k=>delete PTC[k]);toast('기본 능력치로 돌렸어요');renderSheet()}
   else if(b.dataset.sp){SPEED=+b.dataset.sp;store.set('mk3.speed',SPEED);renderSheet()}
   else if(b.dataset.quit){modal('<h2>처음 화면으로</h2><p>지금 상태는 자동 저장되어 있어요.</p><div class="mb"><button class="btn ghost" data-close="1">취소</button><button class="btn pri" data-y="1">나가기</button></div>',bb=>{if(bb.dataset.y){closeModal();closeSheet();showTitle()}})}}}
-let CODE_ON=store.get('mk3.code')==='1';
-function custForm(c){c=c||{n:'',F:false,b:180,a:195,d:240,loc:'random',s:[70,70,70,70,70],tr:'',tac:'돌격',fa:'',sw:'',sp:''};const pw=CODE_ON||c.tr==='패왕';
+let CODE_ON=store.get('mk3.code')==='1',CODE_MW=store.get('mk3.code2')==='1';
+const codeOff=()=>{CODE_ON=CODE_MW=false;store.del('mk3.code');store.del('mk3.code2')};
+function custForm(c){c=c||{n:'',F:false,b:180,a:195,d:240,loc:'random',s:[70,70,70,70,70],tr:'',tac:'돌격',fa:'',sw:'',sp:''};const pw=CODE_ON||c.tr==='패왕'||c.s[0]>100||c.s[1]>100,mw=CODE_MW||c.tr==='민웅'||c.s[4]>100;
  const cities=CITY.map(x=>`<option value="${x[0]}" ${c.loc===x[0]?'selected':''}>${x[1]}</option>`).join('');
  return`<div class="cf" style="display:grid;gap:10px">
  <label>이름<input id="cn" maxlength="8" value="${esc(c.n)}" style="width:100%;margin-top:4px" placeholder="예: 한빈"></label>
- <div><b>코드</b><div style="display:flex;gap:6px;margin-top:4px"><input id="ccode" inputmode="numeric" placeholder="코드 입력" style="flex:1"><button class="btn sm" data-code="1">적용</button></div>${CODE_ON?'<p class="note" style="margin:4px 0 0"><b class="gold">코드 적용됨</b> — 이번에 만드는 무장은 개성 「패왕」과 통솔·무력 150까지 고를 수 있어요.</p>':''}</div>
+ <div><b>코드</b><div style="display:flex;gap:6px;margin-top:4px"><input id="ccode" inputmode="numeric" placeholder="코드 입력" style="flex:1"><button class="btn sm" data-code="1">적용</button></div>${CODE_ON||CODE_MW?`<p class="note" style="margin:4px 0 0"><b class="gold">코드 적용됨</b> — 이번에 만드는 무장은 ${[CODE_ON?'개성 「패왕」과 통솔·무력 150':'',CODE_MW?'개성 「민웅」과 매력 150':''].filter(Boolean).join(', ')}까지 고를 수 있어요.</p>`:''}</div>
  <div>성별 <span style="display:inline-flex;gap:6px;margin-left:8px"><button class="chip" data-g="0" aria-pressed="${!c.F}">남</button><button class="chip" data-g="1" aria-pressed="${!!c.F}">여</button></span></div>
  <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px"><label>생년<input id="cb" type="number" value="${c.b}" style="width:100%;margin-top:4px"></label><label>등장년<input id="ca" type="number" value="${c.a}" style="width:100%;margin-top:4px"></label><label>몰년<input id="cd" type="number" value="${c.d}" style="width:100%;margin-top:4px"></label></div>
  <p class="note" id="cage" style="margin:-4px 0 0"></p>
  <div><div style="display:flex;justify-content:space-between;align-items:center"><b>능력치</b><span><span class="mute" id="csum"></span> <button class="btn sm ghost" data-rnd="1">무작위</button></span></div>
- ${STATK.map((n,k)=>`<label class="sb2"><span>${n}</span><input type="range" class="rng" id="cs${k}" min="1" max="${pw&&k<2?150:100}" value="${c.s[k]}"><b class="num" id="cv${k}">${c.s[k]}</b></label>`).join('')}</div>
- <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label>개성<select id="ctr" style="width:100%;margin-top:4px;min-height:44px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);border-radius:10px"><option value="">없음</option>${Object.keys(TRAITS).filter(t=>t!=='패왕'||pw).map(t=>`<option ${c.tr===t?'selected':''}>${t}</option>`).join('')}</select></label>
+ ${STATK.map((n,k)=>`<label class="sb2"><span>${n}</span><input type="range" class="rng" id="cs${k}" min="1" max="${(pw&&k<2)||(mw&&k===4)?150:100}" value="${c.s[k]}"><b class="num" id="cv${k}">${c.s[k]}</b></label>`).join('')}</div>
+ <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px"><label>개성<select id="ctr" style="width:100%;margin-top:4px;min-height:44px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);border-radius:10px"><option value="">없음</option>${Object.keys(TRAITS).filter(t=>(t!=='패왕'||pw)&&(t!=='민웅'||mw)).map(t=>`<option ${c.tr===t?'selected':''}>${t}</option>`).join('')}</select></label>
  <label>전법<select id="ctac" style="width:100%;margin-top:4px;min-height:44px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);border-radius:10px">${Object.keys(TACTICS).map(t=>`<option ${c.tac===t?'selected':''}>${t}</option>`).join('')}</select></label></div>
  <div><b>병종 적성</b><div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:4px">${APT.map((t,k)=>`<label style="font-size:13px">${t}<select id="cap${k}" style="width:100%;margin-top:2px;min-height:42px;background:var(--pn2);color:var(--ink);border:1px solid var(--line);border-radius:10px"><option value="-1">자동</option>${[3,2,1,0].map(v=>`<option value="${v}" ${c.ap&&c.ap[k]===v?'selected':''}>${APL[v]}</option>`).join('')}</select></label>`).join('')}</div></div>
  <div id="cdesc" style="margin-top:8px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--pn2);font-size:13.5px;line-height:1.55"></div>
@@ -3899,14 +4058,14 @@ function custForm(c){c=c||{n:'',F:false,b:180,a:195,d:240,loc:'random',s:[70,70,
 function custBind(root,c){let F=!!(c&&c.F),PE=(c&&c.pe)||'자동';
  const upd=()=>{let sum=0;for(let k=0;k<5;k++){const v=+$('cs'+k).value;$('cv'+k).textContent=v;sum+=v}$('csum').textContent='총합 '+sum;$('cpe').textContent=PE==='자동'?'자동: 능력치에 맞춰 의리·실리·야망 중 하나로 정해져요.':PE+': '+PERS_INFO[PE];const tr=$('ctr').value,tc=$('ctac').value;$('cdesc').innerHTML=`<div><span class="gold">개성</span> <b>${tr||'없음'}</b> — ${tr?esc(TRAITS[tr]):'특별한 효과 없음'}</div><div style="margin-top:3px"><span class="gold">전법</span> <b>${tc}</b> — ${esc(TACTICS[tc]||'')}</div>`;const b=+$('cb').value;$('cage').textContent=[184,200,227].map(y=>`${y}년 ${y-b}세`).join(' · ')};
  root.oninput=()=>upd();root.onchange=root.oninput;
- root.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.code){const v=($('ccode').value||'').trim();if(v==='000601'){CODE_ON=true;store.set('mk3.code','1');const cur=(()=>{try{const x=readNow();return x.err?null:x}catch(_){return null}})();const host=root.querySelector('#cform')||root;toast('코드 적용: 패왕 개성과 통솔·무력 150 해금');const html=custForm(Object.assign({n:'',F:false,b:180,a:195,d:240,loc:'random',s:[70,70,70,70,70],tr:'',tac:'돌격',fa:'',sw:'',sp:''},cur||{}));const box=document.createElement('div');box.innerHTML=html;const old=root.querySelector('.cf');if(old)old.replaceWith(box.firstElementChild);upd()}else toast('올바르지 않은 코드예요');return}if(b.dataset.g!=null){F=b.dataset.g==='1';root.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===b.dataset.g))}if(b.dataset.pe){PE=b.dataset.pe;root.querySelectorAll('[data-pe]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pe===PE));upd()}if(b.dataset.rnd){for(let k=0;k<5;k++)$('cs'+k).value=20+Math.floor(Math.random()*76);upd()}};upd();
+ root.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.code){const v=($('ccode').value||'').trim();if(v==='000601'||v==='091128'){const mw=v==='091128';if(mw){CODE_MW=true;store.set('mk3.code2','1')}else{CODE_ON=true;store.set('mk3.code','1')}const cur=(()=>{try{const x=readNow();return x.err?null:x}catch(_){return null}})();const host=root.querySelector('#cform')||root;toast(mw?'코드 적용: 민웅 개성과 매력 150 해금':'코드 적용: 패왕 개성과 통솔·무력 150 해금');const html=custForm(Object.assign({n:'',F:false,b:180,a:195,d:240,loc:'random',s:[70,70,70,70,70],tr:'',tac:'돌격',fa:'',sw:'',sp:''},cur||{}));const box=document.createElement('div');box.innerHTML=html;const old=root.querySelector('.cf');if(old)old.replaceWith(box.firstElementChild);upd()}else toast('올바르지 않은 코드예요');return}if(b.dataset.g!=null){F=b.dataset.g==='1';root.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.g===b.dataset.g))}if(b.dataset.pe){PE=b.dataset.pe;root.querySelectorAll('[data-pe]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.pe===PE));upd()}if(b.dataset.rnd){for(let k=0;k<5;k++)$('cs'+k).value=20+Math.floor(Math.random()*76);upd()}};upd();
  const readNow=()=>{const n=$('cn').value.trim();return{n,F,b:+$('cb').value,a:+$('ca').value,d:+$('cd').value,loc:$('cloc').value,s:[0,1,2,3,4].map(k=>+$('cs'+k).value),tr:$('ctr').value,tac:$('ctac').value,ap:[0,1,2,3].map(k=>+$('cap'+k).value),pe:PE==='자동'?'':PE,fa:$('cfa').value.trim(),sw:$('csw').value.trim(),sp:$('csp').value.trim()}};
  return()=>{const n=$('cn').value.trim();if(!n)return{err:'이름을 입력하세요'};const b=+$('cb').value,a=+$('ca').value,d=+$('cd').value;if(!(b<a&&a<d))return{err:'생년 < 등장년 < 몰년 순서여야 해요'};
   return{n,F,b,a,d,loc:$('cloc').value,s:[0,1,2,3,4].map(k=>+$('cs'+k).value),tr:$('ctr').value,tac:$('ctac').value,ap:[0,1,2,3].map(k=>+$('cap'+k).value),pe:PE==='자동'?'':PE,fa:$('cfa').value.trim(),sw:$('csw').value.trim(),sp:$('csp').value.trim()}}}
 const saveCustom=()=>store.set('mk3.custom',JSON.stringify(CUSTOM));
 function custGameSheet(){sheet('신장수',()=>`<p class="note" style="margin-top:0">무장 명부에 추가돼요. 다른 무장과 똑같이 등장년이 되면 출신 도시에 재야로 나타나요.</p>${custForm()}<div class="stick"><button class="btn pri" data-csave="1">명부에 추가</button></div>`);
  let read;sheetFn.after=sb=>{read=custBind(sb,null)};renderSheet();
- sheetFn.on=e=>{const b=e.target.closest('[data-csave]');if(!b)return;const c=read();if(c.err)return toast(c.err);const r=res(C_.addOfficer(S.player,c));saveCustom();CODE_ON=false;store.del('mk3.code');Object.keys(PTC).forEach(k=>delete PTC[k]);if(r.ok)closeSheet()}}
+ sheetFn.on=e=>{const b=e.target.closest('[data-csave]');if(!b)return;const c=read();if(c.err)return toast(c.err);const r=res(C_.addOfficer(S.player,c));saveCustom();codeOff();Object.keys(PTC).forEach(k=>delete PTC[k]);if(r.ok)closeSheet()}}
 function applyOv(txt){let n=0;txt.split(/\n/).forEach(l=>{const a=l.trim().split(/[\s,\t]+/);if(a.length<6)return;const v=a.slice(1,6).map(Number);if(v.some(x=>!(x>=0&&x<=150)))return;STAT_OV[a[0]]=v;if(S)S.offs.forEach((o,i)=>{if(nm(i)===a[0]){o.ov=v.slice();n++}});else n+=ROS.filter(r=>r.n===a[0]).length});store.set('mk3.ov',JSON.stringify(STAT_OV));Object.keys(PTC).forEach(k=>delete PTC[k]);return n}
 $('menuBtn').onclick=()=>modal(`<h2>메뉴</h2><div class="menu"><button class="btn" data-m="sys">저장 · 불러오기 · 설정</button><button class="btn" data-m="cust">신장수 등록</button><button class="btn" data-m="help">도움말</button><button class="btn ghost" data-close="1">닫기</button></div>`,b=>{closeModal();if(b.dataset.m==='info')infoSheet();else if(b.dataset.m==='sys')sysSheet();else if(b.dataset.m==='cust')custGameSheet();else if(b.dataset.m==='help')helpSheet()});
 document.querySelectorAll('#nav [data-cmd]').forEach(b=>b.onclick=()=>{if(busy)return;({news:()=>newsSheet(),menu:()=>$('menuBtn').onclick(),fac:()=>factionSheet('sum'),tal:()=>talSheet(),plot:()=>plotSheet(),dip:dipSheet})[b.dataset.cmd]()});
@@ -4016,7 +4175,7 @@ function liveList(id,html){const el=$(id);if(!el)return;const d=document.createE
 function renderTitle(into){const tw=into||$('tw');const st2=tState;
  if(st2.step==='menu'){let auto=store.get('mk3.auto'),meta=null;try{meta=auto&&JSON.parse(auto.slice(0,400).match(/"meta":(\{[^}]*\})/)[1])}catch(e){}
   tw.innerHTML=`<div class="menu"><button class="btn pri" data-t="new">새로 시작</button>${meta?`<button class="btn" data-t="cont">이어하기 <span class="mute" style="font-weight:400;font-size:13px">${esc(meta.t)}</span></button>`:''}<button class="btn" data-t="load">불러오기</button><button class="btn ghost" data-t="ov">능력치 가져오기</button><button class="btn ghost" data-t="cust">신장수 관리 <small>${CUSTOM.length}명</small></button><button class="btn ghost" data-t="cred">크레딧 · 라이선스</button></div><p class="note" style="text-align:center;margin-top:18px">수묵으로 그린 천하에서 땅을 칠하고, 병참을 잇고, 인재를 모아 난세를 끝내세요.</p>`}
- else if(st2.step==='scen'){tw.innerHTML=`<button class="back" data-t="menu">‹ 처음으로</button><h2>시나리오</h2>${SCENARIOS.map(s=>`<button class="scn" data-s="${s.id}"><span class="yr">${s.y}</span><b>${s.iff?'<span class="iftag">IF</span> ':''}${s.t}</b><p>${esc(s.d)}</p></button>`).join('')}`}
+ else if(st2.step==='scen'){tw.innerHTML=`<button class="back" data-t="menu">‹ 처음으로</button><h2>시나리오</h2>${[0,1].map(q=>`<div class="sec">${q?'가상 (IF)':'역사'}</div>${SCENARIOS.filter(s=>!!s.iff===!!q).map(s=>`<button class="scn" data-s="${s.id}"><span class="yr">${s.y}</span><b>${s.iff?'<span class="iftag">IF</span> ':''}${s.t}</b><p>${esc(s.d)}</p></button>`).join('')}`).join('')}`}
  else if(st2.step==='fac'){const sc=SCENARIOS.find(s=>s.id===st2.scen);const fs=sc.f.map(x=>{const[id,col,ruler,cs,os]=x.split('|');const n=cs.split(' ').length;return{id,col:PALETTE[col],ruler,cap:cs.split(' ')[0],n,o:os.split(' ').filter(t=>!t.includes('?')).length}}).sort((a,b)=>b.n-a.n);
   if(!st2.fac||!fs.some(f=>f.id===st2.fac))st2.fac=fs[0].id;
   tw.innerHTML=`<button class="back" data-t="scen">‹ 시나리오</button><h2>${sc.y}년 ${sc.m}월 · ${sc.t}</h2><p class="note" style="margin-top:-4px">${esc(sc.d)}</p><div class="opts"><button class="chip" data-life="1" aria-pressed="${st2.life}">수명: 사실</button><button class="chip" data-life="0" aria-pressed="${!st2.life}">수명: 가상(죽지 않음)</button></div>
@@ -4061,7 +4220,7 @@ $('tw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  else if(t==='nfgo'){const NF=tState.nf;newGame(tState.scen,'new',{life:tState.life,nf:{r:NF.r,c:NF.c,m:NF.m.slice(),col:NF.col}});tState.pre=null;startLoaded(S,true)}
  else if(b.dataset.ce!=null){tState.ce=+b.dataset.ce;tState.step='custEdit';renderTitle();$('title').scrollTo(0,$('hero').offsetHeight-40)}
  else if(b.dataset.cdel!=null){const k=+b.dataset.cdel;modal(`<h2>${esc(CUSTOM[k].n)} 삭제</h2><p>이 무장을 목록에서 지울까요? 진행 중인 저장 데이터에는 영향이 없어요.</p><div class="mb"><button class="btn ghost" data-close="1">취소</button><button class="btn pri" data-y="1">삭제</button></div>`,bb=>{if(bb.dataset.y){closeModal();CUSTOM.splice(k,1);saveCustom();renderTitle()}})}
- else if(t==='csave'){const c=tState.read();if(c.err)return toast(c.err);if(tState.ce>=0)CUSTOM[tState.ce]=c;else CUSTOM.push(c);saveCustom();CODE_ON=false;store.del('mk3.code');toast(`${c.n}을(를) 저장했어요`);tState.step='cust';renderTitle()}
+ else if(t==='csave'){const c=tState.read();if(c.err)return toast(c.err);if(tState.ce>=0)CUSTOM[tState.ce]=c;else CUSTOM.push(c);saveCustom();codeOff();toast(`${c.n}을(를) 저장했어요`);tState.step='cust';renderTitle()}
  else if(b.dataset.s){tState.scen=b.dataset.s;tState.fac=null;tState.step='fac';renderTitle()}
  else if(b.dataset.f){tState.fac=b.dataset.f;renderTitle()}
  else if(b.dataset.life){tState.life=b.dataset.life==='1';renderTitle()}
