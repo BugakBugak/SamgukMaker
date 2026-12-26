@@ -157,6 +157,10 @@ input,textarea{font:16px var(--ui);color:var(--ink);background:var(--pn2);border
 .fc{display:flex;gap:12px;align-items:center;padding:12px 16px;margin:0 -16px;width:calc(100% + 32px)}
 .fc[aria-pressed=true]{border-bottom-color:transparent}
 .fc b{font:800 18px/1.35 var(--disp)}.fc .nmx span{display:block;font-size:13.5px;color:var(--mute)}.fc[aria-pressed=true] .nmx span,.fc[aria-pressed=true] .lv{color:var(--ink)}
+.fc .nmx .nt{color:var(--ink);line-height:1.45;margin-top:1px;opacity:.86}
+.stry{margin:12px 0 4px}.stry .fold{margin-top:0}.stry .fold+.fold{border-top:0}.stry p{margin:0;font-size:14.5px;line-height:1.6}.stry ol{margin:10px 0 0;padding-left:20px;font-size:14.5px;line-height:1.6}.stry li+li{margin-top:4px}
+.stry .hv p+p{margin-top:8px}.stry .hv small{display:block;font-size:13px;color:var(--gold2);font-weight:700}
+.stry .ft{padding:7px 0}.stry .ft p{color:var(--mute)}.stry .ft b{color:var(--ink);font-weight:700}.stry .fw i{font-style:normal;font-size:12.5px;color:var(--mute);margin:0 4px 0 3px;font-variant-numeric:tabular-nums}.stry .fw{line-height:1.7}.stry .fd{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
 .back{color:var(--gold2);font-size:15px;font-weight:700;margin-bottom:4px}
 .opts{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
 .stick{position:sticky;bottom:0;z-index:2;padding:16px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%)}
@@ -1685,13 +1689,13 @@ const eraMult=(cid,y)=>{let k=0;ERA_Y.forEach((v,i)=>{if(y>=v)k=i});for(const r 
 const AGGR={조조:1.1,조비:.8,조예:.7,원소:.8,원술:.75,원상:.7,원희:.6,원담:.7,여포:1.1,동탁:.9,이각:.8,손견:1.05,손책:1.1,손권:.8,유비:.9,유선:.75,유표:.35,유기:.4,유종:.3,유장:.3,유언:.4,사섭:.25,공손도:.5,공손강:.4,공손공:.3,장로:.4,장위:.5,마등:.8,마초:1.0,한수:.8,공손찬:.95,유우:.3,도겸:.5,공융:.3,유대:.5,장막:.5,장양:.4,한복:.35,엄백호:.5,왕랑:.4,장연:.6,유요:.6,하진:.7,장각:1.0,맹획:.7};
 
 /* 난이도: AI 모의전(6회 × 6년) 결과 — g 1(매우 쉬움)~5(매우 어려움), surv 생존률, grow 도시 증감 배율 */
-const DIFF={"s184":{"han":{"g":2,"surv":1,"grow":1.66},"yellow":{"g":2,"surv":1,"grow":1.78},"liubei":{"g":2,"surv":1,"grow":2.5},"liang":{"g":4,"surv":0.67,"grow":1.5},"shixie":{"g":2,"surv":1,"grow":8.33}},"s190":{"dong":{"g":4,"surv":0.83,"grow":0.42},"yuan":{"g":2,"surv":1,"grow":6.17},"hanfu":{"g":5,"surv":0.17,"grow":0.17},"cao":{"g":4,"surv":0.67,"grow":0.83},"yuanshu":{"g":1,"surv":1,"grow":4.17},"sunjian":{"g":2,"surv":1,"grow":7.33},"gongsun":{"g":5,"surv":0.17,"grow":0.17},"liuyu":{"g":5,"surv":0.33,"grow":0.67},"liubei":{"g":4,"surv":0.5,"grow":0.5},"liubiao":{"g":5,"surv":0.33,"grow":0.08},"liuyan":{"g":1,"surv":1,"grow":2.06},"taoqian":{"g":1,"surv":1,"grow":2.33},"kongrong":{"g":4,"surv":0.67,"grow":0.67},"liudai":{"g":3,"surv":1,"grow":0.92},"zhangmiao":{"g":4,"surv":0.5,"grow":0.5},"mateng":{"g":5,"surv":0.33,"grow":0.33},"hansui":{"g":5,"surv":0.33,"grow":0.33},"gongsundu":{"g":4,"surv":0.67,"grow":0.67},"zhangyang":{"g":5,"surv":0,"grow":0},"shixie":{"g":4,"surv":0.5,"grow":0.5},"yanbaihu":{"g":4,"surv":0.5,"grow":0.83},"wanglang":{"g":5,"surv":0,"grow":0}},"s194":{"cao":{"g":3,"surv":0.83,"grow":0.75},"lubu":{"g":5,"surv":0.33,"grow":0.33},"liubei":{"g":3,"surv":1,"grow":0.94},"yuan":{"g":1,"surv":1,"grow":2.29},"gongsun":{"g":4,"surv":0.67,"grow":0.67},"yuanshu":{"g":3,"surv":1,"grow":1.17},"sunce":{"g":3,"surv":1,"grow":1},"liuyao":{"g":3,"surv":1,"grow":1},"yanbaihu":{"g":2,"surv":1,"grow":1.67},"wanglang":{"g":5,"surv":0.17,"grow":0.17},"kongrong":{"g":5,"surv":0.33,"grow":0.33},"lijue":{"g":4,"surv":1,"grow":0.5},"mateng":{"g":4,"surv":0.67,"grow":0.5},"hansui":{"g":4,"surv":0.67,"grow":0.67},"zhanglu":{"g":4,"surv":0.67,"grow":0.67},"liuzhang":{"g":2,"surv":1,"grow":1.6},"liubiao":{"g":2,"surv":1,"grow":1.44},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":3,"surv":1,"grow":1}},"s200":{"cao":{"g":3,"surv":1,"grow":1.05},"yuan":{"g":3,"surv":1,"grow":1.07},"liubei":{"g":4,"surv":0.5,"grow":0.25},"sunce":{"g":2,"surv":1,"grow":1.87},"liubiao":{"g":4,"surv":1,"grow":0.67},"liuzhang":{"g":2,"surv":1,"grow":1.53},"zhanglu":{"g":4,"surv":0.67,"grow":0.67},"mateng":{"g":4,"surv":0.67,"grow":0.5},"hansui":{"g":4,"surv":0.67,"grow":0.67},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":2,"surv":1,"grow":1.42}},"s207":{"cao":{"g":2,"surv":1,"grow":1.31},"liubei":{"g":5,"surv":0,"grow":0},"liubiao":{"g":3,"surv":1,"grow":0.88},"sunquan":{"g":3,"surv":1,"grow":1.14},"liuzhang":{"g":2,"surv":1,"grow":1.4},"zhanglu":{"g":5,"surv":0.33,"grow":0.33},"mateng":{"g":5,"surv":0,"grow":0},"hansui":{"g":5,"surv":0,"grow":0},"gongsunkang":{"g":4,"surv":0.5,"grow":0.5},"shixie":{"g":5,"surv":0.33,"grow":0.25}},"s219":{"cao":{"g":3,"surv":1,"grow":0.92},"liubei":{"g":3,"surv":1,"grow":0.88},"sunquan":{"g":2,"surv":1,"grow":1.32},"gongsungong":{"g":5,"surv":0.33,"grow":0.33},"menghuo":{"g":5,"surv":0.33,"grow":0.33}},"s227":{"wei":{"g":3,"surv":1,"grow":0.9},"shu":{"g":3,"surv":1,"grow":1.02},"wu":{"g":3,"surv":1,"grow":1.19},"gongsungong":{"g":5,"surv":0.33,"grow":0.33}},"if1":{"cao":{"g":4,"surv":1,"grow":0.64},"gongsun":{"g":2,"surv":1,"grow":1.52},"yuan":{"g":4,"surv":0.5,"grow":1},"liubei":{"g":4,"surv":0.5,"grow":0.5},"sunce":{"g":1,"surv":1,"grow":2.37},"liubiao":{"g":4,"surv":0.5,"grow":0.38},"liuzhang":{"g":1,"surv":1,"grow":2.03},"zhanglu":{"g":5,"surv":0.33,"grow":0.33},"mateng":{"g":4,"surv":0.5,"grow":0.25},"hansui":{"g":5,"surv":0.33,"grow":0.33},"gongsundu":{"g":5,"surv":0.33,"grow":0.33},"shixie":{"g":2,"surv":1,"grow":1.42}},"if2":{"cao":{"g":3,"surv":0.83,"grow":0.83},"lubu":{"g":5,"surv":0.33,"grow":0.28},"liubei":{"g":3,"surv":1,"grow":0.78},"yuan":{"g":1,"surv":1,"grow":2.67},"gongsun":{"g":3,"surv":0.83,"grow":0.75},"yuanshu":{"g":3,"surv":1,"grow":0.92},"sunce":{"g":2,"surv":1,"grow":4.33},"liuyao":{"g":3,"surv":0.83,"grow":0.83},"yanbaihu":{"g":3,"surv":0.83,"grow":0.83},"wanglang":{"g":5,"surv":0.17,"grow":0.17},"kongrong":{"g":5,"surv":0,"grow":0},"lijue":{"g":4,"surv":1,"grow":0.5},"mateng":{"g":5,"surv":0.33,"grow":0.17},"hansui":{"g":5,"surv":0.17,"grow":0.17},"zhanglu":{"g":5,"surv":0.33,"grow":0.33},"liuzhang":{"g":2,"surv":1,"grow":1.8},"liubiao":{"g":3,"surv":1,"grow":1.13},"zhangyan":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":3,"surv":1,"grow":1},"shixie":{"g":2,"surv":1,"grow":1.42}},"if3":{"cao":{"g":3,"surv":1,"grow":0.71},"yuan":{"g":3,"surv":1,"grow":1.11},"sunce":{"g":1,"surv":1,"grow":2.53},"liubei":{"g":4,"surv":0.5,"grow":0.5},"liubiao":{"g":4,"surv":0.67,"grow":0.52},"liuzhang":{"g":2,"surv":1,"grow":1.8},"zhanglu":{"g":5,"surv":0.33,"grow":0.33},"mateng":{"g":4,"surv":0.5,"grow":0.25},"hansui":{"g":4,"surv":0.5,"grow":0.5},"gongsundu":{"g":3,"surv":0.83,"grow":0.83},"shixie":{"g":2,"surv":1,"grow":1.42}},"if4":{"cao":{"g":4,"surv":1,"grow":0.54},"lubu":{"g":5,"surv":0,"grow":0},"liubei":{"g":5,"surv":0,"grow":0},"yuan":{"g":2,"surv":1,"grow":1.8},"yuanshu":{"g":5,"surv":0,"grow":0},"sunce":{"g":1,"surv":1,"grow":2.5},"zhangxiu":{"g":5,"surv":0.33,"grow":0.33},"liubiao":{"g":2,"surv":1,"grow":1.23},"liuzhang":{"g":2,"surv":1,"grow":1.57},"zhanglu":{"g":4,"surv":0.5,"grow":0.5},"mateng":{"g":5,"surv":0.33,"grow":0.33},"hansui":{"g":5,"surv":0,"grow":0},"gongsundu":{"g":4,"surv":0.5,"grow":0.5},"shixie":{"g":3,"surv":1,"grow":1.17}},"if5":{"yuanshang":{"g":1,"surv":1,"grow":3.25},"yuantan":{"g":4,"surv":0.67,"grow":0.17},"yuanxi":{"g":2,"surv":1,"grow":1.25},"gaogan":{"g":5,"surv":0,"grow":0},"cao":{"g":3,"surv":1,"grow":0.83},"liubei":{"g":3,"surv":1,"grow":1.04},"sunquan":{"g":2,"surv":1,"grow":1.93},"liubiao":{"g":3,"surv":1,"grow":1.1},"liuzhang":{"g":2,"surv":1,"grow":1.57},"zhanglu":{"g":4,"surv":0.67,"grow":0.67},"mateng":{"g":4,"surv":0.5,"grow":0.25},"hansui":{"g":4,"surv":0.67,"grow":0.67},"gongsundu":{"g":3,"surv":0.83,"grow":0.83},"shixie":{"g":2,"surv":1,"grow":1.42}},"if6":{"caoang":{"g":5,"surv":0.33,"grow":0.1},"caopi":{"g":2,"surv":1,"grow":1.29},"luoyang":{"g":5,"surv":0.17,"grow":0.17},"caoren":{"g":4,"surv":0.83,"grow":0.42},"liubei":{"g":2,"surv":1,"grow":1.48},"sunquan":{"g":2,"surv":1,"grow":1.33},"gongsungong":{"g":3,"surv":0.83,"grow":0.83},"menghuo":{"g":5,"surv":0.33,"grow":0.33}},"if7":{"liubei":{"g":4,"surv":1,"grow":0.43},"cao":{"g":3,"surv":1,"grow":1.15},"sunquan":{"g":2,"surv":1,"grow":1.32},"gongsungong":{"g":5,"surv":0.17,"grow":0.17},"menghuo":{"g":3,"surv":0.83,"grow":0.83}}};
+const DIFF={"s184":{"han":{"g":2,"surv":1,"grow":1.66,"o":39},"yellow":{"g":2,"surv":1,"grow":1.78,"o":20},"liubei":{"g":2,"surv":1,"grow":2.5,"o":4},"liang":{"g":4,"surv":0.67,"grow":1.5,"o":3},"shixie":{"g":2,"surv":1,"grow":8.33,"o":6}},"s190":{"dong":{"g":4,"surv":0.83,"grow":0.42,"o":51},"yuan":{"g":2,"surv":1,"grow":6.17,"o":22},"hanfu":{"g":5,"surv":0.17,"grow":0.17,"o":17},"cao":{"g":4,"surv":0.67,"grow":0.83,"o":17},"yuanshu":{"g":1,"surv":1,"grow":4.17,"o":19},"sunjian":{"g":2,"surv":1,"grow":7.33,"o":13},"gongsun":{"g":5,"surv":0.17,"grow":0.17,"o":14},"liuyu":{"g":5,"surv":0.33,"grow":0.67,"o":7},"liubei":{"g":4,"surv":0.5,"grow":0.5,"o":5},"liubiao":{"g":5,"surv":0.33,"grow":0.08,"o":19},"liuyan":{"g":1,"surv":1,"grow":2.06,"o":23},"taoqian":{"g":1,"surv":1,"grow":2.33,"o":16},"kongrong":{"g":4,"surv":0.67,"grow":0.67,"o":4},"liudai":{"g":3,"surv":1,"grow":0.92,"o":6},"zhangmiao":{"g":4,"surv":0.5,"grow":0.5,"o":6},"mateng":{"g":5,"surv":0.33,"grow":0.33,"o":3},"hansui":{"g":5,"surv":0.33,"grow":0.33,"o":6},"gongsundu":{"g":4,"surv":0.67,"grow":0.67,"o":5},"zhangyang":{"g":5,"surv":0,"grow":0,"o":3},"shixie":{"g":4,"surv":0.5,"grow":0.5,"o":6},"yanbaihu":{"g":4,"surv":0.5,"grow":0.83,"o":3},"wanglang":{"g":5,"surv":0,"grow":0,"o":2}},"s194":{"cao":{"g":3,"surv":0.83,"grow":0.75,"o":34},"lubu":{"g":5,"surv":0.33,"grow":0.33,"o":21},"liubei":{"g":3,"surv":1,"grow":0.94,"o":15},"yuan":{"g":1,"surv":1,"grow":2.29,"o":47},"gongsun":{"g":4,"surv":0.67,"grow":0.67,"o":10},"yuanshu":{"g":3,"surv":1,"grow":1.17,"o":23},"sunce":{"g":3,"surv":1,"grow":1,"o":17},"liuyao":{"g":3,"surv":1,"grow":1,"o":9},"yanbaihu":{"g":2,"surv":1,"grow":1.67,"o":3},"wanglang":{"g":5,"surv":0.17,"grow":0.17,"o":5},"kongrong":{"g":5,"surv":0.33,"grow":0.33,"o":2},"lijue":{"g":4,"surv":1,"grow":0.5,"o":19},"mateng":{"g":4,"surv":0.67,"grow":0.5,"o":7},"hansui":{"g":4,"surv":0.67,"grow":0.67,"o":9},"zhanglu":{"g":4,"surv":0.67,"grow":0.67,"o":7},"liuzhang":{"g":2,"surv":1,"grow":1.6,"o":28},"liubiao":{"g":2,"surv":1,"grow":1.44,"o":34},"zhangyan":{"g":5,"surv":0,"grow":0,"o":1},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"shixie":{"g":3,"surv":1,"grow":1,"o":7}},"s200":{"cao":{"g":3,"surv":1,"grow":1.05,"o":86},"yuan":{"g":3,"surv":1,"grow":1.07,"o":54},"liubei":{"g":4,"surv":0.5,"grow":0.25,"o":15},"sunce":{"g":2,"surv":1,"grow":1.87,"o":61},"liubiao":{"g":4,"surv":1,"grow":0.67,"o":44},"liuzhang":{"g":2,"surv":1,"grow":1.53,"o":37},"zhanglu":{"g":4,"surv":0.67,"grow":0.67,"o":7},"mateng":{"g":4,"surv":0.67,"grow":0.5,"o":10},"hansui":{"g":4,"surv":0.67,"grow":0.67,"o":11},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"shixie":{"g":2,"surv":1,"grow":1.42,"o":8}},"s207":{"cao":{"g":2,"surv":1,"grow":1.31,"o":137},"liubei":{"g":5,"surv":0,"grow":0,"o":20},"liubiao":{"g":3,"surv":1,"grow":0.88,"o":47},"sunquan":{"g":3,"surv":1,"grow":1.14,"o":73},"liuzhang":{"g":2,"surv":1,"grow":1.4,"o":43},"zhanglu":{"g":5,"surv":0.33,"grow":0.33,"o":7},"mateng":{"g":5,"surv":0,"grow":0,"o":10},"hansui":{"g":5,"surv":0,"grow":0,"o":11},"gongsunkang":{"g":4,"surv":0.5,"grow":0.5,"o":3},"shixie":{"g":5,"surv":0.33,"grow":0.25,"o":9}},"s219":{"cao":{"g":3,"surv":1,"grow":0.92,"o":165},"liubei":{"g":3,"surv":1,"grow":0.88,"o":113},"sunquan":{"g":2,"surv":1,"grow":1.32,"o":91},"gongsungong":{"g":5,"surv":0.33,"grow":0.33,"o":6},"menghuo":{"g":5,"surv":0.33,"grow":0.33,"o":16}},"s227":{"wei":{"g":3,"surv":1,"grow":0.9,"o":149},"shu":{"g":3,"surv":1,"grow":1.02,"o":80},"wu":{"g":3,"surv":1,"grow":1.19,"o":90},"gongsungong":{"g":5,"surv":0.33,"grow":0.33,"o":8}},"if1":{"cao":{"g":4,"surv":1,"grow":0.53,"o":87},"gongsun":{"g":2,"surv":1,"grow":1.67,"o":33},"yuan":{"g":3,"surv":0.83,"grow":1.67,"o":35},"liubei":{"g":5,"surv":0.33,"grow":0.5,"o":15},"sunce":{"g":1,"surv":1,"grow":2.9,"o":61},"liubiao":{"g":4,"surv":0.83,"grow":0.33,"o":44},"liuzhang":{"g":2,"surv":1,"grow":1.53,"o":37},"zhanglu":{"g":4,"surv":0.67,"grow":0.67,"o":7},"mateng":{"g":5,"surv":0.33,"grow":0.17,"o":10},"hansui":{"g":5,"surv":0.17,"grow":0.17,"o":11},"gongsundu":{"g":4,"surv":0.5,"grow":0.5,"o":5},"shixie":{"g":3,"surv":0.83,"grow":0.92,"o":8}},"if2":{"cao":{"g":3,"surv":0.83,"grow":0.83,"o":29},"lubu":{"g":4,"surv":0.67,"grow":0.67,"o":21},"liubei":{"g":3,"surv":1,"grow":0.94,"o":15},"yuan":{"g":1,"surv":1,"grow":2.04,"o":47},"gongsun":{"g":4,"surv":0.67,"grow":0.75,"o":12},"yuanshu":{"g":3,"surv":1,"grow":1,"o":23},"sunce":{"g":2,"surv":1,"grow":4.83,"o":17},"liuyao":{"g":4,"surv":0.5,"grow":0.5,"o":9},"yanbaihu":{"g":3,"surv":1,"grow":1.17,"o":3},"wanglang":{"g":5,"surv":0.33,"grow":0.33,"o":5},"kongrong":{"g":5,"surv":0.33,"grow":0.33,"o":2},"lijue":{"g":4,"surv":1,"grow":0.5,"o":19},"mateng":{"g":5,"surv":0.33,"grow":0.25,"o":7},"hansui":{"g":5,"surv":0.17,"grow":0.17,"o":9},"zhanglu":{"g":4,"surv":0.67,"grow":0.83,"o":7},"liuzhang":{"g":2,"surv":1,"grow":1.83,"o":28},"liubiao":{"g":3,"surv":1,"grow":1.07,"o":34},"zhangyan":{"g":5,"surv":0,"grow":0,"o":1},"gongsundu":{"g":3,"surv":0.83,"grow":0.83,"o":5},"shixie":{"g":3,"surv":0.83,"grow":1,"o":7}},"if3":{"cao":{"g":3,"surv":1,"grow":0.73,"o":84},"yuan":{"g":3,"surv":1,"grow":1.13,"o":52},"sunce":{"g":1,"surv":1,"grow":2.5,"o":60},"liubei":{"g":4,"surv":0.67,"grow":1,"o":16},"liubiao":{"g":4,"surv":0.83,"grow":0.56,"o":44},"liuzhang":{"g":2,"surv":1,"grow":1.6,"o":37},"zhanglu":{"g":5,"surv":0.33,"grow":0.33,"o":7},"mateng":{"g":4,"surv":0.67,"grow":0.58,"o":10},"hansui":{"g":4,"surv":0.67,"grow":0.67,"o":11},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"shixie":{"g":3,"surv":1,"grow":1.17,"o":8}},"if4":{"cao":{"g":4,"surv":1,"grow":0.63,"o":80},"lubu":{"g":5,"surv":0,"grow":0,"o":4},"liubei":{"g":5,"surv":0,"grow":0,"o":11},"yuan":{"g":2,"surv":1,"grow":1.83,"o":53},"yuanshu":{"g":5,"surv":0,"grow":0,"o":12},"sunce":{"g":1,"surv":1,"grow":2.33,"o":41},"zhangxiu":{"g":5,"surv":0.17,"grow":0.17,"o":3},"liubiao":{"g":3,"surv":1,"grow":1.13,"o":42},"liuzhang":{"g":2,"surv":1,"grow":1.67,"o":37},"zhanglu":{"g":5,"surv":0.33,"grow":0.33,"o":7},"mateng":{"g":5,"surv":0.17,"grow":0.08,"o":9},"hansui":{"g":5,"surv":0,"grow":0,"o":11},"gongsundu":{"g":4,"surv":0.67,"grow":0.67,"o":5},"shixie":{"g":2,"surv":1,"grow":1.33,"o":8}},"if5":{"yuanshang":{"g":3,"surv":0.83,"grow":3,"o":35},"yuantan":{"g":4,"surv":0.83,"grow":0.44,"o":10},"yuanxi":{"g":4,"surv":0.67,"grow":0.67,"o":9},"gaogan":{"g":4,"surv":0.5,"grow":0.42,"o":3},"cao":{"g":3,"surv":1,"grow":0.83,"o":75},"liubei":{"g":2,"surv":1,"grow":1.54,"o":28},"sunquan":{"g":2,"surv":1,"grow":1.53,"o":66},"liubiao":{"g":3,"surv":1,"grow":0.96,"o":45},"liuzhang":{"g":2,"surv":1,"grow":1.67,"o":38},"zhanglu":{"g":4,"surv":0.5,"grow":0.5,"o":7},"mateng":{"g":4,"surv":0.5,"grow":0.58,"o":10},"hansui":{"g":4,"surv":0.67,"grow":0.67,"o":11},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"shixie":{"g":2,"surv":1,"grow":1.25,"o":8}},"if6":{"caoang":{"g":5,"surv":0.17,"grow":0.07,"o":31},"caopi":{"g":2,"surv":1,"grow":1.35,"o":109},"luoyang":{"g":4,"surv":0.5,"grow":0.5,"o":3},"caoren":{"g":4,"surv":0.67,"grow":0.6,"o":13},"liubei":{"g":2,"surv":1,"grow":1.26,"o":101},"sunquan":{"g":2,"surv":1,"grow":1.28,"o":96},"gongsungong":{"g":4,"surv":0.5,"grow":0.5,"o":6},"menghuo":{"g":5,"surv":0.33,"grow":0.33,"o":17}},"if7":{"liubei":{"g":4,"surv":1,"grow":0.39,"o":109},"cao":{"g":3,"surv":1,"grow":1.15,"o":153},"sunquan":{"g":2,"surv":1,"grow":1.36,"o":94},"gongsungong":{"g":5,"surv":0.33,"grow":0.33,"o":6},"menghuo":{"g":5,"surv":0.17,"grow":0.17,"o":17}},"if8":{"han":{"g":3,"surv":1,"grow":0.83,"o":42},"dong":{"g":3,"surv":0.83,"grow":0.75,"o":21},"yuan":{"g":2,"surv":1,"grow":5.33,"o":9},"yuanshu":{"g":1,"surv":1,"grow":3.42,"o":10},"hanfu":{"g":5,"surv":0.17,"grow":0.17,"o":11},"sunjian":{"g":2,"surv":1,"grow":10.5,"o":13},"liuyu":{"g":4,"surv":0.5,"grow":0.5,"o":6},"gongsun":{"g":4,"surv":0.83,"grow":0.67,"o":17},"taoqian":{"g":1,"surv":1,"grow":2.58,"o":12},"liuyan":{"g":1,"surv":1,"grow":2.78,"o":16},"mateng":{"g":5,"surv":0.33,"grow":0.5,"o":3},"hansui":{"g":4,"surv":0.5,"grow":0.5,"o":6},"liudai":{"g":5,"surv":0.17,"grow":0.17,"o":3},"qiaomao":{"g":5,"surv":0.33,"grow":0.67,"o":1},"kongrong":{"g":4,"surv":0.67,"grow":1,"o":3},"gongsundu":{"g":3,"surv":0.83,"grow":0.83,"o":5},"shixie":{"g":5,"surv":0.33,"grow":1.17,"o":6}},"if9":{"yuan":{"g":1,"surv":1,"grow":3.08,"o":23},"dong":{"g":4,"surv":1,"grow":0.67,"o":48},"sunjian":{"g":1,"surv":1,"grow":4.58,"o":13},"yuanshu":{"g":1,"surv":1,"grow":3.08,"o":19},"cao":{"g":3,"surv":0.83,"grow":1,"o":16},"zhangmiao":{"g":4,"surv":0.5,"grow":0.5,"o":6},"liudai":{"g":5,"surv":0,"grow":0,"o":3},"qiaomao":{"g":3,"surv":0.83,"grow":1.17,"o":3},"hanfu":{"g":5,"surv":0.33,"grow":0.33,"o":17},"gongsun":{"g":3,"surv":1,"grow":0.92,"o":18},"liuyu":{"g":3,"surv":0.83,"grow":0.83,"o":7},"liubiao":{"g":4,"surv":0.5,"grow":0.33,"o":19},"taoqian":{"g":3,"surv":0.83,"grow":1.17,"o":16},"liuyan":{"g":1,"surv":1,"grow":2.58,"o":23},"mateng":{"g":5,"surv":0.17,"grow":0.17,"o":3},"hansui":{"g":5,"surv":0,"grow":0,"o":6},"kongrong":{"g":2,"surv":1,"grow":1.5,"o":4},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"zhangyang":{"g":5,"surv":0,"grow":0,"o":3},"yanbaihu":{"g":3,"surv":0.83,"grow":2.5,"o":3},"wanglang":{"g":5,"surv":0,"grow":0,"o":2},"shixie":{"g":2,"surv":1,"grow":1.67,"o":6}},"if10":{"liuyu":{"g":5,"surv":0.33,"grow":0.33,"o":7},"yuan":{"g":2,"surv":1,"grow":5.17,"o":28},"hanfu":{"g":5,"surv":0.33,"grow":0.33,"o":20},"liudai":{"g":5,"surv":0.17,"grow":0.17,"o":2},"dong":{"g":3,"surv":1,"grow":0.89,"o":46},"gongsun":{"g":4,"surv":0.5,"grow":0.33,"o":18},"yuanshu":{"g":1,"surv":1,"grow":3.42,"o":20},"sunjian":{"g":1,"surv":1,"grow":4.42,"o":14},"cao":{"g":2,"surv":1,"grow":4.33,"o":17},"zhangmiao":{"g":5,"surv":0.17,"grow":0.17,"o":6},"liubiao":{"g":4,"surv":0.5,"grow":0.21,"o":21},"taoqian":{"g":3,"surv":0.83,"grow":0.75,"o":16},"liuyan":{"g":1,"surv":1,"grow":2.71,"o":25},"mateng":{"g":5,"surv":0.33,"grow":0.33,"o":3},"hansui":{"g":5,"surv":0.17,"grow":0.17,"o":7},"kongrong":{"g":5,"surv":0.33,"grow":0.33,"o":3},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"zhangyang":{"g":5,"surv":0,"grow":0,"o":2},"yanbaihu":{"g":2,"surv":1,"grow":2.5,"o":3},"wanglang":{"g":5,"surv":0,"grow":0,"o":2},"shixie":{"g":3,"surv":0.83,"grow":1.67,"o":6}},"if11":{"sunjian":{"g":3,"surv":0.83,"grow":0.89,"o":18},"liubiao":{"g":5,"surv":0.33,"grow":0.25,"o":13},"huangzu":{"g":5,"surv":0.17,"grow":0.67,"o":3},"yuanshu":{"g":1,"surv":1,"grow":5.17,"o":20},"dong":{"g":4,"surv":1,"grow":0.67,"o":47},"yuan":{"g":1,"surv":1,"grow":3.17,"o":46},"gongsun":{"g":4,"surv":0.67,"grow":0.42,"o":16},"liuyu":{"g":4,"surv":0.67,"grow":1.17,"o":7},"cao":{"g":3,"surv":0.83,"grow":1.33,"o":18},"zhangmiao":{"g":4,"surv":0.67,"grow":0.67,"o":5},"liudai":{"g":5,"surv":0,"grow":0,"o":2},"taoqian":{"g":3,"surv":0.83,"grow":0.75,"o":16},"liuyan":{"g":1,"surv":1,"grow":2.27,"o":25},"mateng":{"g":5,"surv":0,"grow":0,"o":3},"hansui":{"g":5,"surv":0.33,"grow":0.33,"o":7},"kongrong":{"g":4,"surv":0.67,"grow":1,"o":3},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"zhangyang":{"g":5,"surv":0,"grow":0,"o":2},"yanbaihu":{"g":2,"surv":1,"grow":4.67,"o":3},"wanglang":{"g":5,"surv":0.17,"grow":0.17,"o":2},"shixie":{"g":2,"surv":1,"grow":2,"o":6}},"if12":{"mateng":{"g":4,"surv":1,"grow":0.58,"o":15},"hansui":{"g":5,"surv":0.33,"grow":0.17,"o":9},"lijue":{"g":5,"surv":0.33,"grow":0.25,"o":15},"liuyan":{"g":2,"surv":1,"grow":1.7,"o":28},"zhanglu":{"g":5,"surv":0.33,"grow":0.5,"o":7},"cao":{"g":3,"surv":0.83,"grow":2,"o":37},"taoqian":{"g":3,"surv":1,"grow":0.92,"o":11},"liubei":{"g":5,"surv":0.17,"grow":0.17,"o":9},"lubu":{"g":5,"surv":0.33,"grow":0.33,"o":19},"yuan":{"g":1,"surv":1,"grow":2.22,"o":47},"gongsun":{"g":4,"surv":0.5,"grow":0.25,"o":11},"yuanshu":{"g":3,"surv":1,"grow":0.92,"o":41},"liubiao":{"g":2,"surv":1,"grow":1.33,"o":34},"liuyao":{"g":2,"surv":1,"grow":1.5,"o":9},"yanbaihu":{"g":2,"surv":1,"grow":2.5,"o":3},"wanglang":{"g":5,"surv":0.33,"grow":0.67,"o":5},"kongrong":{"g":4,"surv":0.67,"grow":0.67,"o":2},"gongsundu":{"g":3,"surv":0.83,"grow":0.83,"o":5},"shixie":{"g":3,"surv":1,"grow":1.17,"o":7}},"if13":{"cao":{"g":3,"surv":0.83,"grow":1.33,"o":28},"lubu":{"g":4,"surv":0.67,"grow":0.61,"o":22},"yuan":{"g":1,"surv":1,"grow":2.39,"o":48},"gongsun":{"g":5,"surv":0.33,"grow":0.33,"o":10},"liubei":{"g":2,"surv":1,"grow":1.28,"o":16},"yuanshu":{"g":2,"surv":1,"grow":1.58,"o":23},"sunce":{"g":2,"surv":1,"grow":1.5,"o":17},"lijue":{"g":4,"surv":1,"grow":0.5,"o":19},"zhangyan":{"g":5,"surv":0,"grow":0,"o":1},"liubiao":{"g":2,"surv":1,"grow":1.52,"o":34},"liuzhang":{"g":2,"surv":1,"grow":1.33,"o":27},"mateng":{"g":4,"surv":0.67,"grow":0.58,"o":7},"hansui":{"g":4,"surv":0.5,"grow":0.5,"o":9},"kongrong":{"g":4,"surv":0.67,"grow":0.67,"o":2},"gongsundu":{"g":3,"surv":0.83,"grow":0.83,"o":5},"liuyao":{"g":3,"surv":1,"grow":1,"o":9},"yanbaihu":{"g":3,"surv":0.83,"grow":1.33,"o":3},"wanglang":{"g":5,"surv":0.17,"grow":0.17,"o":5},"zhanglu":{"g":5,"surv":0.17,"grow":0.17,"o":7},"shixie":{"g":2,"surv":1,"grow":1.25,"o":7}},"if14":{"liubei":{"g":4,"surv":0.67,"grow":0.33,"o":16},"lubu":{"g":5,"surv":0.17,"grow":0.17,"o":18},"yuanshu":{"g":4,"surv":0.5,"grow":0.25,"o":21},"cao":{"g":1,"surv":1,"grow":2.21,"o":46},"yangfeng":{"g":5,"surv":0,"grow":0,"o":10},"yuan":{"g":2,"surv":1,"grow":1.67,"o":49},"gongsun":{"g":3,"surv":0.83,"grow":0.75,"o":9},"sunce":{"g":1,"surv":1,"grow":2.25,"o":31},"wanglang":{"g":5,"surv":0,"grow":0,"o":5},"liubiao":{"g":3,"surv":1,"grow":1,"o":37},"lijue":{"g":4,"surv":0.83,"grow":0.67,"o":9},"liuzhang":{"g":2,"surv":1,"grow":1.6,"o":32},"mateng":{"g":4,"surv":0.83,"grow":0.42,"o":7},"hansui":{"g":4,"surv":0.67,"grow":0.67,"o":10},"kongrong":{"g":5,"surv":0.33,"grow":0.33,"o":2},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"zhangyan":{"g":5,"surv":0,"grow":0,"o":1},"liuyao":{"g":2,"surv":1,"grow":2.17,"o":3},"zhanglu":{"g":4,"surv":0.67,"grow":0.67,"o":7},"shixie":{"g":2,"surv":1,"grow":1.33,"o":8}},"if15":{"yuan":{"g":1,"surv":1,"grow":2.67,"o":55},"cao":{"g":3,"surv":0.83,"grow":0.96,"o":48},"gongsun":{"g":5,"surv":0.33,"grow":0.17,"o":9},"lubu":{"g":4,"surv":0.5,"grow":0.25,"o":22},"liubei":{"g":5,"surv":0,"grow":0,"o":11},"yuanshu":{"g":5,"surv":0.33,"grow":0.28,"o":21},"sunce":{"g":1,"surv":1,"grow":2.06,"o":32},"liubiao":{"g":3,"surv":1,"grow":1.06,"o":37},"zhangxiu":{"g":4,"surv":0.5,"grow":1,"o":4},"lijue":{"g":4,"surv":0.67,"grow":0.33,"o":4},"liuzhang":{"g":2,"surv":1,"grow":1.63,"o":32},"mateng":{"g":4,"surv":0.67,"grow":0.42,"o":7},"hansui":{"g":4,"surv":0.67,"grow":0.83,"o":10},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"zhangyan":{"g":5,"surv":0,"grow":0,"o":1},"liuyao":{"g":4,"surv":0.5,"grow":0.5,"o":3},"zhanglu":{"g":4,"surv":0.5,"grow":0.5,"o":7},"shixie":{"g":2,"surv":1,"grow":1.33,"o":8}},"if16":{"cao":{"g":3,"surv":1,"grow":0.97,"o":56},"zhangxiu":{"g":4,"surv":0.5,"grow":0.67,"o":6},"yuan":{"g":2,"surv":1,"grow":1.77,"o":49},"gongsun":{"g":4,"surv":0.83,"grow":0.58,"o":9},"yuanshu":{"g":4,"surv":0.67,"grow":0.22,"o":22},"lubu":{"g":4,"surv":0.67,"grow":0.33,"o":22},"liubei":{"g":5,"surv":0,"grow":0,"o":11},"sunce":{"g":1,"surv":1,"grow":2.78,"o":35},"liubiao":{"g":3,"surv":1,"grow":1.02,"o":41},"lijue":{"g":4,"surv":1,"grow":0.58,"o":2},"liuzhang":{"g":2,"surv":1,"grow":1.77,"o":32},"mateng":{"g":4,"surv":0.83,"grow":0.5,"o":9},"hansui":{"g":5,"surv":0.33,"grow":0.33,"o":11},"gongsundu":{"g":3,"surv":0.83,"grow":0.83,"o":5},"zhangyan":{"g":5,"surv":0,"grow":0,"o":1},"liuyao":{"g":4,"surv":0.67,"grow":0.83,"o":4},"zhanglu":{"g":5,"surv":0.33,"grow":0.33,"o":7},"shixie":{"g":2,"surv":1,"grow":1.33,"o":8}},"if17":{"yuanshu":{"g":4,"surv":0.83,"grow":0.33,"o":22},"sunce":{"g":2,"surv":1,"grow":1.78,"o":36},"cao":{"g":2,"surv":1,"grow":1.8,"o":56},"lubu":{"g":3,"surv":0.83,"grow":0.75,"o":22},"liubei":{"g":5,"surv":0,"grow":0,"o":11},"yuan":{"g":2,"surv":1,"grow":1.7,"o":49},"gongsun":{"g":4,"surv":0.5,"grow":0.42,"o":9},"zhangxiu":{"g":5,"surv":0.17,"grow":0.17,"o":6},"liubiao":{"g":3,"surv":1,"grow":1.06,"o":41},"liuzhang":{"g":2,"surv":1,"grow":1.53,"o":32},"lijue":{"g":4,"surv":0.5,"grow":0.25,"o":2},"mateng":{"g":5,"surv":0.33,"grow":0.25,"o":9},"hansui":{"g":4,"surv":0.5,"grow":0.5,"o":11},"gongsundu":{"g":4,"surv":0.67,"grow":0.67,"o":5},"zhangyan":{"g":5,"surv":0,"grow":0,"o":1},"liuyao":{"g":3,"surv":0.83,"grow":1.33,"o":4},"zhanglu":{"g":4,"surv":0.67,"grow":0.67,"o":7},"shixie":{"g":2,"surv":1,"grow":1.33,"o":8}},"if18":{"dongcheng":{"g":5,"surv":0,"grow":0,"o":5},"cao":{"g":3,"surv":1,"grow":0.79,"o":63},"liubei":{"g":4,"surv":1,"grow":0.5,"o":17},"yuan":{"g":2,"surv":1,"grow":1.35,"o":54},"sunce":{"g":2,"surv":1,"grow":1.23,"o":61},"zhangxiu":{"g":2,"surv":1,"grow":1.67,"o":3},"zhangba":{"g":4,"surv":0.5,"grow":0.5,"o":5},"liuye":{"g":3,"surv":0.83,"grow":0.83,"o":6},"zhongyao":{"g":3,"surv":1,"grow":0.75,"o":4},"liubiao":{"g":3,"surv":1,"grow":1.02,"o":44},"liuzhang":{"g":2,"surv":1,"grow":1.33,"o":37},"mateng":{"g":3,"surv":0.83,"grow":0.75,"o":10},"hansui":{"g":3,"surv":1,"grow":1,"o":11},"gongsundu":{"g":3,"surv":1,"grow":1,"o":5},"zhanglu":{"g":2,"surv":1,"grow":1.5,"o":7},"shixie":{"g":2,"surv":1,"grow":1.42,"o":8}},"if19":{"cao":{"g":3,"surv":1,"grow":1,"o":131},"liubiao":{"g":3,"surv":1,"grow":0.75,"o":45},"liubei":{"g":3,"surv":1,"grow":1.17,"o":26},"sunquan":{"g":2,"surv":1,"grow":1.78,"o":73},"gongsunkang":{"g":5,"surv":0,"grow":0,"o":6},"mateng":{"g":5,"surv":0.33,"grow":0.17,"o":10},"hansui":{"g":5,"surv":0,"grow":0,"o":11},"liuzhang":{"g":2,"surv":1,"grow":1.57,"o":43},"zhanglu":{"g":4,"surv":0.67,"grow":0.67,"o":7},"shixie":{"g":4,"surv":0.83,"grow":0.67,"o":9}},"if20":{"cao":{"g":2,"surv":1,"grow":1.44,"o":166},"sunquan":{"g":4,"surv":0.67,"grow":0.5,"o":58},"zhouyu":{"g":4,"surv":0.67,"grow":0.72,"o":16},"liubei":{"g":5,"surv":0,"grow":0,"o":24},"hanxuan":{"g":3,"surv":0.83,"grow":1.17,"o":4},"jinxuan":{"g":5,"surv":0.17,"grow":0.17,"o":3},"liudu":{"g":4,"surv":0.5,"grow":0.5,"o":3},"zhaofan":{"g":5,"surv":0,"grow":0,"o":5},"liuzhang":{"g":3,"surv":1,"grow":1.1,"o":44},"zhanglu":{"g":5,"surv":0,"grow":0,"o":7},"mateng":{"g":5,"surv":0,"grow":0,"o":6},"hansui":{"g":5,"surv":0,"grow":0,"o":11},"shixie":{"g":2,"surv":1,"grow":1.5,"o":9},"gongsunkang":{"g":4,"surv":0.5,"grow":0.5,"o":3}},"if21":{"cao":{"g":2,"surv":1,"grow":1.35,"o":166},"sunquan":{"g":4,"surv":0.67,"grow":0.2,"o":77},"liubei":{"g":2,"surv":1,"grow":1.25,"o":53},"liuzhang":{"g":3,"surv":0.83,"grow":1.2,"o":44},"zhanglu":{"g":5,"surv":0,"grow":0,"o":7},"mateng":{"g":5,"surv":0.17,"grow":0.17,"o":6},"hansui":{"g":5,"surv":0,"grow":0,"o":11},"shixie":{"g":4,"surv":0.83,"grow":0.56,"o":9},"gongsunkang":{"g":5,"surv":0,"grow":0,"o":3}},"if22":{"sunquan":{"g":3,"surv":1,"grow":1.19,"o":144},"mateng":{"g":4,"surv":0.5,"grow":0.25,"o":8},"hansui":{"g":5,"surv":0,"grow":0,"o":11},"cao":{"g":3,"surv":1,"grow":1.11,"o":152},"gongsungong":{"g":5,"surv":0.33,"grow":0.33,"o":3},"shixie":{"g":3,"surv":1,"grow":1.06,"o":3}}};
 /* 성향: 의리·실리·야망 (연의 속 행보 기준 지정, 나머지는 능력치로 추정) */
 const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘어가지 않는다. 포상 효과는 작다',실리:'세력이 강하고 재정이 넉넉하면 충성하지만, 형세가 기울면 흔들린다. 포상에 민감하다',야망:'충성이 쉽게 떨어지고, 충성이 낮은 태수는 도시를 들고 독립할 수 있다. 작위를 크게 반긴다'};
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v15.0 (2026-12-26)';
+const CODE_VER='v16.0 (2026-12-26)';
 /* 13개 권역: 상위 지리 분류. 소유 단위가 아니라 집계·표시용 */
 const ZONES=['중원','하북','관중','서량','파촉','형주','양주','강동','영남','요동','만주','몽골 초원','서역 동부'];
 const ZONE_OF={};[['중원','puyang chenliu xuchang runan luoyang xiaopei xiapi langya jinan beihai pingyuan'],['하북','ji beiping jinyang shangdang ye nanpi'],['관중','changan hongnong'],['서량','wuwei tianshui anding'],['파촉','hanzhong zitong chengdu jiangzhou yongan jianning yunnan'],['형주','wan xinye xiangyang shangyong jiangling jiangxia wuling changsha guiyang lingling'],['양주','shouchun lujiang'],['강동','jianye wu kuaiji chaisang jianan'],['영남','nanhai jiaozhi cangwu'],['요동','xiangping']].forEach(([z,c])=>c.split(' ').forEach(id=>ZONE_OF[id]=ZONES.indexOf(z)));
@@ -2770,14 +2774,16 @@ const HIST_SRC=`
 비관 207유장@성도 214유비@강주
 `;
 /* 소속 이름 → 세력 id. 앞에 있을수록 먼저 */
-const HFAM={조:['cao','wei','caopi','caoang','caoren','luoyang'],원소:['yuan','yuanshang','yuantan','yuanxi','gaogan'],원술:['yuanshu'],손:['sunjian','sunce','sunquan','wu'],유비:['liubei','shu'],유표:['liubiao'],유장:['liuyan','liuzhang'],장로:['zhanglu'],마등:['mateng'],한수:['hansui','liang'],공손도:['gongsundu','gongsunkang','gongsungong'],공손찬:['gongsun'],여포:['lubu'],동탁:['dong'],이각:['lijue'],장수:['zhangxiu'],사섭:['shixie'],도겸:['taoqian'],공융:['kongrong'],유요:['liuyao'],왕랑:['wanglang'],엄백호:['yanbaihu'],한복:['hanfu'],장양:['zhangyang'],유우:['liuyu'],장막:['zhangmiao'],유대:['liudai'],맹획:['menghuo'],한:['han'],장각:['yellow']};
+const HFAM={조:['cao','wei','caopi','caoang','caoren','luoyang','zhangba','liuye','zhongyao'],원소:['yuan','yuanshang','yuantan','yuanxi','gaogan'],원술:['yuanshu'],손:['sunjian','sunce','sunquan','wu','zhouyu'],유비:['liubei','shu'],유표:['liubiao','huangzu','hanxuan','jinxuan','liudu','zhaofan'],유장:['liuyan','liuzhang'],장로:['zhanglu'],마등:['mateng'],한수:['hansui','liang'],공손도:['gongsundu','gongsunkang','gongsungong'],공손찬:['gongsun'],여포:['lubu'],동탁:['dong'],이각:['lijue'],장수:['zhangxiu'],사섭:['shixie'],도겸:['taoqian'],공융:['kongrong'],유요:['liuyao'],왕랑:['wanglang'],엄백호:['yanbaihu'],한복:['hanfu'],장양:['zhangyang'],유우:['liuyu'],장막:['zhangmiao'],유대:['liudai','qiaomao'],맹획:['menghuo'],한:['han'],장각:['yellow']};
+/* 갈라져 나온 세력: 연표의 도시를 직접 가졌을 때만 사람을 받는다 */
+const HSUB=new Set(['caoren','luoyang','zhangba','liuye','zhongyao','huangzu','hanxuan','jinxuan','liudu','zhaofan','zhouyu','qiaomao']);
 let HISTT=null;
 function histTab(){if(HISTT)return HISTT;HISTT=new Map();HIST_SRC.trim().split('\n').forEach(l=>{const[a,...g]=l.trim().split(' '),[n,b]=a.split('#');const s=g.map(x=>{const m=x.match(/^(\d+)(\D+)@(.+)$/);return{y:+m[1],w:m[2],c:m[3]}});HISTT.set(n+(b?'#'+b:''),s)});return HISTT}
 /* i번 무장의 y년 행적 {w:소속, c:도시} */
 function histAt(i,y){const r=ROS[i];if(!r||r.cust)return null;const T=histTab(),s=T.get(r.n+'#'+r.b)||(T.has(r.n)&&BASE_ROS.filter(x=>x.n===r.n).length===1?T.get(r.n):null);if(!s)return null;let q=null;for(const x of s)if(x.y<=y)q=x;return q}
 /* 그 소속이 지금 게임의 어느 세력·도시에 해당하는지. 연표의 도시를 가졌으면 그곳, 아니면 가장 가까운 우리 도시 */
 function histPlace(q){const c=CNAME[q.c],h=G.SI[c].h;if(q.w==='재')return{f:null,c};const L=(HFAM[q.w]||[]).filter(f=>S.facs[f]&&S.facs[f].alive);if(!L.length)return{f:null,c};
- const o=S.cities[c]&&S.cities[c].o;if(L.includes(o))return{f:o,c};let b=null,bd=1e9;L.filter(f=>L.length===1||(f!=='caoren'&&f!=='luoyang')).forEach(f=>{for(const id in S.cities)if(S.cities[id].o===f){const d=hdist(G.SI[id].h,h);if(d<bd){bd=d;b={f,c:id}}}});return b||{f:null,c}}
+ const o=S.cities[c]&&S.cities[c].o;if(L.includes(o))return{f:o,c};let b=null,bd=1e9;L.filter(f=>L.length===1||!HSUB.has(f)).forEach(f=>{for(const id in S.cities)if(S.cities[id].o===f){const d=hdist(G.SI[id].h,h);if(d<bd){bd=d;b={f,c:id}}}});return b||{f:null,c}}
 /* 시나리오 배치표와 재야 지정에 없는 무장을 연표대로 놓는다 */
 function histSeat(taken){S.offs.forEach((o,i)=>{if(o.st!=='ronin'||taken.has(i))return;const q=histAt(i,S.y);if(!q)return;const p=histPlace(q);if(p.f)Object.assign(o,{f:p.f,c:p.c,st:'free',loy:rint(68,86)});else o.c=p.c})}
 
@@ -2976,7 +2982,7 @@ function tieSeat(y){TIE0.trim().split('\n').forEach(l=>{const k=l.indexOf(':');i
 const LOYF=()=>{const o={};LOY0.trim().split('\n').forEach(l=>{const k=l.indexOf(':');o[l.slice(0,k)]=l.slice(k+1).split(',').map(t=>{const m=t.trim().match(/^(\S+) (\d+)(?:\/(\S+))?$/);return m&&+m[2]?{n:m[1],v:+m[2],y:m[3]}:null}).filter(Boolean)});return o};
 let LOYT=null;
 /* 이 세력이 표에서 어떤 이름인지: 조조·원소처럼 군주 이름이 먼저, 그다음 집안 이름 */
-function loyKeys(f){const r=ROS[S.facs[f].ruler].n;const g={cao:'조조',wei:'조',caopi:'조',caoang:'조앙',caoren:'조',luoyang:'조',sunjian:'손',sunce:'손',sunquan:'손',wu:'손',shu:'촉',liubei:'유비',han:'한',gongsungong:'공손도',gongsunkang:'공손도'}[f];return[...new Set([r,g,g==='조'?'조조':null].filter(Boolean))]}
+function loyKeys(f){const r=ROS[S.facs[f].ruler].n;const g={cao:'조조',wei:'조',caopi:'조',caoang:'조앙',caoren:'조',luoyang:'조',zhangba:'조',liuye:'조',zhongyao:'조',huangzu:'유표',hanxuan:'유표',jinxuan:'유표',liudu:'유표',zhaofan:'유표',zhouyu:'손',sunjian:'손',sunce:'손',sunquan:'손',wu:'손',shu:'촉',liubei:'유비',han:'한',gongsungong:'공손도',gongsunkang:'공손도'}[f];return[...new Set([r,g,g==='조'?'조조':null].filter(Boolean))]}
 /* 정해 둔 값이 없는 사람: 성향·군주의 매력·섬긴 햇수·친밀도, 그리고 몇 해 안에 다른 주인을 찾아갔는지로 정한다 */
 function loyBase(i,f,y){const F=S.facs[f],r=F.ruler,pe=ROS[i].pe;if(bonded(i,f))return Math.round(94+h01(i,31)*4);let v=74+({의리:8,실리:0,야망:-5}[pe]||0)+(st(r,4)-62)*.2+relv(i,r)*.22+(h01(i,31)-.5)*8;
  const T=histTab(),s=T.get(ROS[i].n+'#'+ROS[i].b)||(BASE_ROS.filter(x=>x.n===ROS[i].n).length===1?T.get(ROS[i].n):null);if(s){const cur=s.filter(x=>x.y<=y).pop(),nx=s.find(x=>x.y>y);if(cur&&cur.w!=='재')v+=Math.min(8,(y-cur.y)*.8);if(nx&&nx.w!=='재'&&!(HFAM[nx.w]||[]).includes(f)&&nx.y-y<=6)v-=nx.y-y<=2?11:6}
@@ -2985,14 +2991,943 @@ function loySeat(y,skip){if(!LOYT)LOYT=LOYF();const set={};S.fl.forEach(f=>{cons
 function relSeat(sc){const b=REL0[sc.id]||REL0[REL_BASE[sc.id]]||'';const fx=new Set((sc.rel||'').split(' ').concat((sc.p||'').split(' ')).map(t=>t.split(':')[0]).flatMap(t=>{const[a,q]=t.split('-');return[a+'-'+q,q+'-'+a]}));const iff=!REL0[sc.id];b.split(' ').forEach(t=>{const[ab,v]=t.split(':'),[a,q]=ab.split('-');if(!S.facs[a]||!S.facs[q]||fx.has(ab))return;/* 가상 시나리오에서 처음부터 싸우는 사이는 그 시나리오가 따로 정한다 */const n=iff?Math.max(18,+v):+v;S.facs[a].rel[q]=S.facs[q].rel[a]=n})}
 function rankSeat(sc){const fx=new Set((sc.k||'').split(' ').map(t=>t.split(':')[0]));for(const f in RANK0){const F=S.facs[f];if(!F||fx.has(f))continue;const L=RANK0[f];let n=null;for(let q=0;q<L.length;q+=2)if(sc.y>=L[q])n=L[q+1];const r=RANKS.findIndex(x=>x.n===n);if(r<0)continue;F.rank=r;F.ord=RANKS[r].o;F.fame=Math.max(RANKS[r].fm,facCities(f).length*30)}}
 /* 고을 사정은 도시가 만들어진 뒤에 얹는다 */
-function landSeat(sc){const y=sc.y,b=LAND0[sc.id]||LAND0[{if1:'s200',if2:'s194',if3:'s200',if4:'s200',if5:'s200',if6:'s219',if7:'s219'}[sc.id]]||'';CITY.forEach((c,k)=>{const C=S.cities[c[0]];if(C.o){C.ord=Math.round(62+h01(k,7)*8);C.hs=Math.round(50+h01(k,1)*8)}C.ind=clamp(C.ind+(IND0[c[0]]||0),5,90)});b.split(' ').forEach(t=>{const[id,v]=t.split(':');const C=S.cities[id];if(!C||!v)return;const[o,h]=v.split(',').map(Number);if(C.o){C.ord=o;C.hs=h}});RUIN0.forEach(([id,a,z,m])=>{if(y>=a&&y<=z)S.cities[id].ind=Math.round(S.cities[id].ind*m)})}
+function landSeat(sc){const y=sc.y,b=LAND0[sc.id]||LAND0[REL_BASE[sc.id]]||'';CITY.forEach((c,k)=>{const C=S.cities[c[0]];if(C.o){C.ord=Math.round(62+h01(k,7)*8);C.hs=Math.round(50+h01(k,1)*8)}C.ind=clamp(C.ind+(IND0[c[0]]||0),5,90)});(b+' '+(sc.lnd||'')).split(' ').forEach(t=>{const[id,v]=t.split(':');const C=S.cities[id];if(!C||!v)return;const[o,h]=v.split(',').map(Number);if(C.o){C.ord=o;C.hs=h}});RUIN0.forEach(([id,a,z,m])=>{if(y>=a&&y<=z||sc.ruin&&id==='luoyang'&&a===191)S.cities[id].ind=Math.round(S.cities[id].ind*m)})}
 /* 보물의 주인: 앞에서부터 그해에 해당하고 살아 있는 사람. @도시는 그곳에 묻혀 있다 */
 const ITEM0={i01:'관우 관흥/220- @jiangling',i02:'장비 장포/221- @langya',i03:'여포 @xiapi',i04:'조조 조비/220-226 조예/226- @xuchang',i05:'조운/208- 하후은/-208 조조 @xuchang',i06:'유비 유선/223- @chengdu',i08:'동탁/189-192 왕윤/-188 @changan',i10:'전위 @wan',i11:'정보 @jianye',i13:'황충 @changsha',i14:'왕쌍/220- 변희 @luoyang',i20:'동탁/-188 여포 관우/201- 조조/199-200 @jiangling',i21:'유비/201- @jiangxia/-200 @chengdu',i22:'조조/-196 @wan',i23:'조조/197- @tianshui/-196 @ye',i31:'조조 조비/220-226 조예/226- @xuchang',i32:'장각 @ye',i51:'제갈량 @xiangyang',i56:'마초 마대/222- @wuwei'};
 const ITEM1={if3:{i20:'관우'}};
-function itemSeat(id){const L=(ITEM1[S.scen]||{})[id]||ITEM0[id];if(id==='i50'){/* 옥새: 낙양 우물 → 원술 → 천자를 모신 곳 */if(S.y<=190)return{o:'hid',v:'luoyang'};const a=rz('원술',S.y),b=a>=0&&S.offs[a];if(b&&b.st==='free'&&b.f&&S.facs[b.f].ruler===a)return{o:'off',v:a};const h=empHolder();if(h&&S.facs[h])return{o:'off',v:S.facs[h].ruler};if(S.emp)return{o:'hid',v:S.emp.c};const w=S.facs.wei;return w?{o:'off',v:w.ruler}:null}
+function itemSeat(id){const L=(ITEM1[S.scen]||{})[id]||ITEM0[id];if(id==='i50'&&!(ITEM1[S.scen]||{}).i50){/* 옥새: 낙양 우물 → 원술 → 천자를 모신 곳 */if(S.y<=190)return{o:'hid',v:'luoyang'};const a=rz('원술',S.y),b=a>=0&&S.offs[a];if(b&&b.st==='free'&&b.f&&S.facs[b.f].ruler===a)return{o:'off',v:a};const h=empHolder();if(h&&S.facs[h])return{o:'off',v:S.facs[h].ruler};if(S.emp)return{o:'hid',v:S.emp.c};const w=S.facs.wei;return w?{o:'off',v:w.ruler}:null}
  if(!L)return null;for(const t of L.split(' ')){const[n,y]=t.split('/');if(!yrIn(S.y,y))continue;if(n[0]==='@')return{o:'hid',v:n.slice(1)};const i=rz(n,S.y);if(i>=0&&['free','ronin'].includes(S.offs[i].st))return{o:'off',v:i}}return null}
 /* 기록에 태수가 남지 않은 도시: 가장 붐비는 도시의 사람 가운데 고향이 가까운 이를 한 명 둔다. 이름난 사람(능력 합 상위)은 옮기지 않는다 */
 function fillSeat(pin){S.fl.forEach(f=>{const F=S.facs[f],by=c=>facOffs(f).filter(i=>S.offs[i].c===c);const top=new Set(facOffs(f).sort((a,b)=>ROS[b].s0.reduce((x,y)=>x+y)-ROS[a].s0.reduce((x,y)=>x+y)).slice(0,12));facCities(f).filter(c=>!by(c).length).forEach(c=>{const d=facCities(f).sort((a,b)=>by(b).length-by(a).length)[0];const l=by(d);if(l.length<4)return;const h=G.SI[c].h,ds=i=>{const q=G.SI[ROS[i].home];return q?hdist(q.h,h):400};const i=l.filter(x=>x!==F.ruler&&x!==F.heir&&!top.has(x)&&!pin.has(x)&&!bonded(x,f)&&!ROS[x].F&&ROS[x].s0[3]+ROS[x].s0[0]>=80&&Math.max(...ROS[x].s0)<74).sort((a,b)=>ds(a)-ds(b)-(ROS[b].s0[3]-ROS[a].s0[3])*.3)[0];if(i!=null)S.offs[i].c=c})})}
+
+/* ───────── 가상 시나리오 추가본 ─────────
+   「시나리오 추가본」 15개. 분기점·전개·거점·주요 인물·정세는 플레이어가 쓴 문서를 그대로 옮겼다.
+   hs 역사 · iv 가상 · st 시작까지의 전개 · jq 정세 · nt 세력마다의 시작 상황 */
+const SCEN2=[
+{id:'if8',iff:1,e:'luoyang',base:'s190',y:189,m:9,t:'대장군 하진',d:'환관을 몰아낸 하진이 조정을 쥐었지만, 그가 부른 동탁이 군대를 이끌고 홍농까지 와 있다.',
+hs:'하진이 태후의 부름에 홀로 궁에 들어갔다가 십상시에게 죽는다. 혼란을 틈타 동탁이 낙양을 차지한다.',
+iv:'하진이 원소의 만류를 듣고 궁에 들어가지 않는다. 그날 밤 원소와 원술이 먼저 환관을 친다.',
+st:['십상시가 모두 죽고, 하진이 소제를 받들어 조정을 이끈다.','하진은 동탁에게 돌아가라고 명하지만, 동탁은 홍농에 머물며 따르지 않는다.','하진은 정원과 여포를 낙양에 들여 동탁을 견제한다.','공을 세운 원소가 커지는 것이 두려워, 하진은 그를 남피로 내보낸다.'],
+jq:['여포: 정원의 양자로 낙양에 있다. 동탁이 적토마를 보내 흔든다.','조조: 하진 밑에서 군을 맡았다. 하진이 흔들리면 가장 먼저 독립할 인물이다.','황보숭: 장안에서 동탁의 등 뒤를 막고 있다. 하진과 협공하면 동탁이 고립된다.'],
+nt:{han:'명분은 최고, 결단력이 약점',dong:'낙양과 장안 사이에 낀 정예군',yuan:'공은 세웠지만 밀려남',yuanshu:'형 원소와 경쟁',hanfu:'원소를 경계',sunjian:'하진의 부름을 기다림',liuyu:'북방 안정, 조정에 충성',gongsun:'유우와 불화',taoqian:'관망',liuyan:'익주에서 자립 준비',mateng:'동탁의 뒤를 노림',hansui:'동탁의 뒤를 노림'},
+k:'han:대장군 dong:장군 yuanshu:장군 liuyan:주목 liuyu:주목',p:'mateng-hansui:ally:36',war:'han-dong',
+rel:'han-dong:10 han-yuan:58 han-yuanshu:60 han-sunjian:76 han-liuyu:80 han-hanfu:66 han-taoqian:66 han-gongsun:52 han-liuyan:44 han-liudai:66 han-qiaomao:70 han-kongrong:72 han-mateng:44 han-hansui:36 han-gongsundu:46 han-shixie:66 dong-yuan:16 dong-yuanshu:20 dong-sunjian:22 dong-mateng:32 dong-hansui:32 dong-liuyan:40 dong-hanfu:36 yuan-yuanshu:36 yuan-hanfu:36 yuan-gongsun:50 yuanshu-sunjian:64 gongsun-liuyu:22 liudai-qiaomao:46 mateng-liuyan:56',
+lnd:'xuchang:66,54 chenliu:64,56',tr:'홍농:2.2 낙양:1.1 안정:1.2',loy:'여포:58 고순:66 장료:66 정원:84 하묘:58 조조:66 이유:95 순우경:72 유비:62',ev:'jeokto@2 maengdeok@6',
+f:[
+'han|indigo|하진|낙양 진류 허창 장안|하진 하묘 정원 여포 고순 장료 위속 노식 왕윤 황보숭@장안 주준@허창 조조@진류 하후돈@진류 하후연@진류 조인@진류 조홍@진류 장막@진류 순우경 순유 종요 양표',
+'dong|ink|동탁|홍농 안정|동탁 이유 화웅 서영 이각 곽사 우보@안정 번조@안정 장제@안정 가후 동민 이숙',
+'yuan|gold|원소|남피|원소 안량 문추 허유 봉기 고간 원담',
+'yuanshu|plum|원술|완 여남|원술 기령 장훈 양홍#152 교유 염상@여남 원윤 뇌박@여남 진란@여남',
+'hanfu|olive|한복|업|한복 저수 심배 장합 고람 한맹 신평 신비 경무 관순 반봉',
+'sunjian|red|손견|장사|손견 정보 황개 한당 조무 손책 오경 주치 손정 손분#163 손하 서곤 오국태',
+'liuyu|slate|유우|계|유우 선우보 전주 염유 위유',
+'gongsun|white|공손찬|북평 평원|공손찬 엄강 공손속 공손월 공손범 유비@평원 관우@평원 장비@평원 간옹@평원 전해@평원',
+'taoqian|cyan|도겸|하비 낭야|도겸 조표#151 미축 미방 손건 진규 진등 장패@낭야 손관@낭야 오돈@낭야 윤례@낭야 창희@낭야',
+'liuyan|brown|유언|성도 재동 강주|유언 엄안@강주 장로 장임@재동 황권 오의 장송 동부 유모',
+'mateng|teal|마등|천수|마등 방덕 마초',
+'hansui|khaki|한수|무위|한수 염행 성의 성공영',
+'liudai|rust|유대|제남|유대 포신 포도',
+'qiaomao|mauve|교모|복양|교모',
+'kongrong|sand|공융|북해|공융 왕수 무안국',
+'gongsundu|moss|공손도|양평|공손도 공손강 유의',
+'shixie|salmon|사섭|교지|사섭 사일 사휘 사무 사흠 사지']},
+{id:'if9',iff:1,e:'changan',base:'s190',ruin:1,y:190,m:6,t:'영원한 동맹',d:'동탁은 천자를 끌고 장안으로 달아났고, 불탄 낙양에 들어온 제후들은 서로를 의심하기 시작한다.',
+hs:'제후들이 술자리만 벌이며 움직이지 않는다. 홀로 나선 조조는 서영에게 패하고, 연합은 흩어진다.',
+iv:'원소가 조조의 계책을 받아들인다. 연합군이 북쪽, 동쪽, 남쪽에서 한꺼번에 낙양으로 진격한다.',
+st:['손견이 남쪽에서 화웅을 베고 길을 연다.','동탁은 낙양을 불태우고 헌제와 함께 장안으로 물러난다.','원소가 낙양에 가장 먼저 깃발을 꽂지만, 손견이 옥새를 찾았다는 소문이 돈다.','조조는 장안까지 쫓자고 하고, 나머지는 제 땅 걱정을 한다.'],
+jq:['낙양: 누가 가질지 정해지지 않았다. 원소가 눌러앉으면 원술과 갈라선다.','옥새: 원소와 원술이 모두 손견을 다그친다.','동탁과 여포: 패전의 책임을 두고 틈이 벌어지고, 왕윤이 여포에게 다가간다.'],
+nt:{yuan:'맹주, 폐허가 된 낙양을 떠안음',dong:'천자를 쥐고 재정비',sunjian:'최고의 전공, 보급은 원술에게 의존',yuanshu:'손견의 군량줄을 쥠',cao:'추격을 주장하는 소수파',zhangmiao:'조조의 벗, 원소와 불화',liudai:'교모와 다투기 직전',qiaomao:'유대와 다투기 직전',hanfu:'군량을 대며 원소를 경계',gongsun:'하북을 노림',liuyu:'헌제에게 충성',liubiao:'손견과 원술을 경계',taoqian:'관망',liuyan:'길을 끊고 자립',mateng:'동탁의 등 뒤',hansui:'동탁의 등 뒤'},
+k:'dong:승상 yuan:장군 yuanshu:장군 liuyan:주목 liuyu:주목 sunjian:장군',co:'yuan hanfu cao yuanshu sunjian gongsun liubiao taoqian kongrong liudai qiaomao zhangmiao mateng zhangyang',p:'mateng-hansui:ally:36',war:'dong-yuan dong-sunjian dong-cao dong-yuanshu dong-zhangmiao',
+rel:'yuan-yuanshu:32 yuan-sunjian:36 yuan-hanfu:46 yuan-cao:70 yuan-zhangmiao:36 yuan-gongsun:40 yuan-liubiao:62 yuanshu-sunjian:60 yuanshu-liubiao:26 sunjian-liubiao:26 cao-zhangmiao:88 cao-sunjian:62 liudai-qiaomao:18 liudai-cao:62 gongsun-liuyu:24 gongsun-hanfu:34 dong-mateng:34 dong-hansui:34',
+fd:'sunjian:.6',tr:'홍농:1.5 낙양:1.2 장안:1.3',loy:'여포:50 왕윤:28 유비:62 왕광:66 포신:60',ev:'ogsae@1 wangyun@3',it:{i50:'손견'},
+f:[
+'yuan|gold|원소|낙양 남피|원소 안량 문추 전풍 허유 곽도 봉기@남피 고간@남피 원담@남피 원희@남피',
+'dong|ink|동탁|장안 안정|동탁 여포 이유 가후 서영 이각 곽사 장료 고순 왕윤 우보@안정 번조@안정 장제 위속 후성 송헌',
+'sunjian|red|손견|홍농 장사|손견 정보 황개 한당 조무 손책 오경@장사 주치@장사 손정@장사 손분#163 손하 서곤@장사 오국태@장사',
+'yuanshu|plum|원술|완 여남|원술 기령 장훈 양홍#152 교유 염상@여남 뇌박 진란',
+'cao|blue|조조|허창|조조 하후돈 하후연 조인 조홍 악진 이전 위자',
+'zhangmiao|mauve|장막|진류|장막 진궁 장초',
+'liudai|rust|유대|제남|유대 포신 포도',
+'qiaomao|crimson|교모|복양|교모 왕광',
+'hanfu|olive|한복|업|한복 저수 심배 장합 국의 고람 한맹 순심 반봉',
+'gongsun|white|공손찬|북평 평원|공손찬 엄강 공손속 유비@평원 관우@평원 장비@평원 조운@평원 간옹@평원 전해@평원',
+'liuyu|slate|유우|계|유우 선우보',
+'liubiao|purple|유표|양양 신야 강릉 강하|유표 채모 괴월 괴량@강릉 황조@강하 장윤@신야 한숭',
+'taoqian|cyan|도겸|하비 낭야|도겸 조표#151 미축 미방 진규 진등 장패@낭야 손건',
+'liuyan|brown|유언|성도 재동 강주 한중|유언 장임@재동 엄안@강주 황권 장송 오의 오반@재동 장로@한중 장위@한중 염포@한중 양앙@한중',
+'mateng|teal|마등|천수|마등 마초 방덕',
+'hansui|khaki|한수|무위|한수 염행 성의',
+'kongrong|sand|공융|북해|공융 왕수',
+'gongsundu|moss|공손도|양평|공손도 공손강',
+'zhangyang|steel|장양|상당|장양',
+'yanbaihu|grey|엄백호|오|엄백호 허공',
+'wanglang|lilac|왕랑|회계|왕랑',
+'shixie|salmon|사섭|교지|사섭 사일 사무 사휘']},
+{id:'if10',iff:1,e:'changan',base:'s190',y:191,m:3,t:'두 명의 천자',d:'장안에는 동탁이 세운 헌제, 계에는 원소가 세운 유우. 제후들은 누구를 섬길지 골라야 한다.',
+hs:'원소와 한복이 유우를 황제로 추대하지만, 유우가 꾸짖으며 거절한다.',
+iv:'헌제가 이미 죽었다는 소문이 북방에 퍼진다. 유우는 한실이 끊길까 두려워 추대를 받아들인다.',
+st:['유우가 계에서 즉위하고, 원소는 대장군이 된다.','곧 헌제가 살아 있다는 소식이 들어오지만, 물러나기에는 늦었다.','원술, 조조, 공손찬이 즉위를 인정하지 않는다.','손견은 낙양을 되찾고, 동탁은 장안으로 물러난다.'],
+jq:['유우와 공손찬: 바로 옆에 붙은 두 앙숙이다. 공손찬이 계를 치면 새 조정이 무너진다.','유비: 황족으로서 유우를 따를지, 벗 공손찬 곁에 남을지 갈린다.','원소: 유우가 뜻대로 움직이지 않는다. 충성과 이용 사이에서 갈등한다.'],
+nt:{liuyu:'스스로 천자. 민심은 높고 군대는 약함',yuan:'유우를 섬기는 새 조정의 실권자',hanfu:'유우를 섬기나 원소에게 눌림',liudai:'원소를 따라 유우를 섬김',dong:'옛 천자 헌제를 쥔 역적',gongsun:'헌제를 섬김. 유우를 칠 명분을 얻음',yuanshu:'헌제를 섬기나 스스로 황제가 될 꿈',sunjian:'헌제를 섬김. 낙양의 능을 손보며 명성을 얻음',cao:'헌제를 섬김. 원소와의 우정이 흔들림',zhangmiao:'헌제를 섬기며 조조를 지지',liubiao:'양쪽의 사신을 모두 맞음',taoqian:'관망',liuyan:'같은 황족으로서 다른 마음',mateng:'동탁과 거래 가능',hansui:'동탁과 거래 가능'},
+k:'liuyu:황제:한 yuan:대장군 dong:승상 yuanshu:장군 sunjian:장군 liuyan:주목 cao:태수',leg:'liuyu:50',p:'yuan-liuyu:ally:36 hanfu-liuyu:ally:24 hanfu-yuan:truce:9 liudai-yuan:ally:12 liudai-liuyu:ally:12 cao-zhangmiao:ally:24 mateng-hansui:ally:36',war:'dong-sunjian dong-yuan',
+rel:'liuyu-yuan:74 liuyu-hanfu:70 liuyu-liudai:62 liuyu-gongsun:16 liuyu-yuanshu:22 liuyu-cao:34 liuyu-dong:18 liuyu-sunjian:32 liuyu-zhangmiao:38 liuyu-liuyan:44 liuyu-kongrong:44 yuan-hanfu:38 yuan-gongsun:22 yuan-yuanshu:16 yuan-cao:44 yuan-zhangmiao:28 yuan-sunjian:30 gongsun-yuanshu:62 gongsun-hanfu:24 yuanshu-sunjian:72 yuanshu-liubiao:26 sunjian-liubiao:28 cao-sunjian:62 cao-yuanshu:50 mateng-dong:46 hansui-dong:46',
+tr:'낙양:2 계:.85',loy:'유비:60 국의:38 선우보:96 여포:56',ev:'hwangsuk@2 deposed@6',
+f:[
+'liuyu|slate|유우|계|유우 선우보 위유 전주 염유 유화',
+'yuan|gold|원소|남피|원소 안량 문추 전풍 허유 봉기 곽도 고간 원담 원희',
+'hanfu|olive|한복|업|한복 저수 심배 장합 국의 고람 한맹 순심 경무 관순',
+'liudai|rust|유대|제남|유대 포신',
+'dong|ink|동탁|장안 홍농 안정|동탁 여포 이유 가후 이각@홍농 곽사@홍농 우보@안정 번조@홍농 장제@홍농 장료 고순 위속 후성 송헌 왕윤',
+'gongsun|white|공손찬|북평 평원|공손찬 엄강 공손속 공손월 유비@평원 관우@평원 장비@평원 조운@평원 간옹@평원 전해@평원',
+'yuanshu|plum|원술|완 여남|원술 기령 장훈 양홍#152 교유 염상@여남 뇌박 진란',
+'sunjian|red|손견|낙양 장사|손견 정보 황개 한당 손책 오경@장사 주치 손정@장사 손분#163 손하@장사 서곤@장사 오국태@장사',
+'cao|blue|조조|복양|조조 하후돈 하후연 조인 조홍 악진 이전',
+'zhangmiao|mauve|장막|진류|장막 진궁 장초',
+'liubiao|purple|유표|양양 신야 강릉 강하|유표 채모 괴월 괴량@강릉 황조@강하 장윤@신야 한숭',
+'taoqian|cyan|도겸|하비 낭야|도겸 조표#151 미축 미방 진규 진등 장패@낭야 손건',
+'liuyan|brown|유언|성도 재동 강주 한중|유언 유장 장임@재동 엄안@강주 황권 장송 오의 오반@재동 장로@한중 장위@한중 염포@한중 양앙@한중',
+'mateng|teal|마등|천수|마등 마초 방덕',
+'hansui|khaki|한수|무위|한수 염행 성의',
+'kongrong|sand|공융|북해|공융 왕수',
+'gongsundu|moss|공손도|양평|공손도 공손강',
+'zhangyang|steel|장양|상당|장양',
+'yanbaihu|grey|엄백호|오|엄백호 허공',
+'wanglang|lilac|왕랑|회계|왕랑 우번',
+'shixie|salmon|사섭|교지|사섭 사일 사무 사휘']},
+{id:'if11',iff:1,e:'changan',base:'s190',y:191,m:12,t:'강동의 호랑이, 형주를 삼키다',d:'양양을 차지한 손견이 형주의 새 주인이 되자, 상전 노릇을 하던 원술이 땅을 내놓으라고 한다.',
+hs:'손견이 황조를 쫓다가 현산의 매복에 걸려 죽는다.',
+iv:'정보가 숲이 수상하다며 말을 붙잡는다. 매복은 들통나고, 황조는 강하로 달아난다.',
+st:['포위된 양양에서 채모와 괴월이 성문을 열고, 유표는 강릉으로 물러난다.','손견은 가족을 양양으로 불러들이고, 손책의 벗 주유도 찾아온다.','원술이 군량을 댄 대가로 양양을 요구한다. 손견은 답을 미룬다.'],
+jq:['손견과 원술: 원술이 군량을 끊으면 손견은 스스로 서야 한다.','손견과 동탁: 동탁이 화친을 청한 적이 있다. 손견은 가장 미워하는 적과 국경을 맞댄다.','형주 호족: 채모와 괴월은 언제든 유표에게 돌아갈 수 있다.'],
+nt:{sunjian:'형주 북부를 얻었지만 기반이 얕음',liubiao:'반격 준비',huangzu:'유표 편, 손견의 원수',yuanshu:'손견의 군량줄을 쥐고 압박',dong:'관동의 분열을 즐김',yuan:'공손찬과 결전 직전',gongsun:'남하 준비',liuyu:'공손찬과 불화',cao:'원소의 동맹',zhangmiao:'연주에서 관망',liudai:'연주에서 관망',taoqian:'관망',liuyan:'형주 쪽 입구를 막음',mateng:'자립',hansui:'자립'},
+k:'dong:승상 yuan:주목 sunjian:주목 yuanshu:장군 liubiao:자사 liuyan:주목 liuyu:주목 huangzu:태수',p:'liubiao-huangzu:ally:36 yuan-cao:ally:24 mateng-hansui:ally:36 zhangmiao-liudai:ally:12 cao-zhangmiao:truce:12',war:'sunjian-liubiao sunjian-huangzu yuan-gongsun',
+rel:'sunjian-liubiao:8 sunjian-huangzu:4 sunjian-yuanshu:42 sunjian-dong:12 yuan-gongsun:10 yuan-yuanshu:18 yuan-dong:20 yuan-cao:78 yuan-liubiao:68 yuan-liuyu:52 yuanshu-liubiao:26 yuanshu-gongsun:62 gongsun-liuyu:20 liubiao-liuyan:30 cao-zhangmiao:84 zhangmiao-liudai:70 yuan-zhangmiao:34 dong-yuanshu:24 taoqian-gongsun:60',
+fd:'sunjian:.55',tr:'양양:1.3',loy:'채모:50 괴월:52 채중:50 채화:50 유비:64 장합:72 국의:60 저수:78',ev:'gunryang@1 hojok@4',
+f:[
+'sunjian|red|손견|양양 신야 장사|손견 정보 황개 한당 손책 주유 채모 괴월 채중 채화 손분#163@신야 오국태 주치@신야 오경@장사 손정@장사 손하 서곤@장사',
+'liubiao|purple|유표|강릉 무릉|유표 괴량 한숭 이적 장윤 채씨 채훈',
+'huangzu|steel|황조|강하|황조 소비 등룡',
+'yuanshu|plum|원술|완 여남|원술 기령 장훈 양홍#152 교유 염상@여남 뇌박 진란',
+'dong|ink|동탁|장안 낙양 홍농 안정|동탁 여포 이유 가후 이각@낙양 곽사@낙양 우보@안정 번조@홍농 장제@홍농 장료 고순 위속 후성 송헌 왕윤',
+'yuan|gold|원소|업 남피|원소 안량 문추 전풍 저수 심배 장합 봉기 허유 곽도 고람 국의 순심 한맹 원담@남피 원희@남피 고간',
+'gongsun|white|공손찬|북평 평원|공손찬 엄강 공손속 유비@평원 관우@평원 장비@평원 조운@평원 간옹@평원 전해@평원',
+'liuyu|slate|유우|계|유우 선우보',
+'cao|blue|조조|복양|조조 하후돈 하후연 조인 순욱 악진 조홍 이전',
+'zhangmiao|mauve|장막|진류|장막 진궁 장초',
+'liudai|rust|유대|제남|유대 포신',
+'taoqian|cyan|도겸|하비 낭야|도겸 조표#151 미축 미방 진규 진등 장패@낭야 손건',
+'liuyan|brown|유언|성도 재동 강주 영안 한중|유언 유장 장임@재동 엄안@강주 황권@영안 장송 오의 오반@영안 장로@한중 장위@한중 염포@한중 양앙@한중',
+'mateng|teal|마등|천수|마등 마초 방덕',
+'hansui|khaki|한수|무위|한수 염행 성의',
+'kongrong|sand|공융|북해|공융 왕수',
+'gongsundu|moss|공손도|양평|공손도 공손강',
+'zhangyang|olive|장양|상당|장양',
+'yanbaihu|grey|엄백호|오|엄백호 허공',
+'wanglang|lilac|왕랑|회계|왕랑 우번',
+'shixie|salmon|사섭|교지|사섭 사일 사무 사휘']},
+{id:'if12',iff:1,e:'changan',base:'s194',y:194,m:4,t:'서량의 비상',d:'마등과 한수가 이각을 몰아내고 천자를 손에 넣는다. 변방의 군벌이 하루아침에 조정의 주인이 된다.',
+hs:'유언의 아들들이 안에서 호응하려던 계획이 새어 나간다. 마등과 한수는 장평관에서 패해 물러난다.',
+iv:'비밀이 지켜진다. 성안에서 문이 열리고, 서량 기병이 밤사이 장안으로 들어간다.',
+st:['번조가 싸움 중에 죽고, 이각과 곽사는 가후와 함께 홍농으로 달아난다.','마등이 헌제를 보호하고, 한수는 서쪽 본거지를 맡는다.','유언은 두 아들이 세운 공을 내세워 조정의 한 자리를 요구한다.'],
+jq:['마등과 한수: 의형제지만 서로 싸운 적도 있다. 천자를 누가 모시는지가 불씨다.','가후: 이각을 버리고 마등에게 갈 수도 있다.','여포: 동탁을 벤 공으로 장안에 돌아갈 명분이 있다.'],
+nt:{mateng:'천자를 쥐었지만 다스려 본 적이 없음',hansui:'마등의 의형제, 몫이 적다고 여김',lijue:'장안 탈환을 노림',liuyan:'조정에 발을 걸침',zhanglu:'겉으로만 유언을 따름',cao:'서주로 출병, 연주가 비어 있음',taoqian:'조조의 침공으로 위기',liubei:'도겸을 도우러 옴',lubu:'장양에게 의탁, 동탁을 벤 공이 있음',yuan:'공손찬과 대치',gongsun:'유우를 죽여 민심을 잃음',yuanshu:'회남에서 재기',liubiao:'조정에 공물을 보냄'},
+k:'mateng:대장군 hansui:장군 lijue:장군 cao:주목 yuan:주목 liuyan:주목 liubiao:주목 liubei:현령 lubu:장군',p:'mateng-hansui:ally:36 mateng-liuyan:ally:24 taoqian-liubei:ally:24 yuan-cao:ally:12 zhanglu-liuyan:truce:24',war:'lijue-mateng cao-taoqian cao-liubei yuan-gongsun',
+rel:'lijue-mateng:6 lijue-hansui:14 lijue-lubu:16 mateng-lubu:48 mateng-hansui:66 mateng-liuyan:74 mateng-liubiao:58 liuyan-liubiao:28 liuyan-zhanglu:44 cao-taoqian:4 cao-liubei:22 cao-lubu:34 taoqian-liubei:82 yuan-lubu:22 yuan-gongsun:4 lubu-yuanshu:34 yuanshu-liubiao:20 yuanshu-taoqian:44',
+res:'taoqian:.7',tr:'복양:.55 진류:.6 제남:.6 장안:1.3',lnd:'xiaopei:48,40 changan:34,30',loy:'가후:52 장막:44 진궁:40 장초:42 장양:62 종요:60 손책:56 정보:62 황개:60 조운:58',ev:'gahu@2 momkm@5 yeonju@1',
+f:[
+'mateng|teal|마등|장안 안정|마등 마초 마휴 방덕@안정 황보숭 종요 양표',
+'hansui|khaki|한수|천수 무위|한수 염행 성의@무위',
+'lijue|ink|이각|홍농 낙양|이각 곽사 가후 장제@낙양 장수@낙양',
+'liuyan|brown|유언|성도 재동 강주 영안 건녕|유언 유장 장임@재동 엄안@강주 방희 오의 황권@영안 장송 오반@건녕',
+'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+'cao|blue|조조|복양 제남 진류|조조 하후돈 조인 순욱 정욱 전위 장막@진류 진궁@복양 하후연 조홍 악진 이전@제남 순유? 우금#159 만총 모개@진류 장초@진류',
+'taoqian|cyan|도겸|하비 낭야|도겸 조표#151 미축 진등 미방 진규 장패@낭야',
+'liubei|green|유비|소패|유비 관우 장비 손건 간옹',
+'lubu|crimson|여포|상당|여포 장료 고순 위속 장양 후성 송헌 초선',
+'yuan|gold|원소|업 남피 평원|원소 안량 문추 전풍 저수 장합 심배 봉기 허유 곽도 고람 원담@평원 원희@남피 고간 순심 한맹',
+'gongsun|white|공손찬|계 북평|공손찬 공손속 전예 조운',
+'yuanshu|plum|원술|수춘 여남|원술 기령 장훈 손책 정보 황개 양홍#152 뇌박@여남 진란@여남 교유 염상 유훈@여남 한당 주태#171 장흠 여범',
+'liubiao|purple|유표|양양 신야 강릉 강하 완 장사 무릉 영릉 계양|유표 채모 괴월 괴량 한숭 황조@강하 장윤@신야 황충@장사 한현@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양 유기#174 이적',
+'liuyao|slate|유요|건업|유요 태사자 착융 설례',
+'yanbaihu|grey|엄백호|오|엄백호 허공',
+'wanglang|lilac|왕랑|회계|왕랑 우번',
+'kongrong|sand|공융|북해|공융 왕수',
+'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해']},
+{id:'if13',iff:1,e:'changan',base:'s194',y:194,m:12,t:'원소의 객장 조조',d:'연주를 모두 잃은 조조가 가족을 업에 맡기고 원소의 장수가 된다. 연주의 주인은 여포다.',
+hs:'순욱, 정욱, 하후돈이 끝까지 지킨 세 성을 발판으로 조조가 연주를 되찾는다. 원소의 제안은 정욱이 말려 거절한다.',
+iv:'진궁의 설득에 세 성마저 문을 연다. 돌아갈 곳이 없어진 조조는 원소의 제안을 받아들인다.',
+st:['조조가 서주에서 돌아오지만 복양에서 패하고 황하를 건넌다.','원소는 조조의 가족을 업에 두고, 평원을 맡겨 공손찬을 막게 한다.','도겸이 죽고 유비가 서주를 이어받는다.'],
+jq:['조조와 원소: 조조가 공을 세울수록 원소의 의심이 커진다. 언제 갈라설지가 핵심이다.','여포와 진궁: 연주를 얻게 한 진궁이 정사를 쥐려 하고, 고순과 사이가 나쁘다.','유비: 여포와 손잡아 조조를 막을지, 조조의 복귀를 기다릴지 정해야 한다.'],
+nt:{cao:'원소 휘하. 땅은 하나, 인재는 최고. 가족은 업에',lubu:'연주의 새 주인, 군량 부족',yuan:'조조를 거두고도 의심',gongsun:'고립',liubei:'서주를 막 이어받음',yuanshu:'서주를 노림',sunce:'원술 휘하. 강동으로 건너갈 기회를 기다림',lijue:'내분 직전',zhangyan:'원소와 싸움',liubiao:'관망',liuzhang:'막 자리를 이음',mateng:'자립',hansui:'자립'},
+k:'lijue:대장군 yuan:대장군 lubu:주목 liubei:주목 cao:태수 yuanshu:장군 liubiao:주목',vas:'yuan>cao:1 yuanshu>sunce:1',p:'mateng-hansui:ally:36',war:'yuan-gongsun yuan-zhangyan',
+rel:'yuan-cao:56 yuan-gongsun:6 yuan-zhangyan:12 yuan-lubu:26 cao-lubu:6 cao-gongsun:24 cao-liubei:36 lubu-liubei:46 lubu-yuanshu:40 yuanshu-liubei:26 yuanshu-sunce:58 yuanshu-liubiao:18 sunce-liubiao:12 sunce-liuyao:22 lijue-mateng:22 lijue-hansui:24 lijue-lubu:18 liuzhang-zhanglu:34',
+res:'cao:1.25',fd:'lubu:.35',tr:'평원:1.7',loy:'진궁:66 고순:84 장료:72 장막:74 변씨:42',ev:'chengong@3 uisim@4 dongnip@8',
+f:[
+'cao|blue|조조|평원|조조 하후돈 하후연 조인 조홍 순욱 정욱 순유 전위 악진 우금#159 조순 조앙 이전 왕필',
+'lubu|crimson|여포|복양 진류 제남|여포 진궁 장료 고순@제남 장막@진류 장초@진류 위속 후성 송헌@제남 초선',
+'yuan|gold|원소|업 남피 진양|원소 안량 문추 전풍 저수 심배 장합 고람 봉기 허유 곽도 원담@남피 원희@남피 고간@진양 순심 한맹',
+'gongsun|white|공손찬|계 북평|공손찬 공손속 전예',
+'liubei|green|유비|하비 소패 낭야|유비 관우 장비 미축 손건 진등 간옹 미방 진규 조표#151 장패@낭야',
+'yuanshu|plum|원술|수춘 여남|원술 기령 장훈 유훈@여남 양홍#152 뇌박 진란 교유 염상',
+'sunce|red|손책|여강|손책 정보 황개 한당 주치 주태#171 장흠 여범',
+'lijue|ink|이각|장안 홍농 낙양|이각 곽사 가후 장제@홍농 장수@홍농',
+'zhangyan|steel|장연|상당|장연',
+'liubiao|purple|유표|양양 신야 강릉 강하 완 장사 무릉 영릉 계양|유표 채모 괴월 황조@강하 유기#174 괴량 한숭 장윤@신야 황충@장사 한현@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양 이적',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 황권 장임@재동 엄안@강주 장송 오의@영안 오반@건녕',
+'mateng|teal|마등|천수 안정|마등 마초 마휴 방덕@안정',
+'hansui|khaki|한수|무위|한수 염행 성의',
+'kongrong|sand|공융|북해|공융 왕수',
+'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+'liuyao|slate|유요|건업|유요 태사자 착융 설례',
+'yanbaihu|grey|엄백호|오|엄백호 허공',
+'wanglang|lilac|왕랑|회계|왕랑 우번',
+'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해']},
+{id:'if14',iff:1,e:'luoyang',base:'s194',y:196,m:7,t:'하비의 장익덕',d:'장비가 하비를 지켜내 유비가 서주의 주인으로 남는다. 쫓겨난 여포는 원술 밑으로 들어간다.',
+hs:'유비가 원술과 싸우는 사이, 장비와 다툰 조표가 여포를 끌어들인다. 유비는 하비를 빼앗긴다.',
+iv:'진등이 두 사람 사이를 중재한다. 장비는 술을 끊고 성문을 지켜, 밤에 들이닥친 여포를 물리친다.',
+st:['여포가 소패마저 잃고 남쪽으로 달아난다.','원술은 유비를 치려고 여포를 받아들여 여남에 둔다.','유비는 회음에서 물러나 하비로 돌아온다.','헌제가 장안을 벗어나 낙양에 도착한다.'],
+jq:['유비와 조조: 원술을 막으려면 손잡아야 하지만, 조조는 서주를 두 번이나 침공했다.','조표: 이번에는 참았지만 도겸의 옛 부하들과 유비의 사이는 여전히 불안하다.','여포와 원술: 서로 이용하는 사이다. 여포는 언제든 원술의 뒤를 칠 수 있다.'],
+nt:{liubei:'서주 전체를 쥐었지만 사방이 적',lubu:'원술 휘하. 떠돌이 신세, 복수를 벼름',yuanshu:'서주 정벌 준비, 황제의 꿈',cao:'천자를 맞을 준비',yangfeng:'굶주린 천자의 호위군',yuan:'공손찬과 전쟁 중',gongsun:'역경에서 버팀',sunce:'회계를 노림',wanglang:'손책을 막음',liubiao:'관망',lijue:'천자를 놓치고 약해짐',liuzhang:'장로와 대립',mateng:'자립',hansui:'자립'},
+k:'yangfeng:장군 cao:주목 yuan:대장군 liubei:주목 lubu:장군 yuanshu:장군 sunce:장군 liubiao:주목 liuzhang:주목',vas:'yuanshu>lubu:0',p:'mateng-hansui:ally:36 sunce-yuanshu:truce:9 cao-yangfeng:truce:6',war:'liubei-yuanshu liubei-lubu yuan-gongsun sunce-wanglang',
+rel:'liubei-yuanshu:8 liubei-lubu:6 liubei-cao:38 yuanshu-lubu:44 yuanshu-sunce:54 yuanshu-cao:20 cao-lubu:12 cao-yangfeng:52 cao-yuan:58 yuan-gongsun:4 yuan-zhangyan:16 sunce-wanglang:12 sunce-liuyao:20 sunce-liubiao:14 yangfeng-lijue:12 liubiao-lijue:44 liuzhang-zhanglu:12 lijue-mateng:26',
+fd:'yangfeng:.25 lubu:.5',lnd:'xuchang:64,56 xiapi:58,50 wu:52,44 jianye:58,50',tr:'여남:1.3',loy:'조표:52 진등:82 진규:72 장패:56 한섬:52 동승:44 서황:58 진궁:78 가후:54',ev:'jopyo@2 baehu@4 cheonja_maji@1',
+f:[
+'liubei|green|유비|하비 소패 낭야|유비 관우 장비 미축 손건 간옹 진등 진규 조표#151 장패@낭야 미방 진군',
+'lubu|crimson|여포|여남|여포 진궁 장료 고순 위속 후성 송헌 초선',
+'yuanshu|plum|원술|수춘 여강|원술 기령 장훈 양홍#152 유훈@여강 염상 뇌박 진란',
+'cao|blue|조조|허창 진류 복양 제남|조조 순욱 정욱 하후돈 하후연 조인 전위 우금#159 악진 조홍 이전@제남 순유 곽가 만총 모개 조앙 조순',
+'yangfeng|rust|양봉|낙양|양봉 한섬 동승 서황',
+'yuan|gold|원소|업 남피 평원 진양|원소 안량 문추 저수 전풍 장합 심배 봉기 허유 곽도 고람 원담@평원 원희@남피 고간@진양 순심 한맹 원상',
+'gongsun|white|공손찬|계 북평|공손찬 공손속 전예',
+'sunce|red|손책|오 건업|손책 주유@건업 정보 황개 한당 태사자 장소 주치 여범 장굉 주태#171 장흠 여몽@건업',
+'wanglang|lilac|왕랑|회계|왕랑 우번',
+'liubiao|purple|유표|양양 신야 강릉 강하 완 장사 무릉 영릉 계양|유표 채모 괴월 황조@강하 장윤@신야 괴량 한숭 황충@장사 한현@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양 유기#174 이적',
+'lijue|ink|이각|장안 홍농|이각 곽사 장제@홍농 장수@홍농 가후@홍농',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 황권 장임@재동 엄안@강주 장송 오의@영안 오반@건녕 법정',
+'mateng|teal|마등|천수 안정|마등 마초 마휴 방덕@안정',
+'hansui|khaki|한수|무위|한수 염행 성의',
+'kongrong|sand|공융|북해|공융 왕수',
+'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+'zhangyan|steel|장연|상당|장연',
+'liuyao|slate|유요|시상|유요',
+'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해']},
+{id:'if15',iff:1,e:'ye',base:'s194',y:196,m:9,t:'협천자 원소',d:'천자를 모신 원소가 천하에 명을 내린다. 조조는 힘은 있어도 명분이 없는 군벌로 남는다.',
+hs:'저수가 천자를 모시자고 하지만 곽도와 순우경이 반대한다. 원소가 망설이는 사이 조조가 천자를 데려간다.',
+iv:'원소가 저수의 말을 듣는다. 고간이 진양에서 기병을 이끌고 내려가 낙양의 헌제를 먼저 맞는다.',
+st:['낙양에 도착한 조조가 한발 늦어 빈손으로 돌아간다.','헌제가 업으로 옮기고, 원소는 대장군이 된다.','원소가 조조에게 입조하라고 명한다. 순욱은 천자를 되찾을 길을 찾는다.','여포가 유비에게서 하비를 빼앗고, 유비는 소패로 물러난다.'],
+jq:['원소의 속내: 원소는 헌제를 달갑게 여기지 않는다. 저수와 곽도의 다툼도 이어진다.','조조의 선택: 원소에게 굽혀 시간을 벌거나, 업을 쳐서 천자를 빼앗거나.','동승: 헌제를 따라 업에 왔다. 원소를 몰아낼 사람을 찾고 있다.'],
+nt:{yuan:'병력과 명분을 모두 쥠',cao:'명을 따를지 맞설지 선택',gongsun:'조정의 역적으로 몰림',lubu:'서주목 인정을 바람',liubei:'여포 밑의 셋방살이',yuanshu:'형이 천자를 쥐자 스스로 황제가 되려 함',sunce:'업에 사신을 보냄',liubiao:'원소의 우방',zhangxiu:'유표에게 의탁',lijue:'토벌 대상',liuzhang:'장로와 대립',mateng:'조정의 벼슬을 기다림',hansui:'조정의 벼슬을 기다림'},
+k:'yuan:대장군 cao:주목 lubu:장군 liubei:현령 yuanshu:장군 sunce:장군 liubiao:주목 zhangxiu:장군 liuzhang:주목',vas:'lubu>liubei:0',p:'yuan-liubiao:ally:24 liubiao-zhangxiu:ally:24 mateng-hansui:ally:36 sunce-yuanshu:truce:6',war:'yuan-gongsun',
+rel:'yuan-cao:40 yuan-gongsun:4 yuan-yuanshu:12 yuan-lubu:42 yuan-liubiao:76 yuan-sunce:56 yuan-lijue:18 yuan-mateng:56 yuan-hansui:54 yuan-zhangyan:26 cao-lubu:14 cao-liubei:46 cao-yuanshu:18 cao-zhangxiu:26 cao-lijue:24 lubu-liubei:36 lubu-yuanshu:36 yuanshu-liubei:16 yuanshu-sunce:48 sunce-liubiao:14 sunce-liuyao:20 liuzhang-zhanglu:12 lijue-mateng:26',
+res:'yuan:1.15',lnd:'xuchang:66,58 xiapi:50,40 wu:54,46 jianye:58,50 kuaiji:52,48',loy:'저수:86 곽도:78 동승:30 진등:44 진규:40 유비:60 가후:86',ev:'ipjo@1 miljo@4',
+f:[
+'yuan|gold|원소|업 남피 평원 진양 북해|원소 저수 전풍 심배 곽도 안량 문추 장합 고간@진양 동승 봉기 허유 고람 원담@북해 원희@남피 원상 순심 한맹 순우경',
+'cao|blue|조조|허창 진류 복양 제남|조조 순욱 순유 정욱@복양 하후돈@진류 하후연 조인 전위 허저 우금#159 악진 조홍 이전@제남 곽가 만총 모개 조앙 조순',
+'gongsun|white|공손찬|계 북평|공손찬 공손속 관정 전예',
+'lubu|crimson|여포|하비 낭야|여포 진궁 장료 고순 장패@낭야 위속 후성 송헌 초선 진규 진등 진군',
+'liubei|green|유비|소패|유비 관우 장비 미축 손건 간옹 미방',
+'yuanshu|plum|원술|수춘 여남 여강|원술 기령 장훈 양홍#152 유훈@여강 염상 뇌박@여남 진란@여남',
+'sunce|red|손책|오 건업 회계|손책 주유@건업 정보 황개@회계 태사자@건업 장소 장굉 한당 주치 여범 주태#171 장흠 여몽@건업 우번@회계',
+'liubiao|purple|유표|양양 신야 강릉 강하 장사 무릉 영릉 계양|유표 채모 괴월 황조@강하 장윤@신야 괴량 한숭 황충@장사 한현@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양 유기#174 이적',
+'zhangxiu|khaki|장수|완|장수 가후 호거아 추씨',
+'lijue|ink|이각|장안 홍농|이각 곽사@홍농',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 황권 장임@재동 엄안@강주 장송 오의@영안 오반@건녕 법정',
+'mateng|teal|마등|천수 안정|마등 마초 마휴 방덕@안정',
+'hansui|orange|한수|무위|한수 염행 성의',
+'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+'zhangyan|steel|장연|상당|장연',
+'liuyao|slate|유요|시상|유요',
+'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해']},
+{id:'if16',iff:1,e:'xuchang',base:'s200',y:197,m:3,t:'완성의 밤',d:'조조가 완성에서 죽고, 스무 살 남짓한 조앙이 천자와 허창을 물려받는다. 사방의 군벌이 허창을 노린다.',
+hs:'장수의 기습 때 조앙이 말을 내주어 조조가 살고, 조앙과 전위가 죽는다.',
+iv:'화살을 맞은 조조가 말을 사양하고 조앙을 떠나보낸다. 조조와 전위는 완성에서 죽는다.',
+st:['조앙이 우금의 군대와 만나 허창으로 돌아온다.','순욱과 하후돈이 조앙을 받들어 흔들리는 장수들을 붙잡는다.','원술이 수춘에서 황제를 칭한다.','원소가 천자를 업으로 옮기라고 요구한다.'],
+jq:['복수와 생존: 조앙은 장수를 치고 싶지만, 군을 움직이면 허창이 빈다.','조씨 내부: 조비와 조창은 아직 어리다. 하후돈과 조인이 조앙을 끝까지 받치느냐가 중요하다.','유비: 헌제에게 다가갈 기회이자, 조씨에게서 벗어날 기회다.'],
+nt:{cao:'인재는 그대로, 군주의 권위가 약함',zhangxiu:'조조를 죽인 원수, 유표와 동맹',yuan:'천자를 요구하며 압박',gongsun:'역경에서 버팀',yuanshu:'황제를 칭함, 모두의 적',lubu:'원술의 혼인 제안을 저울질',liubei:'조씨의 지원으로 버티던 처지',sunce:'원술과 결별',liubiao:'장수를 방패로 삼음',lijue:'쇠퇴',liuzhang:'장로와 대립',mateng:'자립',hansui:'자립'},
+k:'cao:장군 yuan:대장군 yuanshu:황제:중 lubu:장군 liubei:현령 sunce:장군 liubiao:주목 zhangxiu:장군 liuzhang:주목',reb:'yuanshu',p:'liubiao-zhangxiu:ally:36 mateng-hansui:ally:36 cao-liubei:ally:12',war:'cao-zhangxiu yuan-gongsun',auth:'cao:34',
+rel:'cao-zhangxiu:2 cao-yuan:28 cao-lubu:30 cao-liubei:68 cao-yuanshu:12 cao-liubiao:26 cao-sunce:46 cao-lijue:20 yuan-gongsun:4 yuan-yuanshu:14 yuan-lubu:34 lubu-yuanshu:46 lubu-liubei:22 yuanshu-liubei:10 yuanshu-sunce:18 yuanshu-liubiao:20 yuanshu-gongsun:46 sunce-liubiao:12 sunce-liuyao:20 liuzhang-zhanglu:12 lijue-mateng:26',
+fd:'yuanshu:.6',res:'yuanshu:.85',tr:'허창:.8 완:1.6',lnd:'xuchang:58,56 wan:54,42 wu:54,46 kuaiji:52,48',loy:'동승:46 왕자복:48 공융:50 가후:88 진등:42 진규:38 유비:60 장패:58',ev:'cheonjayogu@1 boksu@3 honin@4',
+f:[
+'cao|blue|조앙|허창 진류 복양 제남 낙양|조앙 순욱 순유 곽가 정욱@복양 하후돈@진류 하후연@진류 조인 조홍@낙양 우금#159 악진@복양 허저 이전@제남 서황@낙양 만총 모개 조순',
+'zhangxiu|khaki|장수|완|장수 가후 호거아 추씨',
+'yuan|gold|원소|업 남피 평원 진양 북해|원소 안량 문추 저수 전풍 장합 고간@진양 심배 봉기 허유 곽도 고람 원담@북해 원희@남피 원상 순심 한맹 순우경',
+'gongsun|white|공손찬|계 북평|공손찬 공손속 관정 전예',
+'yuanshu|plum|원술|수춘 여남 여강|원술 기령 장훈 뇌박 양홍#152 진란@여남 유훈@여강 염상',
+'lubu|crimson|여포|하비 낭야|여포 진궁 장료 고순 진등 장패@낭야 위속 후성 송헌 초선 진규 진군',
+'liubei|green|유비|소패|유비 관우 장비 미축 손건 간옹 미방',
+'sunce|red|손책|오 건업 회계|손책 주유@건업 정보 황개@회계 태사자@건업 장소 장굉 한당 주치 여범 주태#171 장흠 여몽@건업 우번@회계',
+'liubiao|purple|유표|양양 신야 강릉 강하 장사 무릉 영릉 계양|유표 채모 괴월 황조@강하 문빙 장윤@신야 괴량 한숭 황충@장사 한현@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양 유기#174 이적',
+'lijue|ink|이각|장안 홍농|이각 곽사@홍농',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 황권 장임@재동 엄안@강주 장송 오의@영안 오반@건녕 법정',
+'mateng|teal|마등|천수 안정|마등 마초 마휴 방덕@안정 마대',
+'hansui|orange|한수|무위|한수 염행 성의',
+'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+'zhangyan|steel|장연|상당|장연',
+'liuyao|slate|유요|시상|유요',
+'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해']},
+{id:'if17',iff:1,e:'xuchang',base:'s200',y:197,m:4,t:'중나라의 소패왕',d:'황제를 칭한 원술 곁에 손책과 주유가 남는다. 회남과 강동이 하나로 이어진 큰 나라가 생긴다.',
+hs:'원술이 황제를 칭하자 손책이 편지로 꾸짖고 관계를 끊는다.',
+iv:'원술이 손책을 강동의 왕으로 봉하고 손견의 옛 부하를 모두 돌려준다. 손책은 힘을 기를 때까지 참기로 한다.',
+st:['원술이 나라 이름을 중(仲)이라 하고 수춘에 도읍한다.','손책은 신하를 칭하지만, 군대와 세금은 스스로 쥔다.','조조가 천자의 이름으로 원술 토벌을 명한다.','원술은 여포에게도 혼인을 청한다.'],
+jq:['손책의 때: 원술이 약해지는 순간 등을 돌릴 수 있다. 너무 늦으면 역적으로 함께 몰린다.','옥새: 손견이 얻은 옥새가 원술에게 있다. 손책은 이를 잊지 않았다.','여포: 원술과 혼인하면 회남, 강동, 서주가 한 편이 된다. 진규 부자가 이를 막으려 한다.'],
+nt:{yuanshu:'황제, 군은 크지만 민심이 바닥',sunce:'원술 휘하. 명목상 신하, 사실상 독립',cao:'완성 패전 직후, 토벌군의 중심',lubu:'원술과 조조 양쪽의 구애',liubei:'조조 쪽에 섬',yuan:'사촌의 즉위를 못마땅해함',gongsun:'역경에서 버팀',zhangxiu:'조조의 원수',liubiao:'동쪽의 큰 적이 생김',liuzhang:'장로와 대립',lijue:'쇠퇴',mateng:'자립',hansui:'자립'},
+k:'yuanshu:황제:중 sunce:왕:오 cao:대장군 yuan:대장군 lubu:장군 liubei:현령 liubiao:주목 zhangxiu:장군 liuzhang:주목',reb:'yuanshu',vas:'yuanshu>sunce:0',p:'cao-liubei:ally:24 liubiao-zhangxiu:ally:24 mateng-hansui:ally:36',war:'cao-yuanshu yuan-gongsun',
+rel:'yuanshu-sunce:60 cao-yuanshu:4 cao-sunce:32 cao-lubu:44 cao-liubei:72 cao-zhangxiu:8 cao-yuan:42 cao-liubiao:28 cao-lijue:20 yuan-yuanshu:16 yuan-gongsun:4 yuan-lubu:36 lubu-yuanshu:48 lubu-liubei:22 yuanshu-liubei:8 yuanshu-liubiao:14 sunce-liubiao:10 sunce-liuyao:18 liuzhang-zhanglu:12 lijue-mateng:26',
+res:'yuanshu:1.3',fd:'yuanshu:.7',tr:'허창:.85 완:1.3',lnd:'shouchun:44,22 runan:46,30 lujiang:46,34 xuchang:70,60 wu:56,48 kuaiji:54,50',loy:'동승:42 왕자복:44 가후:86 진등:44 진규:30 염상:52 유훈:66 장패:58',ev:'honin@2 sobaewang@5',
+f:[
+'yuanshu|plum|원술|수춘 여남 여강|원술 기령 장훈 뇌박 양홍#152 염상 유훈@여강 진란@여남',
+'sunce|red|손책|오 건업 회계|손책 주유@건업 정보 황개@회계 한당 태사자@건업 주태#171 장흠 여몽@건업 장소 장굉 주치 여범 우번@회계',
+'cao|blue|조조|허창 진류 복양 제남 낙양|조조 순욱 순유 곽가 하후돈@진류 하후연@진류 조인 우금#159 허저 정욱@복양 악진@복양 조홍@낙양 서황@낙양 이전@제남 만총 모개 조순',
+'lubu|crimson|여포|하비 낭야|여포 진궁 장료 고순 진규 진등 장패@낭야 위속 후성 송헌 초선 진군',
+'liubei|green|유비|소패|유비 관우 장비 미축 손건 간옹 미방',
+'yuan|gold|원소|업 남피 평원 진양 북해|원소 안량 문추 저수 전풍 장합 고간@진양 심배 봉기 허유 곽도 고람 원담@북해 원희@남피 원상 순심 한맹 순우경',
+'gongsun|white|공손찬|계 북평|공손찬 공손속 관정 전예',
+'zhangxiu|khaki|장수|완|장수 가후 호거아 추씨',
+'liubiao|purple|유표|양양 신야 강릉 강하 장사 무릉 영릉 계양|유표 채모 괴월 황조@강하 문빙 장윤@신야 괴량 한숭 황충@장사 한현@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양 유기#174 이적',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 황권 장임@재동 엄안@강주 장송 오의@영안 오반@건녕 법정',
+'lijue|ink|이각|장안 홍농|이각 곽사@홍농',
+'mateng|teal|마등|천수 안정|마등 마초 마휴 방덕@안정 마대',
+'hansui|orange|한수|무위|한수 염행 성의',
+'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+'zhangyan|steel|장연|상당|장연',
+'liuyao|slate|유요|시상|유요',
+'zhanglu|lavender|장로|한중|장로 장위 염포 양앙 양송',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해']},
+{id:'if18',iff:1,e:'xuchang',base:'s200',y:200,m:2,t:'의대조, 이루어지다',d:'동승이 허창에서 조조를 죽이고 천자를 되찾는다. 그러나 조조의 군대는 거의 그대로 살아 있다.',
+hs:'거사가 새어 나가 동승과 왕자복이 처형된다. 조조는 곧바로 유비를 친다.',
+iv:'비밀이 지켜진다. 조조가 유비를 치러 떠나기 전날, 대궐에 들어온 조조를 동승이 벤다.',
+st:['헌제가 조조의 죄를 밝히고 동승에게 조정을 맡긴다.','조비는 순욱의 도움으로 허창을 빠져나와 하후돈에게 간다.','하후돈이 복양에서 조씨의 군대를 모은다.','헌제가 유비를 허창으로 부르고, 원소는 천자를 구한다며 남하한다.'],
+jq:['순욱: 한나라의 신하이면서 조조의 참모였다. 어느 쪽에 남을지 마음이 흔들린다.','유비와 원소: 둘 다 천자를 돕겠다고 하지만, 허창에 먼저 닿는 쪽이 조정을 쥔다.','조씨의 복수: 하후돈은 허창을 칠 힘이 있다. 그러나 천자를 공격하면 진짜 역적이 된다.'],
+nt:{dongcheng:'천자는 있지만 군대가 적음',cao:'정예군, 역적으로 몰림',liubei:'의대조에 이름을 올린 황숙',yuan:'최대 세력, 천자를 요구',sunce:'북상할 틈을 얻음',zhangxiu:'조씨에게 항복한 직후라 처지가 애매함',zhangba:'자립할 기회',liuye:'주인을 잃은 회남',zhongyao:'조씨와 조정 사이에서 고민',liubiao:'조정에 축하 사절을 보냄',liuzhang:'장로와 대립',mateng:'의대조에 참여함',hansui:'마등과 함께 서쪽을 지킴'},
+k:'dongcheng:대장군 cao:장군 liubei:장군 yuan:대장군 sunce:장군 liubiao:주목 liuzhang:주목 zhangxiu:장군 zhangba:태수 liuye:태수 zhongyao:자사',p:'dongcheng-liubei:ally:36 dongcheng-mateng:ally:24 mateng-hansui:ally:36 liubei-yuan:truce:12 liubiao-yuan:truce:12 liubiao-dongcheng:truce:24 zhongyao-cao:truce:9 zhongyao-dongcheng:truce:9 zhangxiu-cao:truce:6 cao-dongcheng:truce:6',war:'cao-yuan',
+rel:'dongcheng-cao:4 dongcheng-liubei:82 dongcheng-yuan:52 dongcheng-sunce:52 dongcheng-liubiao:66 dongcheng-zhangxiu:44 dongcheng-zhangba:46 dongcheng-liuye:46 dongcheng-zhongyao:58 dongcheng-mateng:80 dongcheng-liuzhang:56 cao-yuan:8 cao-liubei:8 cao-zhangxiu:50 cao-zhangba:60 cao-liuye:62 cao-zhongyao:70 cao-sunce:40 cao-liubiao:26 cao-mateng:22 yuan-liubei:60 yuan-zhangba:42 liubei-zhangba:46 liubei-liuye:44 sunce-liuye:26 sunce-liubiao:6 zhongyao-mateng:50 zhongyao-hansui:46 liuzhang-zhanglu:12',
+res:'yuan:1.3 cao:1.3',fd:'cao:.6',tr:'허창:.9 복양:1.6 진류:1.2',leg:'cao:14',auth:'cao:44',heir:'cao:조비',lnd:'xuchang:58,60',loy:'순욱:52 순유:66 곽가:86 정욱:88 종요:80 가후:78 진등:52 장료:76 서황:78 조비:100',ev:'hwangsukcall@1 sunuk@3 zhongyaopick@4',
+f:[
+'dongcheng|crimson|동승|허창|동승 왕자복 공융 양표',
+'cao|blue|하후돈|복양 진류 여남 낙양|하후돈 조비 순욱 순유 곽가 정욱 하후연 조인 장료 서황@낙양 우금#159 악진 허저 조홍@낙양 이전 만총@여남 이통@여남 조순 조휴 진군 모개',
+'liubei|green|유비|하비 소패|유비 관우@하비 장비 미축 손건 간옹 조운 미방',
+'yuan|gold|원소|업 남피 평원 제남 북해 계 북평 진양 상당|원소 안량 문추 장합 고람 저수 전풍 허유 심배 원상 곽도 봉기 순심 원담@북해 원희@계 고간@진양 한맹 최염@남피 왕수@제남',
+'sunce|red|손책|오 건업 회계 여강 시상|손책 주유@건업 정보@시상 황개@회계 태사자@시상 여몽@시상 장소 손권 장굉 주치 고옹 노숙#172@건업 여범@건업 주태#171@회계 우번@회계 능조@회계 한당@여강 장흠@여강 진무@여강 손익 주연@회계 서성 반장',
+'zhangxiu|khaki|장수|완|장수 가후 호거아',
+'zhangba|lavender|장패|낭야|장패 손관 창희 오돈 윤례',
+'liuye|sand|유엽|수춘|유엽 진등 유복 창자',
+'zhongyao|steel|종요|장안 홍농|종요 장기 두기',
+'liubiao|purple|유표|양양 신야 강릉 강하 장사 무릉 영릉 계양|유표 채모 괴월 문빙@강릉 황조@강하 황충@장사 괴량 한숭 이적 유기#174 장윤@신야 감녕@강하 한현@장사 위연@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 법정 황권 장임@재동 엄안@강주 장송 맹달 오의@재동 오반@강주 옹개@건녕',
+'mateng|teal|마등|천수 무위|마등 마초 방덕 마휴 마대',
+'hansui|orange|한수|안정|한수 염행 성의',
+'gongsundu|moss|공손도|양평|공손도 공손강 공손공',
+'zhanglu|rust|장로|한중|장로 장위 염포 양앙 양송',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해']},
+{id:'if19',iff:1,e:'xuchang',base:'s207',y:207,m:9,t:'유가 비상',d:'조조가 오환을 치러 먼 북쪽으로 간 사이, 유비가 이끄는 형주군이 허창을 빼앗고 천자를 얻는다.',
+hs:'유비가 허도를 치자고 하지만 유표가 듣지 않는다. 유표는 뒤늦게 후회한다.',
+iv:'유표가 마지막 기회라고 보고 허락한다. 유비를 선봉으로, 문빙을 후군으로 세운다.',
+st:['유비가 완을 지나 허창을 기습하고, 순욱은 진류로 물러난다.','조조는 백랑산에서 이겼지만 돌아오는 길에 소식을 듣는다. 곽가는 병으로 죽는다.','원희와 원상이 공손강에게 몸을 맡긴다. 공손강은 두 사람의 목을 보내지 않고 상황을 지켜본다.','헌제가 유표를 대장군으로, 유비를 좌장군으로 삼는다.'],
+jq:['유표와 유비: 천자를 쥔 쪽은 유비다. 채모와 괴월은 유비가 커지는 것을 두려워한다.','후계 다툼: 유표가 쓰러지면 유기와 유종이 갈라선다. 허창의 유비는 뒤가 끊길 수 있다.','제갈량: 아직 양양 근처 융중에 있다. 유비는 전쟁 때문에 찾아갈 틈이 없었다.','조조의 귀환: 길목은 진류와 낙양이다. 두 곳이 버티면 허창은 앞뒤로 포위된다.'],
+nt:{liubiao:'대장군이지만 늙고 병듦',liubei:'유표의 동맹. 천자를 모신 최전선',cao:'주력이 북쪽 끝에서 돌아오는 중. 중원은 순욱과 하후돈이 버팀',sunquan:'황조와 합비 중 선택',gongsunkang:'원씨 형제를 쥐고 저울질',mateng:'조정의 부름을 받음',hansui:'관망',liuzhang:'어느 조정을 따를지 고민',zhanglu:'자립'},
+k:'liubiao:대장군 liubei:장군 cao:승상 sunquan:장군 liuzhang:주목 gongsunkang:장군',p:'liubiao-liubei:ally:36 cao-mateng:truce:9 mateng-hansui:truce:12',war:'cao-liubei cao-liubiao',
+rel:'liubiao-liubei:72 cao-liubei:4 cao-liubiao:6 cao-sunquan:36 cao-mateng:50 cao-hansui:46 cao-gongsunkang:44 cao-liuzhang:48 sunquan-liubiao:10 sunquan-liubei:52 liubei-liuzhang:62 liubei-mateng:60 liubiao-shixie:30 liuzhang-zhanglu:12',
+fd:'liubei:.7',tr:'북평:7 업:.55 허창:1.3 진류:1.2 낙양:1.1 계:1.4',lnd:'xuchang:52,58 wan:58,52 xinye:72,74',loy:'순욱:88 문빙:74 채모:70 괴월:72 유기:90 원상:60 원희:60 서서:95',sk:'유표:2',ev:'yungjung@2 yupyo@6 wonssi@3',
+f:[
+'cao|blue|조조|북평 업 계 남피 평원 북해 제남 진양 상당 진류 복양 낙양 홍농 여남 하비 소패 낭야 수춘 장안|조조@북평 장료@북평 장합@북평 조순@북평 허저@북평 조홍@업 정욱@업 가후@북평 순욱@진류 하후돈@진류 조인@여남 우금#159@복양 이전@복양 만총@여남 서황@낙양 장패@낭야 악진@수춘 종요@장안 장기@장안 하후연@장안 순유@북평 진군@진류 조비@업 전예@계 전주@북평 유엽@수춘 최염@업 모개@업',
+'liubiao|purple|유표|양양 강릉 강하 장사 무릉 영릉 계양 창오|유표 채모 괴월 유기#174 유종 황조@강하 황충@장사 위연@장사 한숭 이적 장윤 감녕@강하 한현@장사 김선@무릉 유도@영릉 형도영@영릉 조범@계양 진응@계양 포륭@계양 오거@창오 이엄@강릉 왕위',
+'liubei|green|유비|허창 완 신야|유비 관우 장비 조운 서서 문빙@완 관평@완 미축 손건 간옹 미방@신야 유봉@신야 주창 진도 하후란@신야',
+'sunquan|red|손권|오 건업 회계 여강 시상 건안|손권 주유@시상 노숙#172@시상 정보@시상 여몽@시상 황개@시상 장소 제갈근 장굉 고옹 주치 여범 손소#188 주연 육손 주환 한당@여강 주태#171@건업 장흠@건업 서성@건업 반장@건업 능통@회계 우번@회계 감택@회계 전종@회계 보즐@여강 진무@여강',
+'gongsunkang|moss|공손강|양평|공손강 공손공 원희 원상 누반',
+'mateng|teal|마등|무위 천수|마등 마휴 마초@천수 방덕@천수 마대',
+'hansui|khaki|한수|안정|한수 염행 성의',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 법정 장송 황권 장임@재동 엄안@강주 맹달 오의@재동 오반@강주 옹개@건녕 고정@건녕',
+'zhanglu|lavender|장로|한중|장로 염포 양앙 장위 양송',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해']},
+{id:'if20',iff:1,e:'xuchang',base:'s207',y:208,m:10,t:'강동의 굴복',d:'손권이 싸우지 않고 조조에게 항복하자, 주유와 노숙이 시상에서 따로 깃발을 든다.',
+hs:'노숙과 주유가 손권을 설득한다. 손권은 책상 모서리를 베며 싸우기로 한다.',
+iv:'주유가 파양에서 돌아오는 길이 늦어진다. 그사이 장소와 신하들의 말에 손권이 항복 문서를 보낸다.',
+st:['뒤늦게 온 주유가 명령을 거부하고 시상의 수군을 장악한다.','정보, 황개, 감녕 등 싸우자던 장수들이 주유에게 모인다.','노숙이 하구로 가 유비와 동맹을 맺는다.','손권은 건업에 남아 조조가 보낸 관리를 맞는다.'],
+jq:['손권의 마음: 항복했지만 진심은 아니다. 주유가 이기면 돌아설 수 있다.','갈라진 가족: 주유 쪽 장수들의 가족 상당수가 건업과 오에 있다.','주유와 유비: 한배를 탔지만 이긴 뒤 형주를 누가 가질지는 정하지 않았다.'],
+nt:{cao:'수군까지 갖춘 대군, 병이 돌기 시작. 안정과 관중만 불안',sunquan:'조조에 항복. 이름뿐인 강동의 주인',zhouyu:'정예 수군, 군량과 명분이 부족',liubei:'장판에서 패한 뒤 재정비',hanxuan:'조조에게 항복했지만 지키는 병력이 적음',jinxuan:'조조에게 항복했지만 지키는 병력이 적음',liudu:'조조에게 항복했지만 지키는 병력이 적음',zhaofan:'조조에게 항복했지만 지키는 병력이 적음',liuzhang:'조조에게 사신을 보냄',zhanglu:'자립',mateng:'조조의 뒤를 노림',hansui:'조조의 뒤를 노림',shixie:'자립'},
+k:'cao:승상 sunquan:장군 liubei:장군 zhouyu:장군 liuzhang:주목 hanxuan:태수 jinxuan:태수 liudu:태수 zhaofan:태수 mateng:장군 gongsunkang:장군',vas:'cao>sunquan:1 cao>hanxuan:1 cao>jinxuan:1 cao>liudu:1 cao>zhaofan:1',p:'zhouyu-liubei:ally:36 zhouyu-sunquan:truce:12 cao-liuzhang:truce:12 mateng-hansui:ally:36',war:'cao-liubei cao-zhouyu',
+rel:'cao-sunquan:52 cao-zhouyu:4 cao-liubei:4 zhouyu-sunquan:62 zhouyu-liubei:72 sunquan-liubei:46 liubei-hanxuan:34 liubei-jinxuan:34 liubei-liudu:36 liubei-zhaofan:36 cao-liuzhang:62 cao-mateng:24 cao-hansui:32 cao-zhanglu:42 cao-gongsunkang:64 liuzhang-zhanglu:12 sunquan-shixie:48 liubei-liuzhang:58',
+fd:'zhouyu:.5 cao:.9',tr:'강릉:2.6 양양:1.5 신야:1.1 시상:1.7 강하:1.5 장사:.5 무릉:.5 영릉:.5 계양:.5',lnd:'xiangyang:58,48 jiangling:58,46 xinye:50,44 chaisang:66,58',loy:'채모:62 장윤:60 문빙:74 괴월:74 감녕:86 황충:62 위연:44 노숙:97 정보:86 능통:84 손권:100',ev:'gajok@1 yeokbyeong@3 bonsim@6',
+f:[
+'cao|blue|조조|강릉 양양 신야 완 허창 업 낙양 장안 홍농 남피 평원 북해 제남 계 북평 진양 상당 복양 진류 여남 수춘 하비 소패 낭야|조조 순유 가후 정욱 조인 악진@양양 문빙@양양 채모 장윤 장합 서황@양양 허저 순욱@허창 조비@업 하후돈@낙양 종요@장안 장료@수춘 장패@낭야 우금#159 조홍@양양 만총@여남 이전@수춘 조순 유엽@수춘 장기@장안 하후연@장안 전예@계 진군@업 괴월@양양 유종@양양 마등@업 마휴@업 마철@업',
+'sunquan|red|손권|건업 오 회계|손권 장소 장굉 고옹 제갈근 육손 주환@오',
+'zhouyu|crimson|주유|시상 여강 건안|주유 노숙#172 정보 황개 한당@여강 여몽 감녕 주태#171 능통',
+'liubei|green|유비|강하|유비 제갈량 관우 장비 조운 유기#174 미축 손건 간옹 미방 이적 유봉 관평 진도 주창',
+'hanxuan|sand|한현|장사|한현 황충 위연 유반',
+'jinxuan|olive|김선|무릉|김선 공지',
+'liudu|rust|유도|영릉|유도 형도영 유현',
+'zhaofan|slate|조범|계양|조범 진응 포륭 번씨',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 장송 법정 황권 장임@재동 엄안@강주 맹달 오의@재동 오반@영안 옹개@건녕 고정@건녕 이엄@강주',
+'zhanglu|lavender|장로|한중|장로 염포 양앙 장위 양송',
+'mateng|teal|마초|천수|마초 방덕 마대',
+'hansui|khaki|한수|안정 무위|한수 염행 성의',
+'shixie|salmon|사섭|교지 남해|사섭 사일 사휘@남해',
+'gongsunkang|moss|공손강|양평|공손강 공손공']},
+{id:'if21',iff:1,e:'xuchang',base:'s207',y:209,m:1,t:'멈추어진 동남풍',d:'화공이 실패하고 조조가 강을 건넌다. 손권은 강동 안쪽으로, 유비는 형주 남쪽으로 밀려난다.',
+hs:'황개의 거짓 항복과 동남풍으로 조조의 함대가 불탄다.',
+iv:'바람이 바뀌지 않는다. 불붙은 배가 되돌아오고, 황개는 조조군에 붙잡힌다.',
+st:['조조가 채모의 수군을 앞세워 강을 건너 시상을 빼앗는다.','주유는 부상을 입고 남은 수군과 함께 여강으로 물러난다.','유비는 강하를 잃고 장사로 내려가 형주 남부를 차지한다.','조조군에 돌림병이 퍼져 진격이 잠시 멈춘다.'],
+jq:['시간 싸움: 조조의 병이 가라앉기 전에 손권과 유비가 반격해야 한다.','황개: 포로로 잡혀 있다. 조조는 그를 이용해 손권의 장수들을 흔든다.','유비의 길: 손권을 구하러 갈지, 혼란을 틈타 익주로 갈지 고민한다.','관중: 마초가 움직이면 조조는 군대를 둘로 나눠야 한다.'],
+nt:{cao:'대군이지만 병과 보급이 걱정. 후방은 안정',sunquan:'항복론이 다시 고개를 듦. 여강은 수춘과 시상 사이에 낀 최전선',liubei:'작지만 처음으로 온전한 제 땅',liuzhang:'조조에게 기울었음',zhanglu:'자립',mateng:'조조의 빈틈을 노림',hansui:'조조의 빈틈을 노림',shixie:'유비와 손권의 구원 요청을 받음',gongsunkang:'자립'},
+k:'cao:승상 sunquan:장군 liubei:장군 liuzhang:주목 mateng:장군 gongsunkang:장군',p:'sunquan-liubei:ally:36 mateng-hansui:ally:36 cao-liuzhang:truce:24',war:'cao-sunquan cao-liubei',
+rel:'cao-sunquan:4 cao-liubei:4 sunquan-liubei:70 cao-liuzhang:68 cao-mateng:22 cao-hansui:30 cao-zhanglu:42 cao-shixie:50 cao-gongsunkang:62 liubei-liuzhang:56 liubei-shixie:52 sunquan-shixie:54 liuzhang-zhanglu:12',
+fd:'cao:.6 sunquan:.7',tr:'시상:2.2 강하:1.7 강릉:1.7 여강:1.3 장사:.75 무릉:.8 영릉:.75 계양:.8',lnd:'chaisang:46,34 jiangxia:46,38 jiangling:60,48 xiangyang:62,50',loy:'채모:70 장윤:66 장소:78 노숙:96 황충:78 위연:84 문빙:80 유기:88',cp:'황개@cao@시상',sk:'주유:2',ev:'yeokbyeong@1 hwanggae@2 yubigil@3',
+f:[
+'cao|blue|조조|강릉 시상 강하 양양 신야 허창 업 낙양 완 장안 수춘 홍농 남피 평원 북해 제남 계 북평 진양 상당 복양 진류 여남 하비 소패 낭야|조조@시상 조인@강릉 장합@시상 서황@강하 악진@양양 문빙@강하 채모@시상 장윤@시상 순유@시상 가후@시상 정욱@시상 순욱@허창 조비@업 하후돈@낙양 장료@수춘 종요@장안 장패@낭야 허저@시상 우금#159@양양 조홍@신야 만총@여남 이전@수춘 조순@강릉 유엽@수춘 장기@장안 하후연@장안 전예@계 진군@업 괴월@양양 유종@양양 마등@업 마휴@업 마철@업',
+'sunquan|red|손권|건업 오 회계 건안 여강|손권 장소 노숙#172 정보 육손 주태#171 장흠 제갈근 고옹 주유@여강 여몽@여강 감녕@여강 한당@여강 능통@여강',
+'liubei|green|유비|장사 무릉 영릉 계양|유비 제갈량 관우 장비@무릉 조운@계양 황충 위연 유기#174 마량 미축 손건 간옹 미방@영릉 이적 유봉 관평 유파@영릉 유도@영릉 유현@영릉 조범@계양 진응@계양 포륭@계양 공지@무릉 요립@무릉 주창 진도',
+'liuzhang|brown|유장|성도 재동 강주 영안 건녕|유장 장송 법정 황권 장임@재동 엄안@강주 맹달 오의@재동 오반@영안 옹개@건녕 고정@건녕 이엄@강주',
+'zhanglu|lavender|장로|한중|장로 염포 양앙 장위 양송',
+'mateng|teal|마초|천수|마초 방덕 마대',
+'hansui|khaki|한수|안정 무위|한수 염행 성의',
+'shixie|salmon|사섭|교지 남해 창오|사섭 사일@창오 사휘@남해',
+'gongsunkang|moss|공손강|양평|공손강 공손공']},
+{id:'if22',iff:1,e:'xuchang',base:'s219',y:212,m:3,t:'주유의 꿈',d:'주유의 구상대로 오가 형주와 익주를 모두 차지한다. 천하는 북쪽의 조조와 남쪽의 손권으로 나뉜다.',
+hs:'주유는 유비를 오에 붙잡아 두고 익주를 치자고 한다. 손권은 유비를 돌려보내고, 주유는 원정을 준비하다 병으로 죽는다.',
+iv:'손권이 유비를 오에 머물게 한다. 주유는 병에서 회복해 손유와 함께 익주로 출정한다.',
+st:['유비는 좋은 집과 대접을 받으며 건업에 묶이고, 관우와 장비는 주유의 지휘를 받는다.','장송과 법정이 안에서 호응해 211년 성도가 열린다. 유장은 건업으로 옮겨진다.','장로가 항복해 한중까지 오의 땅이 된다.','마초와 한수가 오와 동맹을 맺고 관중을 차지한다.','주유는 강릉으로 돌아와 양양을 겨눈다.'],
+jq:['유비 삼형제: 유비가 건업을 빠져나오면 관우와 장비가 곧바로 등을 돌린다. 오의 가장 큰 약점이다.','주유와 손권: 주유의 공이 너무 커졌다. 장소를 비롯한 신하들이 견제를 권한다.','마초: 오와 뜻이 같은 것은 조조를 막는 동안뿐이다. 장안을 스스로 갖고 싶어 한다.','조조의 약점: 관중, 양양, 합비 가운데 한 곳만 뚫려도 허창이 위험하다.'],
+nt:{sunquan:'강릉의 주유군이 북벌의 주력, 건업은 합비를 노리는 본거지. 새로 얻은 익주와 붙잡아 둔 유비가 불안',mateng:'오의 동맹',hansui:'오의 동맹',cao:'중앙과 남부, 동부 세 방면을 동시에 막음',gongsungong:'자립',shixie:'오에 복종'},
+k:'cao:승상 sunquan:장군 mateng:장군 hansui:장군 gongsungong:태수 shixie:태수',vas:'sunquan>shixie:1',p:'sunquan-mateng:ally:36 sunquan-hansui:ally:36 mateng-hansui:ally:36',war:'cao-sunquan cao-mateng cao-hansui',
+rel:'cao-sunquan:4 cao-mateng:4 cao-hansui:10 sunquan-mateng:66 sunquan-hansui:66 mateng-hansui:66 cao-gongsungong:58 sunquan-gongsungong:46 sunquan-shixie:70 cao-shixie:46',
+tr:'강릉:2.2 강하:1.3 장안:1.6 성도:.8 한중:1.1 양양:1.8 수춘:1.5 낙양:1.3',lnd:'chengdu:50,44 zitong:52,44 jiangzhou:52,44 hanzhong:56,52 jianning:46,40 jiangling:68,58 changan:54,46 shouchun:66,56',loy:'유비:46 관우:38 장비:36 제갈량:44 조운:46 미축:46 손건:46 간옹:46 황충:58 위연:62 법정:66 장송:68 황권:48 엄안:56 오의:62 장로:58 손상향:78 유장:46 장소:84 양부:36 강서:38 조앙#176:38 왕이:30 유순:44 제갈균:50 황월영:50 관평:44',ev:'yubital@4 yuhogong@2 machojangan@8',
+f:[
+'sunquan|red|손권|건업 오 회계 여강 시상 건안 강릉 강하 장사 무릉 영릉 계양 성도 재동 강주 영안 건녕 한중|손권 장소 노숙#172@시상 고옹 제갈근 육손@오 정보@시상 주태#171@여강 장흠@여강 서성@여강 주유@강릉 방통@강릉 여몽@강릉 감녕@강하 황개@무릉 한당@강릉 능통@강릉 관우@장사 장비@영릉 황충@장사 위연@무릉 손유@성도 법정@성도 장송@성도 황권@재동 엄안@강주 오의@재동 장로@한중 유비 제갈량 조운 미축 손건 간옹 손상향 유장 보즐@계양 주연@강릉 반장@강하 여범 우번@회계 주환@여강',
+'mateng|teal|마초|장안 천수|마초 방덕 마대',
+'hansui|khaki|한수|안정 무위|한수 염행 양추#172 성의',
+'cao|blue|조조|업 허창 낙양 홍농 양양 신야 완 수춘 하비 소패 낭야 여남 남피 평원 북해 제남 계 북평 진양 상당 복양 진류|조조 순욱@허창 순유 가후 정욱 허저 하후연@홍농 장합@홍농 서황@낙양 조비 조인@양양 만총@신야 문빙@신야 장료@수춘 악진@수춘 이전@수춘 장패@낭야 하후돈@복양 조홍@진류 전예@계 우금#159@하비 종요@낙양 채모@양양 진군@허창 사마의 괴월',
+'gongsungong|moss|공손공|양평|공손공',
+'shixie|salmon|사섭|교지 남해 창오|사섭 사일@창오 사휘@남해']}
+];
+SCENARIOS.push(...SCEN2);
+SCEN2.forEach(s=>{REL_BASE[s.id]=s.base;if(s.it)ITEM1[s.id]=s.it});
+
+/* ───────── 갈라진 뒤의 생사 ─────────
+   VIOL: 역사에서 전사·처형·암살·자결로 죽은 사람. 이야기가 갈라지면 그 죽음도 정해진 일이 아니므로, 시작한 뒤에 일어날 이런 죽음은 천수로 바꾼다.
+   병으로 죽은 사람의 몰년은 그대로 둔다. 시나리오마다 따로 정한 몰년(lf와 FATE의 이름:몰년)이 먼저다. */
+const VIOL=`아회남 월길 원유 우독 우미 위자 염온 원희 원상 원담 왕위 왕윤 학맹 조성 고순 진궁 위월 성렴 왕광 왕자복 왕쌍 왕방 왕보 왕릉 조상 조희 조훈 하안 필궤 이승 환범 장집 하후현 이풍#204 관구검 문흠 제갈탄 제갈각 손침 비의 왕루 하의 곽원 곽사 악취 곽도 하후영 하후연 하후은 하후덕 하진 하묘 하씨 해니 화웅 관우 관해 한윤 한거자 한현 관평 한맹 관정 한섬 한덕 안량 위속 국의 문추 위풍 우보 교유 공도 교모 허공 허유 규람 기령 금환삼결 김의 김상 김선 형도영 엄강 엄백호 엄여 황완 경기 후음 후성 고간 황조 황역 공손월 공손연 공손찬 공손속 공손범 황충 고패 고번 경무 관순 공융 고람 오거 오부 오습 호진 올돌골 오란 뇌동 채화 채중 채훈 채모 채씨 최용 최염 채옹 착융 좌령 서영 창희 차주 사마가 주흔 주우 주앙 주창 습진 주포 주광 순우경 순욱#163 순정 초촉 장제#144 심영#160 진의록 심배 신평 수원진 저수 저곡 성의 추씨 추단 설란 이봉 설례 조안민 송헌 조앙#175 조앙#176 장홍 조표#151 조무 손하 손익 손견 손책 대원 태사자 타사대왕 장윤 장영 조예#162 장횡 장송 장임 초선 엄씨 여령기 장선#175 장달 범강 장초 장막 장비 장양 장의 장남#168 장남#187 조루 진횡 진응 진란 진취 진식 진무 정의 정원 전위 전해 전풍 토안 동승 동탁 동황 동백 동민 동습 답돈 동도나 등룡 배원소 마연 마완 마휴 마철 마속 마충#186 마등 마량 번조 번능 범방 반장 반봉 방열 무안국 비요 미방 부사인 풍습 부융 변희 방덕 방통 봉기 포신 포도 포륭 포훈 목순 목록대왕 맹달 유섭 양회 옹개 양의 양앙 양추#159 양수 양송 양임 양정 양백 양봉#153 뇌서#165 이이 이각 이악 이감 이유 이숙 이풍#158 이몽 유괴 유우 위유 유훈 유벽 유봉 유종 여위황 양흥 양강 능조 여공 여광 여상 여포 냉포 누규 누반 위강 양씨 미씨 견씨 한복 황숭 부첨 제갈첨 제갈상 강유 종회 등애 왕경 정기 등방 서곤 후씨`;
+/* + 살아남는다(이름 또는 이름:몰년) · - 죽는다 · > 다른 세력에 있다(세력@도시) · ~ 재야로 흩어진다. *로 시작하는 이름은 명부에 없는 사람이라 글로만 보인다 */
+const FATE={
+if1:`
++||공손찬 공손속 공손범 관정 전해|역경에서 포위되어 스스로 불을 지를 일이 없다
++||엄강 추단 공손월 문칙 선경 후씨|계교와 그 뒤의 패전에서 죽었을 사람들이 산다
++||안량 문추 순우경 한맹 수원진 여위황 조예#162 한거자|조조와 관도에서 맞붙지 않는다
++||원담 원상 원희 고간 심배 봉기 곽도 전풍 저수|하북의 골육상쟁이 일어나지 않는다
+-||국의|계교에서 백마의종에 짓밟혀 죽었다
+>|gongsun@업|장합 고람@상당 한맹@북해 순심@남피 최염@평원 초촉@남피 장남#168@남피 견초@업 윤해@업 한범@업 심영#160@업 고번@평원 장의거@남피|한복과 원소를 섬기던 기주 사람들이 새 주인을 맞는다
+>|gongsun@계|조운@계 한형@계 염유@북평 관통#161@북해 장연@상당|공손찬이 이겨 곁을 떠나지 않거나 새로 들어온다
+>|yuan@완|왕수 유화 신평 신비 진림 고유 곽원 저곡 응소|원소를 따라 남쪽 완으로 왔다
+~||견씨@업 이부@남피|하북에 남아 벼슬하지 않는다`,
+if2:`
++||여포 진궁 고순 장막 장초 위속 후성 송헌 조성 성렴 허사 왕해|하비가 떨어질 일이 없다
++||이봉 설란|거야에서 조조에게 베일 일이 없다
++||장홍|장초가 포위되지 않아 원소와 등지지 않는다
++||전위 조앙#175 조안민|조조가 완성으로 가지 않는다
+-||희지재|연주를 잃고 달아나는 길에 병으로 죽는다
+~||조조@여남|복양에서 진 뒤 행방을 모른다
+~||만총@허창 모개@진류 여건#173@진류 이전@제남 이통@여남 곽가@허창|조조를 잃은 연주와 예주의 인재가 흩어진다`,
+if3:`
++||손책|한당이 자객을 막았다
++||저수 전풍 순우경 고람 한맹 수원진 여위황 조예#162 한거자|관도의 승패가 아직 정해지지 않았다
++||손익 손하 규람 대원|손책이 살아 있어 단양에서 변란이 일어나지 않는다
++||유벽 공도|여남에서 유비와 함께 버틴다
+-||허공|손책에게 처형되었고, 그 식객들이 복수를 노렸다
+-||안량 문추 동승 왕자복 위속 송헌 변희 배원소|이해 봄과 여름에 이미 죽었다
+>|cao@허창|장굉|사신으로 갔다가 조조에게 붙들렸다`,
+if4:`
++||여포 고순 위월|유비가 입을 열지 않아 조조가 살려 둔다
++||엄씨 초선 여령기|여포가 살아 있어 볼모로 목숨을 이었다
++||후성|여포를 넘긴 공으로 조조를 섬긴다
++||진의록|길에서 장비와 마주칠 일이 아직 없다
++||동승 왕자복|의대조는 아직 새어 나가지 않았다
++||안량 문추 저수 전풍 순우경 고람 한맹|관도의 싸움이 아직 없다
+-||진궁|함께 살자는 말을 뿌리치고 스스로 형장으로 걸어 나갔다
+-||조성|하비에서 싸우다 죽었다
+>|cao@허창|엄씨 초선 여령기|여포의 처자가 허도에 볼모로 잡혀 있다
+>|cao@허창|위속 송헌 후성 진의록@여남|하비의 옛 무장들이 조조 밑으로 들어갔다`,
+if5:`
++||저수 전풍 순우경 고람 곽원 한맹 수원진 여위황 조예#162 한거자|관도에서 원소가 이겨 오소가 불타지 않았다
++||원담 원상 원희 고간 심배 봉기 곽도 신평|업이 조조에게 떨어질 일이 없다
++||유벽 공도|조조가 여남을 치러 올 힘이 없다
+-||원소|이기고도 후계를 정하지 못한 채 병으로 죽었다
+-||안량 문추|관도 앞의 싸움에서 이미 죽었다
+>|yuanshang@업|순우경 한맹 수원진 여위황 조예#162 한거자|관도에서 살아남아 원상을 받든다
+>|yuanshang@업|공융 양표|천자를 따라 허도에서 업으로 옮겨 왔다
+>|yuantan@복양|설제 여건#173@제남|조조가 떠난 연주에서 새 주인을 맞는다
+>|yuanxi@계|전예 전주@북평|유주에 남아 원희를 섬긴다
+>|liubei@낭야|손관 오돈 윤례 창희|장패를 따라 유비에게 왔다
+>|liubei@하비|진규 진교 서선 유벽@여남 공도@여남|서주와 여남이 유비에게 돌아갔다
+~||저수@업 전풍@업|형제의 다툼에 끼지 않고 물러나 있다
+~||유복@수춘 창자@수춘 유엽@수춘 장수@완|조조가 관중으로 물러나며 회남과 완이 비었다`,
+if6:`
++||조앙#175 전위|완성에서 전위가 길을 열었다
++||양수 정의|태자가 일찍 정해져 조식을 둘러싼 다툼이 없다
++||하후돈|낙양에서 위왕의 인수를 지킨다
++||장비 유봉 마량 풍습 장남#187 부융 정기 습진 등방 사마가|이릉으로 가는 길이 아직 정해지지 않았다
+-||조조|낙양에서 병으로 죽었다
+-||관우 관평 조루 왕보 주창|형주에서 이미 죽었다
+-||조안민|완성에서 조앙에게 길을 내주고 죽었다
+>|caoang@장안|조창 조홍 두습 장합@천수 곽회@천수|관중의 군사가 태자를 받든다
+>|caopi@업|조식 양수 정의|조비의 눈 아래 업에 묶여 있다`,
+if7:`
++||관우 관평 조루 왕보 주창|맥성으로 쫓길 일이 없다
++||유봉|관우를 돕지 않은 죄를 물을 일이 없다
++||장비 범강 장달|복수전을 서두르다 부하에게 죽을 일이 없다
++||유비 황충 마량 풍습 장남#187 부융 정기 습진 등방 사마가|이릉에서 크게 지는 일이 없다
++||여몽|형주를 얻지 못한 채 병석에 누웠다
++||반장 감녕 미방 부사인|이릉의 싸움이 없다
++||하후돈|낙양에서 관우를 막고 있다
+-||방덕|번성의 물난리 속에서 끝까지 버티다 죽었다
+-||하후연 양수 위풍|한중과 업에서 이미 죽었다
+>|liubei@강릉|미방 부사인|문을 열지 않아 아직 유비의 사람이다`,
+if8:`
++||하진 하묘 하씨|하진이 궁에 홀로 들어가지 않았다
++||정원|여포가 아직 등을 돌리지 않았다
++||왕윤 황완 채옹 오부|동탁이 낙양을 차지하지 못했다
++||교모 유대 왕광 한복 포신 포도 조무 방열 목순 반봉 유섭 무안국|동탁을 치는 연합군이 일어나지 않는다
++||손견|현산으로 갈 일이 없다
++||유우 위유|공손찬과의 싸움이 아직 정해지지 않았다
++||동탁 이유 화웅 서영 이숙 우보 번조 동민 동황 동백|낙양에 들지 못해 여포의 창끝에서도 비켜섰다
+-||*장양·조충_등_십상시|그날 밤 원소와 원술에게 모두 죽었다
+>|han@낙양|정태 왕광 오광 왕자복 사손서 마일제 황완 오부 순상 최용|동탁 밑에서 벼슬할 뻔한 조정 신하들이 하진 곁에 남는다
+>|han@낙양|학맹 위월 조성 엄씨|정원의 군사가 동탁에게 넘어가지 않았다
+~||채옹@오|동탁이 불러내지 않아 오에서 숨어 지낸다`,
+if9:`
++||손견 조무|화웅을 꺾고도 무사하다
++||위자 포도 포신|조조가 홀로 서영에게 덤비지 않았다
++||반봉 유섭 방열 목순 무안국|사수관 앞에서 한 사람씩 내보내는 싸움이 없었다
++||교모 왕광|유대와의 다툼이 아직 칼부림에 이르지 않았다
++||한복 경무 관순|원소가 낙양에 매여 기주를 빼앗지 않았다
+-||화웅|양인에서 손견에게 베였다
+-||오부|동탁을 찌르려다 붙잡혀 죽었다
+-||순상|장안으로 끌려간 뒤 병으로 죽었다
+-||*원외_등_낙양의_원씨_일족|원소가 맹주가 되자 동탁에게 몰살당했다
+>|yuan@낙양|주준|낙양을 지키다가 성문을 열어 연합군을 맞았다
+>|dong@장안|왕윤 양표 채옹 순유 종요 사손서 황보숭|천자와 함께 장안으로 끌려갔다
+>|qiaomao@복양|방열|왕광의 하내 군사와 함께 교모에게 붙었다
+>|zhangyang@상당|목순|장양 곁에 남았다
+>|yuanshu@완|유섭|원술 곁에 남았다
+~||채염@장안|아버지 채옹을 따라 장안으로 갔다`,
+if10:`
++||유우 위유|공손찬에게 사로잡힐 일이 아직 없다
++||한복 경무 관순 국의|원소에게 기주를 넘기지 않았다
++||공손월|양성에서 화살을 맞지 않았다
++||손견|아직 현산으로 가지 않았다
+-||화웅 호진 조무|양인과 그 앞의 싸움에서 죽었다
+>|liuyu@계|유화 전주 염유 한형|유우가 즉위하자 새 조정에 섰다
+>|hanfu@업|신평 신비 심영#160 고번 윤해 음기 한거자 장의 조예#162 순심|한복이 업을 지켜 원소에게 넘어가지 않았다
+>|gongsun@평원|왕문|공손찬을 배반할 싸움이 아직 없다
+>|zhangmiao@진류|장홍|장초와 함께 장막 곁에 있다
+>|sunjian@낙양|주준|동탁이 버리고 간 낙양에서 손견을 맞았다
+>|dong@장안|왕윤 양표 채옹 순유 종요 사손서 황완 마일제 정태 왕자복|헌제를 모시고 장안에 있다`,
+if11:`
++||손견|매복이 들통나 현산을 무사히 지났다
++||한복|아직 스스로 목숨을 끊지 않았다
++||국의|계교의 싸움을 앞두고 있다
+-||여공|현산에 매복했다가 정보에게 베였다
+-||경무 관순|원소가 업에 들어올 때 막아서다 죽었다
+-||공손월|원술을 돕다 원소군의 화살에 죽었다
+>|sunjian@양양|채모 괴월 채중 채화|양양의 문을 열고 손견을 맞았다
+>|sunjian@양양|주유|손책을 찾아 양양으로 왔다
+>|liubiao@강릉|괴량 유기#174 채씨 채훈 장윤 송충 유선#160 유반@무릉|유표를 따라 강릉으로 물러났다
+~||한복@진류|기주를 내주고 장막에게 몸을 맡겼다
+~||환계@장사|손견이 살아 있어 시신을 청하러 갈 일이 없다`,
+if12:`
++||유언:199 *유범 *유탄|두 아들이 장안에서 죽지 않아 유언도 앓아눕지 않는다
++||진궁 장막 장초|연주에서 여포를 부를지는 아직 정해지지 않았다
++||전위 조앙#175 조안민|완성의 밤이 정해지지 않았다
++||이각 곽사 장제#144 양정|장안을 빼앗기고도 홍농에서 버틴다
+-||번조|장평관 싸움에서 죽었다
+>|mateng@장안|황보숭 주준 양표 종요 사손서 동승 왕자복 양수|천자와 함께 장안에 남아 마등을 맞는다
+>|lijue@홍농|양정 오습 좌령 단외|이각과 함께 동쪽으로 달아났다`,
+if13:`
++||여포 진궁 고순 장막 장초 위속 후성 송헌 조성 성렴 위월 학맹|연주를 지켜 하비까지 쫓겨 갈 일이 없다
++||이봉 설란|거야에서 조조에게 베일 일이 없다
++||장홍|장초가 포위되지 않아 원소와 등지지 않는다
++||전위 조앙#175 조안민|조조가 완성으로 갈 일이 없다
+-||도겸|서주를 유비에게 맡기고 병으로 죽었다
+-||유언|두 아들을 잃고 병으로 죽었다
+>|yuan@업|변씨|조조의 가족이 업에 볼모로 있다
+>|lubu@복양|설제|동아의 문이 열려 여포를 맞았다
+~||만총@복양 모개@진류 여건#173@제남|연주를 잃자 고향에 남았다`,
+if14:`
++||조표#151|술자리의 다툼이 칼부림이 되지 않았다
++||여포 진궁 고순 위속 송헌 후성 조성 위월 학맹 초선 여령기 엄씨|하비가 없으니 하비에서 죽을 일도 없다
++||전위 조앙#175 조안민|완성의 밤이 정해지지 않았다
++||장제#144|아직 양성으로 식량을 구하러 가지 않았다
++||주흔 주우 주앙|회계가 아직 버티고 있다
+-||엄여|손책과 화친하러 갔다가 자리에서 죽었다
+>|liubei@하비|진군 진규 감씨 미씨|하비가 떨어지지 않아 유비 곁에 남는다
+>|yangfeng@낙양|양표 종요 동소 왕자복 이악|천자를 따라 낙양까지 왔다
+~||엄백호@오|손책에게 지고 숨어 지낸다`,
+if15:`
++||동승 왕자복|조조의 허도가 아니라 원소의 업에 있다
++||공융 최염 허유|조조의 손에 죽을 일이 없다
++||순욱#163|조조가 천자를 끼지 못해 위공의 일로 갈라설 일이 없다
++||안량 문추 저수 전풍 순우경|관도의 싸움이 정해지지 않았다
++||전위 조앙#175 조안민|완성의 밤이 정해지지 않았다
+-||장제#144|양성을 치다 화살에 맞아 죽었다
+-||엄백호 엄여 주흔 주우 주앙|손책이 오와 회계를 차지할 때 죽었다
+>|yuan@업|동승 양표 종요 왕자복 공융|천자를 따라 업의 조정에 섰다
+~||양봉#153@낙양 한섬@낙양 서황@낙양|천자를 놓친 호위군이 흩어졌다`,
+if16:`
++||조앙#175|조조가 말을 사양하고 먼저 떠나보냈다
++||여포 진궁 고순 위속 송헌 조성 위월 학맹 초선 엄씨 여령기|조조가 없어 하비를 물로 둘러싸는 일이 없다
++||동승 왕자복|조조가 없어 의대조도 없다
++||공융 최염 양수 허유 순욱#163|조조의 미움을 사서 죽을 일이 없다
++||안량 문추 저수 전풍 순우경 한맹|관도의 싸움이 정해지지 않았다
+-||조조|완성에서 화살을 맞고 쓰러졌다
+-||전위|영문을 막고 서서 끝까지 싸우다 죽었다
+-||조안민|조조를 지키다 함께 죽었다
+>|yuanshu@수춘|양봉#153 한섬|허도에서 쫓겨나 원술에게 몸을 맡겼다`,
+if17:`
++||손책|강동의 왕으로 남아 허공의 식객과 마주칠 일이 없다
++||원술:206|강동이 등을 돌리지 않아 하루아침에 무너지지 않는다
++||기령 양홍#152:204 염상:207 원윤:206|원술의 나라가 이어진다
++||여포 진궁 고순 위속 송헌 조성 위월 학맹|원술과 손잡으면 하비가 외롭지 않다
+-||조앙#175 전위 조안민|석 달 전 완성에서 조조를 살리고 죽었다
+>|sunce@건업|정보@오 황개@회계 한당@오 오경 손분#163 손보 주치@오|원술이 손견의 옛 부하를 모두 돌려주었다
+>|sunce@건업|노숙|주유를 따라 강을 건넜다
+>|yuanshu@수춘|양봉#153 한섬|허도에서 쫓겨나 원술에게 몸을 맡겼다`,
+if18:`
++||동승 왕자복|거사가 새어 나가지 않았다
++||공융 최염 양수 허유 순욱#163|조조의 손에 죽을 일이 없다
++||안량 문추 저수 전풍 순우경 한맹 위속 송헌 변희|백마와 관도의 싸움이 역사와 달라진다
++||원담 원상 원희 고간 심배 봉기 곽도 신평|업이 조조에게 떨어질 일이 없다
++||창희 유벽 공도|조조의 토벌을 겪지 않는다
+-||조조|대궐에서 동승의 칼에 죽었다
+-||왕필|조조를 따라 들어갔다가 대궐 문에서 죽었다
+>|dongcheng@허창|공융 양표 양수|한나라의 신하로 조정에 남았다
+>|cao@복양|조비 변씨 순욱#163|허창을 빠져나와 하후돈에게 갔다
+>|liubei@하비|진규|유비가 되찾은 하비에 남았다
+>|liuye@수춘|진등 유복 창자 진교 서선|주인을 잃은 회남에서 유엽을 받든다
+>|zhongyao@장안|장기 두기 단외@홍농|종요와 함께 관중을 지킨다`,
+if19:`
++||원희 원상 누반|공손강이 목을 베지 않고 기다린다
++||공융|조조가 허창에 없어 처형을 피했다
++||유종 채씨 채모 장윤 채중 채화 황조 왕위|조조가 형주로 내려오지 못했다
++||한현 김선 형도영 진응 포륭|형주 남부가 유표 밑에서 평온하다
+-||답돈|백랑산에서 장료에게 베였다
+-||곽가|돌아오는 길에 병으로 죽었다
+-||장수|원정길에서 병으로 죽었다
+-||왕필|허창을 지키다 유비의 기습에 죽었다
+>|liubei@허창|공융 양표 경기 서구|천자와 함께 허창에 남아 유비를 맞았다
+>|gongsunkang@양평|원희 원상 누반|요동으로 달아나 공손강에게 몸을 맡겼다
+~||제갈량@양양 방통@양양 황월영@양양 제갈균@양양|유비가 전쟁으로 바빠 아직 찾아오지 못했다`,
+if20:`
++||채모 장윤 채중 채화 마연 장의 초촉 장남#168|적벽에서 배가 불타지 않는다
++||유종 채씨|양양을 바치고 살아남았다
++||한현 김선 형도영 진응 포륭|유비가 아직 형주 남부로 내려오지 않았다
++||태사자|합비로 갈 일이 아직 없다
+-||유표#142|조조가 내려오기 전에 병으로 죽었다
+-||황조 등룡 진취|봄에 손권에게 강하를 잃고 죽었다
+-||하후은 미씨|장판에서 죽었다
+-||공융|남쪽으로 떠나기 전에 조조에게 처형되었다
+>|zhouyu@시상|노숙 정보 황개 여몽 감녕 주태#171 능통 서성 정봉#190 장흠@건안 태사자 태사향 정자 소비|싸우자는 주유를 따라 손권을 떠났다
+>|sunquan@건업|소교 손분#163 여범 주치@오 주연 진무 손소#188|손권 곁에 남았다. 주유의 아내도 건업에 있다
+>|cao@양양|유종 채씨 채훈 한숭 등의 괴월 송충@신야|형주를 바치고 조조를 섬긴다
+>|cao@허창|서서|어머니가 붙잡혀 유비를 떠났다
+>|cao@강릉|유파|유비를 피해 조조에게 갔다
+~||왕위@양양|끝까지 싸우자고 했다가 물러났다`,
+if21:`
++||채모 장윤|주유의 반간계가 통하지 않았다
++||마연 장의 초촉 장남#168|강 위에서 불타 죽을 일이 없었다
++||유종|조조를 섬기며 살아남았다
++||진응 포륭|순순히 문을 열어 유비를 맞았다
++||태사자 손분#163 동습|합비와 유수의 싸움이 정해지지 않았다
+-||채화 채중|거짓 항복이 들통나 출전하는 날 제물이 되었다
+-||한현 김선 형도영|형주 남부에서 유비를 막다 죽었다
+>|cao@시상|마연 장의 초촉@강릉 장남#168@강릉|살아남아 강남 원정군에 있다
+>|liubei@장사|황충 위연 마량 마속 이적|유비가 처음 얻은 제 땅에서 섬긴다
+>|liubei@영릉|유도 유현 유파 장완|영릉이 유비에게 돌아갔다
+>|liubei@계양|조범 진응 포륭 번씨|계양이 유비에게 돌아갔다
+~||방통@양양|주유가 쫓겨 가 벼슬할 곳을 잃었다`,
+if22:`
++||주유:225|병을 이기고 익주로 떠났다
++||이감 장횡 정은 마완 양흥 성의|동관에서 마초와 한수가 갈라서지 않았다
++||장송|편지가 들키기 전에 성도가 열렸다
++||방통|낙성의 화살을 맞을 일이 없다
++||순욱#163|조조가 세 방면에 묶여 위공에 오를 겨를이 없다
++||관우 장비 관평 황충|유비의 싸움이 아니라 주유의 싸움터에 있다
+-||마등 마휴 마철|마초가 관중을 차지하자 업에서 처형되었다
+-||위강 염온|천수가 마초에게 떨어질 때 죽었다
+-||장임 냉포 양회 고패|주유의 군사를 막다 죽었다
+-||왕루|성문에 거꾸로 매달려 간하다 죽었다
+>|sunquan@건업|유비 제갈량 조운 미축 손건 간옹 손상향 진도 진진 제갈균 황월영|유비와 함께 건업에 묶여 있다
+>|sunquan@건업|유장 유순|성도를 내주고 건업으로 옮겨졌다
+>|sunquan@장사|관우 관평 주창 요화 조루 황충@장사 위연@무릉 장비@영릉 장포#198@영릉|주유의 지휘를 받는다
+>|sunquan@강릉|마량 마속 반준 상랑 이적 풍습@무릉 장남#187@무릉 부융@무릉 습진@영릉 유현@영릉 뇌서#172@무릉 곽준@강릉|유비를 따르던 형주 사람들이 오의 밑으로 들어갔다
+>|sunquan@성도|법정 장송 허정#152 동화 장예 유파 비관@강주 이엄@강주 엄안@강주 오반@영안 황권@재동 오의@재동 탁응@재동 뇌동@재동 오란@재동 맹달@한중 이회@건녕 옹개@건녕 고정@건녕|성도가 열리며 오를 섬기게 되었다
+>|sunquan@한중|장로 염포 장위 양임 양송 양앙|장로가 항복해 오를 섬긴다
+>|mateng@천수|양부 강서 조앙#176 왕이|천수에서 어쩔 수 없이 마초를 따른다
+>|hansui@안정|장횡 정은 마완 양흥 이감 후선|관중의 군벌이 한수 곁에 남았다
+~||왕련@재동 왕보@성도 유괴@재동 진밀@성도 두경@성도 요립@장사 장완@영릉 하종@성도|새 주인을 섬기지 않고 물러났다`};
+/* 줄거리와는 상관없지만 연표만으로는 어긋나는 자리. 세력@도시:이름,이름 (rn은 재야) · dd는 시작하기 전에 이미 죽은 사람 */
+const IFX={
+if8:{x:'han@낙양:후성,송헌',dd:''},
+if9:{x:'',dd:''},
+if10:{x:'dong@장안:학맹,위월,조성,성렴,엄씨,추씨,동황,동백,동민,동승,이숙,장수',dd:'화웅 호진 조무 반봉 유섭 방열 목순 무안국 포도 위자 왕광 교모 서영 오부 순상'},
+if11:{x:'dong@장안:왕윤,양표,채옹,순유,종요,사손서,황완,마일제,정태,왕자복,주준,학맹,위월,조성,성렴,엄씨,동황,동백,동민,동승,이숙',dd:''},
+if12:{x:'yuanshu@수춘:주치,오경,오국태,서곤,손분#163,손하,손정,손보,송겸 mateng@장안:종요',dd:''},
+if13:{x:'liubei@하비:감씨,진군,미씨 lijue@장안:양수',dd:'마일제 정태 희지재 우미 공주'},
+if14:{x:'sunce@오:손권',dd:'허공'},
+if15:{x:'sunce@오:손권 yuan@업:순우경',dd:'장홍 허공 조표#151 이악'},
+if16:{x:'cao@낙양:종요,장기 sunce@오:손권',dd:''},
+if17:{x:'cao@낙양:종요,장기 sunce@오:손권',dd:''},
+if18:{x:'sunce@시상:화흠',dd:'허공 장선#175'},
+if19:{x:'cao@진류:조휴,조진 cao@업:화흠,조식,조창,조충 cao@진양:학소,곽회 cao@계:손례 liubei@신야:요화 sunquan@시상:정봉#190',dd:'장선#175'},
+if20:{x:'cao@업:조진,화흠 cao@진양:학소,곽회 cao@계:손례 cao@업:조창,조식,조헌,조표#195 sunquan@회계:우번',dd:'황역'},
+if21:{x:'cao@업:조진,화흠 cao@진양:학소,곽회 cao@계:손례 cao@업:조창,조식,조헌,조표#195 cao@양양:한숭 sunquan@회계:우번 sunquan@건업:주연,손소#188 sunquan@여강:진무,정봉#190',dd:''},
+if22:{x:'cao@업:조진,화흠 cao@진양:학소,곽회 cao@계:손례 cao@업:유엽 sunquan@건업:손소#188,유봉,미방 sunquan@여강:진무,정봉#190',dd:''}};
+const FTAB={};
+/* 시나리오의 운명 줄 → [{k,to:[세력,도시],who:[{n,i,d,c,x}],why}] */
+function fateOf(sc){if(!sc||!sc.iff)return[];if(FTAB[sc.id])return FTAB[sc.id];return FTAB[sc.id]=(FATE[sc.id]||'').trim().split('\n').filter(Boolean).map(l=>{const[k,to,ws,why]=l.split('|');const[f,c]=to.split('@');return{k,f:f||null,c:c||null,why,who:ws.split(' ').map(t=>{if(t[0]==='*')return{n:t.slice(1).replace(/_/g,' '),i:-1,x:1};const[a,at]=t.split('@'),[n,d]=a.split(':');return{n:n.split('#')[0],i:fRes(n,sc.y),d:d?+d:null,c:at||c||null}})}})}
+/* 몰년 때문에 이름이 엇갈리지 않게, 생년이 없으면 시작 무렵 살아 있었을 사람을 고른다 */
+function fRes(n,y){if(n.includes('#')){const[a,b]=n.split('#');const r=BASE_ROS.find(x=>x.n===a&&x.b===+b);return r?r.i:-1}const c=BASE_ROS.filter(r=>r.n===n);if(!c.length)return-1;if(c.length===1)return c[0].i;const z=BIRTH[n]&&c.find(r=>r.b===BIRTH[n]);if(z)return z.i;const p=c.filter(r=>r.b<=y-12&&r.d>=y-30);return(p.length?p:c).reduce((b,r)=>r.s0.reduce((x,v)=>x+v)>b.s0.reduce((x,v)=>x+v)?r:b).i}
+let VIOLI=null;
+const violSet=()=>VIOLI||(VIOLI=new Set(VIOL.split(' ').map(n=>fRes(n,190)).filter(i=>i>=0)));
+/* 천수: 예순둘에서 일흔여섯 사이. 역사보다 적어도 다섯 해는 더 산다 */
+const natD=i=>{const r=BASE_ROS[i],h=h01(i,77);return Math.max(r.b+62+Math.floor(h*15),r.d+5+Math.floor(h*4))};
+function fateDead(sc){const s=new Set();if(!sc.iff)return s;fateOf(sc).forEach(g=>{if(g.k==='-')g.who.forEach(w=>{if(w.i>=0)s.add(w.i)})});((IFX[sc.id]||{}).dd||'').split(' ').filter(Boolean).forEach(n=>{const i=fRes(n,sc.y);if(i>=0)s.add(i)});return s}
+/* 이 시나리오에서 바뀌는 몰년 {번호:해} */
+function fateLife(sc){const o={};if(!sc.iff)return o;const dead=fateDead(sc);(DEAD0[sc.id]||'').split(' ').filter(Boolean).forEach(n=>dead.add(fRes(n,sc.y)));
+ violSet().forEach(i=>{if(BASE_ROS[i].d>=sc.y&&!dead.has(i))o[i]=natD(i)});
+ fateOf(sc).forEach(g=>{if(g.k==='+')g.who.forEach(w=>{if(w.i>=0)o[w.i]=w.d||natD(w.i)})});return o}
+/* 다른 세력에 있게 된 사람과 흩어진 사람. 배치표에 이미 있으면 그대로 둔다 */
+function fateMove(sc,taken,pin){if(!sc.iff)return;const mv=S.fmv=[];
+ const put=(i,f,c)=>{const o=S.offs[i];if(i<0||taken.has(i)||!o||o.st==='dead'||ROS[i].a>sc.y+1||!S.facs[f])return false;const cc=c&&CNAME[c]&&S.cities[CNAME[c]]&&S.cities[CNAME[c]].o===f?CNAME[c]:S.facs[f].cap;taken.add(i);pin.add(i);Object.assign(o,{f,c:cc,st:'free',loy:rint(70,86)});return true};
+ fateOf(sc).forEach(g=>{if(g.k==='>')g.who.forEach(w=>{if(put(w.i,g.f,w.c))mv.push(w.i)});
+  else if(g.k==='~')g.who.forEach(w=>{const o=S.offs[w.i];if(w.i<0||taken.has(w.i)||o.st==='dead'||ROS[w.i].a>sc.y+1)return;taken.add(w.i);Object.assign(o,{st:'ronin',f:null,c:w.c&&CNAME[w.c]?CNAME[w.c]:ROS[w.i].home,found:false})})});
+ ((IFX[sc.id]||{}).x||'').split(' ').filter(Boolean).forEach(t=>{const[to,ns]=t.split(':'),[f,c]=to.split('@');ns.split(',').forEach(n=>put(fRes(n,sc.y),f,c))})}
+/* ───────── 한 줄 소개와 갈라진 곳 ───────── */
+const SC_IF={if1:'공손찬이 계교에서 원소를 이겼다면',if2:'여포가 복양에서 조조를 무너뜨렸다면',if3:'손책이 자객의 손에 죽지 않았다면',if4:'유비가 백문루에서 입을 다물었다면',if5:'원소가 관도에서 이겼다면',if6:'조앙이 완성에서 살아 돌아왔다면',if7:'관우가 강릉을 지켜냈다면',if8:'하진이 환관을 먼저 쳐서 살았다면',if9:'반동탁 연합이 흩어지지 않았다면',if10:'유우가 황제 추대를 받아들였다면',if11:'손견이 현산에서 죽지 않았다면',if12:'마등과 한수가 장안을 빼앗았다면',if13:'조조가 연주를 통째로 잃었다면',if14:'장비가 하비를 지켜냈다면',if15:'원소가 천자를 모셨다면',if16:'조조가 완성에서 죽었다면',if17:'손책이 원술과 갈라서지 않았다면',if18:'동승의 거사가 성공했다면',if19:'유표가 빈 허도를 쳤다면',if20:'손권이 장소의 말대로 항복했다면',if21:'적벽에서 화공이 실패했다면',if22:'주유의 계획이 이루어졌다면'};
+SCENARIOS.find(s=>s.id==='if2').heir='cao:조앙';
+Object.entries({if1:['계교에서 국의의 쇠뇌에 백마의종이 무너진다. 공손찬은 역경에 갇혀 199년에 죽는다.','백마의종이 쇠뇌 진을 짓밟고 기주까지 밀고 내려간다.'],
+if2:['조조가 세 성을 지켜 연주를 되찾고, 여포는 서주로 쫓겨난다.','복양에서 조조군이 완전히 무너지고, 연주는 여포의 것이 된다.'],
+if3:['사냥을 나간 손책이 허공의 식객에게 화살을 맞고 스물여섯에 죽는다.','한당이 자객을 막아 손책이 살아남는다.'],
+if4:['유비가 정원과 동탁의 일을 꺼내자, 조조는 여포를 목매달아 죽인다.','유비가 입을 다물고, 조조는 여포를 살려 장수로 거둔다.'],
+if5:['오소의 군량이 불타 원소가 크게 지고, 조조가 하북을 차지한다.','원소가 허유의 말대로 허도를 기습해 관도에서 이긴다.'],
+if6:['장수의 기습 때 조앙과 전위가 조조를 살리고 죽는다.','전위가 길을 열어 조앙이 살아 나온다.'],
+if7:['여몽이 강릉을 빼앗고, 관우는 맥성에서 붙잡혀 죽는다.','왕보의 말대로 조루가 강릉을 맡고, 여몽의 기습은 봉화대에서 막힌다.']}).forEach(([k,v])=>{const s=SCENARIOS.find(x=>x.id===k);s.hs=v[0];s.iv=v[1]});
+
+/* ───────── 추가본의 정세에서 나온 사건 ─────────
+   엔진의 SCEN_EV에 합쳐진다. 사람은 순간이동하지 않고 길을 걸어 새 주인에게 간다 */
+const evO=(n,f)=>{const i=offN(n);if(i<0)return-1;const o=S.offs[i];return o.st==='free'&&o.f===f&&!o.u&&!o.mis?i:-1};
+const evIn=(n,f)=>{const i=offN(n);return i>=0&&S.offs[i].f===f&&S.offs[i].st==='free'};
+const evGo=(n,f,loy=78)=>{const i=offN(n);if(i<0||!AF(f))return false;const o=S.offs[i];if(o.u||o.mis||!['free','ronin'].includes(o.st)||o.f===f||(o.f&&S.facs[o.f].ruler===i))return false;const h=G.SI[o.c].h;clearJobs(i);Object.assign(o,{f,loy,ttl:null,found:true});walkHome(i,h);return true};
+const evMor=(f,v)=>{if(AF(f))facCities(f).forEach(c=>{const C=S.cities[c];C.mor=clamp(C.mor+v,20,100)})};
+const evOrd=(c,f,v)=>{const C=S.cities[c];if(C&&(!f||C.o===f))C.ord=clamp(C.ord+v,15,100)};
+const evF=(f,k,v)=>{const F=S.facs[f];if(!F||!F.alive)return;if(k==='gold'||k==='food')F[k]=Math.max(0,Math.round(F[k]+v));else F[k]=clamp((F[k]||0)+v,0,100)};
+const evLoy=(ns,v)=>ns.split(' ').forEach(n=>addLoy(n,v));
+const evWar=(a,b)=>{if(!AF(a)||!AF(b))return;const p=S.facs[a].pact[b];if(p&&p.t==='vas')breakPact(a,b);else if(p)unpact(a,b,-20);else relBoth(a,b,-15);if(!warOf(a,b))startWar(a,b,null)};
+/* 사건으로 일어서는 세력: 흔한 반란 알림 대신 사건 글이 뜬다. 어울리는 색이 비어 있으면 그 색을 쓴다 */
+const evRise=(i,cid,from,col)=>{const n=S.props.length;rebel(i,cid,from);S.props.splice(n);const F=S.facs[S.offs[i].f];if(F&&F.id!==from&&col&&!Object.values(S.facs).some(g=>g!==F&&g.alive&&g.col===PALETTE[col])){F.col=PALETTE[col];OWND.push(-1)}};
+/* 도시와 그 땅을 넘긴다 */
+const evCity=(cid,from,to)=>{const C=S.cities[cid];if(!C||C.o!==from||!AF(to))return;cityOffs(cid,from).forEach(i=>clearJobs(i));C.o=to;C.gv=null;const a=FI(from)+1,b=FI(to)+1,k=G.SI[cid].i;G.dists.forEach((d,j)=>{if(d.c===k&&S.dist[j].o===from)setDistOwner(j,to)});G.regHex[k].forEach(h=>{if(S.own[h]===a)setOwn(h,b)});cityOffs(cid,from).forEach(i=>{const o=S.offs[i];if(bonded(i,to)||o.loy<50)Object.assign(o,{f:to,loy:88,ttl:null});else walkHome(i,G.SI[cid].h)})};
+const SCEN_EV2={
+ jeokto:{t:'적토마를 보내다',fac:'dong',need:()=>evO('여포','han')>=0&&evIn('정원','han')&&AF('dong'),
+  d:'이숙이 나선다. "여포는 저와 같은 고을 사람입니다. 용맹하지만 이익 앞에 의리를 잊습니다. 적토마와 황금을 주십시오. 말솜씨로 데려오겠습니다."',
+  o:['적토마와 금을 보낸다 (금 800 / 여포가 정원을 베고 넘어올 수 있다)','하진을 자극하지 않는다 (하진 우호↑)'],ai:()=>rnd()<.85?0:1,
+  run(k){if(k===1){relBoth('dong','han',12);return'동탁은 이숙의 말을 듣지 않았다.'}evF('dong','gold',-800);const i=offN('여포'),l=S.offs[i].loy;if(rnd()*100<clamp(112-l,15,85)){const j=offN('정원');if(j>=0&&S.offs[j].f==='han')die(j);const g=['여포','위속','송헌','후성'].filter(n=>evIn(n,'han')&&evGo(n,'dong',74));evOrd('luoyang','han',-14);evF('han','auth',-6);return`여포가 정원의 목을 들고 동탁에게로 떠났다.${g.length>1?' '+g.slice(1).join('·')+'도 뒤를 따랐다.':''}`}
+   addLoy('여포',12);relBoth('dong','han',-8);return'여포가 말을 돌려보냈다. 하진은 이 일을 듣고 정원을 더욱 가까이했다.'}},
+ maengdeok:{t:'조조의 진언',fac:'han',need:()=>evO('조조','han')>=0&&AF('dong'),
+  d:'조조가 말한다. "환관을 치는 데는 옥리 한 사람이면 되었습니다. 바깥 장수를 부른 것이 화근입니다. 제게 군사를 주시면 홍농을 치겠습니다."',
+  o:['조조에게 군사를 맡긴다 (조조 충성↑, 금 1,000 / 하묘 충성↓)','의심하여 물리친다 (조조 충성 크게↓, 독립할 수 있다)'],ai:()=>rnd()<.5?0:1,
+  run(k){if(k===0){evF('han','gold',-1000);addLoy('조조',24);addLoy('하묘',-14);const C=S.cities[S.offs[offN('조조')].c];if(C.o==='han'){C.tr+=2500;C.mor=Math.min(100,C.mor+8)}return'조조가 새로 군사 2,500명을 모아 동탁을 칠 채비를 한다.'}
+   addLoy('조조',-26);const i=evO('조조','han'),c=i>=0?S.offs[i].c:null;if(c&&c!==S.facs.han.cap&&S.cities[c].o==='han'&&(facCities('han').length<4||rnd()<.4)){evRise(i,c,'han','blue');return'조조가 하진을 떠나 스스로 깃발을 들었다.'}return'조조는 물러나며 길게 탄식했다. "천하를 어지럽힐 사람은 하진이다."'}},
+ ogsae:{t:'우물 속의 옥새',fac:'sunjian',need:()=>{const q=S.it&&S.it.i50;return AF('sunjian')&&!!q&&q.o==='off'&&q.v===offN('손견')},
+  d:'낙양의 궁터를 치우던 병사가 우물에서 전국옥새를 건져 올렸다. 소문은 벌써 원소와 원술의 귀에 들어갔다. 두 사람이 모두 사자를 보내 다그친다.',
+  o:['옥새를 숨기고 모른다고 한다 (정통성↑ / 원소·원술 우호↓)','원술에게 맡긴다 (원술과 동맹 2년, 병량 1만 / 옥새를 넘긴다)','원소에게 내놓는다 (원소와 정전 1년 / 원술 우호 크게↓)'],ai:()=>{const r=rnd();return r<.55?0:r<.85?1:2},
+  run(k){if(k===0){evF('sunjian','leg',8);if(AF('yuan'))relBoth('sunjian','yuan',-16);if(AF('yuanshu'))relBoth('sunjian','yuanshu',-10);return'손견은 하늘에 맹세하며 옥새를 보지 못했다고 했다. 아무도 믿지 않았다.'}
+   const w=k===1?'yuanshu':'yuan';if(!AF(w))return'옥새를 받을 사람이 사라졌다.';S.it.i50={o:'off',v:S.facs[w].ruler};if(k===1){setPact('sunjian','yuanshu','ally',72,1);evF('sunjian','food',10000);if(AF('yuan'))relBoth('yuan','yuanshu',-10);return'옥새가 원술의 손에 들어갔다. 원술은 군량을 넉넉히 보내왔다.'}
+   setPact('sunjian','yuan','truce',36,1);if(AF('yuanshu'))relBoth('sunjian','yuanshu',-22);return'손견이 옥새를 맹주에게 바쳤다. 원술은 배신당했다며 이를 갈았다.'}},
+ wangyun:{t:'왕윤의 연회',fac:'dong',need:()=>evIn('여포','dong')&&evIn('왕윤','dong')&&S.facs.dong.ruler===offN('동탁'),
+  d:'사도 왕윤이 여포를 자주 집으로 부른다고 한다. 이유가 아뢴다. "낙양을 잃은 뒤 여포의 마음이 떠 있습니다. 작은 것을 아끼다 큰 것을 잃지 마십시오."',
+  o:['여포에게 상과 군권을 준다 (금 1,000 / 여포 충성↑, 이각·곽사 충성↓)','여포를 크게 꾸짖는다 (권위↑ / 여포가 등을 돌릴 수 있다)','왕윤을 가둔다 (왕윤 충성 0, 장안 치안↓)'],ai:()=>{const r=rnd();return r<.4?0:r<.8?1:2},
+  run(k){if(k===0){evF('dong','gold',-1000);addLoy('여포',24);evLoy('이각 곽사',-8);return'동탁이 여포에게 비단과 군권을 내렸다. 왕윤의 술자리는 조용해졌다.'}
+   if(k===2){addLoy('왕윤',-100);evOrd('changan','dong',-12);addLoy('여포',-6);return'왕윤이 옥에 갇혔다. 장안의 신하들이 숨을 죽인다.'}
+   evF('dong','auth',4);addLoy('여포',-24);const i=offN('여포');if(S.offs[i].loy<45&&rnd()<.55){const d=offN('동탁');die(d);const F=S.facs.dong;if(F.alive&&evIn('여포','dong')){F.ruler=i;S.offs[i].loy=100;F.aggr=AGGR['여포']??.9;evLoy('이각 곽사 우보 번조',-25)}return'여포가 조서를 받들었다고 외치며 동탁을 찔렀다. 장안의 주인이 바뀌었다.'}
+   return'여포는 고개를 숙이고 물러났지만, 왕윤의 집에 가는 일이 더 잦아졌다.'}},
+ hwangsuk:{t:'황숙의 갈림길',fac:'gongsun',need:()=>evO('유비','gongsun')>=0&&AF('liuyu'),
+  d:'평원의 유비가 글을 보냈다. "저는 중산정왕의 후손입니다. 종실의 어른이 천자의 자리에 오르셨으니 외면하기 어렵습니다. 장군의 은혜 또한 잊을 수 없습니다."',
+  o:['보내 준다 (유비·관우·장비가 유우에게 간다 / 유우 우호↑)','돌아오라고 다그친다 (유비 충성 크게↓)','평원을 맡긴다고 달랜다 (금 800 / 유비 충성↑)'],ai:()=>{const r=rnd();return r<.25?0:r<.5?1:2},
+  run(k){if(k===0){const g=['유비','관우','장비','간옹'].filter(n=>evGo(n,'liuyu',86));relBoth('gongsun','liuyu',14);return`${g.join('·')}이(가) 계의 새 조정으로 떠났다.`}
+   if(k===1){addLoy('유비',-26);evLoy('관우 장비',-14);return'유비는 말없이 평원에 남았다. 관우와 장비의 눈빛이 차갑다.'}
+   evF('gongsun','gold',-800);addLoy('유비',18);evLoy('관우 장비',8);return'유비는 벗의 두터운 뜻에 고개를 숙였다.'}},
+ deposed:{t:'뜻대로 되지 않는 천자',fac:'yuan',need:()=>AF('yuan')&&AF('liuyu')&&ally('yuan','liuyu'),
+  d:'유우는 원소가 올린 조서에 도장을 찍지 않는다. "백성을 쉬게 하는 것이 먼저요. 공손찬과도 싸우지 않겠소." 봉기와 허유는 도장을 업신여길 때가 되었다고 한다.',
+  o:['새 천자를 끝까지 받든다 (정통성↑, 유우 우호↑ / 병량 6,000)','조서를 마음대로 꾸민다 (권위↑ / 정통성↓, 유우 우호↓)'],ai:()=>rnd()<.45?0:1,
+  run(k){if(k===0){evF('yuan','leg',8);evF('yuan','food',-6000);evF('liuyu','food',6000);relBoth('yuan','liuyu',14);return'원소가 군량을 보내며 신하의 예를 다했다.'}
+   evF('yuan','auth',8);evF('yuan','leg',-8);relBoth('yuan','liuyu',-26);return'천자의 이름으로 원소의 명이 내려갔다. 유우는 문을 닫고 사람을 만나지 않는다.'}},
+ gunryang:{t:'끊긴 군량',fac:'yuanshu',need:()=>AF('yuanshu')&&AF('sunjian')&&!warOf('yuanshu','sunjian'),
+  d:'손견이 양양을 내놓지 않는다. 장훈이 아뢴다. "그의 군사는 우리가 보내는 쌀로 먹고 있습니다. 길을 막으면 한 달을 버티지 못합니다."',
+  o:['군량을 끊는다 (손견 병량 절반↓ / 손견과 전쟁)','양양을 인정하고 동맹을 맺는다 (병량 8,000 / 손견과 동맹 2년)'],ai:()=>rnd()<.6?0:1,
+  run(k){if(k===0){const F=S.facs.sunjian;F.food=Math.round(F.food*.5);evWar('yuanshu','sunjian');return'원술이 군량길을 막았다. 손견은 스스로 서야 한다.'}
+   evF('yuanshu','food',-8000);evF('sunjian','food',8000);setPact('yuanshu','sunjian','ally',72,1);return'원술이 물러서 손견을 형주의 주인으로 인정했다.'}},
+ hojok:{t:'형주 호족의 마음',fac:'sunjian',need:()=>evIn('채모','sunjian')&&evIn('괴월','sunjian'),
+  d:'강릉의 유표가 채모와 괴월에게 몰래 편지를 보냈다. 정보가 편지를 가로채 손견 앞에 내놓는다. 두 사람은 아직 모른다.',
+  o:['편지를 태우고 벼슬을 높인다 (금 1,200 / 채모·괴월 충성↑)','군법으로 다그친다 (권위↑ / 채모 일족이 유표에게 돌아갈 수 있다)'],ai:()=>rnd()<.5?0:1,
+  run(k){if(k===0){evF('sunjian','gold',-1200);evLoy('채모 괴월',26);evLoy('채중 채화',18);evOrd('xiangyang','sunjian',10);return'손견이 두 사람 앞에서 편지를 태웠다. 채모가 엎드려 울었다.'}
+   evF('sunjian','auth',5);evLoy('채모 괴월 채중 채화',-24);if(AF('liubiao')&&rnd()<.55){const g=['채모','채중','채화'].filter(n=>evGo(n,'liubiao',88));if(g.length)return`${g.join('·')}이(가) 밤에 성벽을 넘어 유표에게 달아났다.`}return'두 사람은 죄를 빌었지만 마음은 이미 강릉에 가 있다.'}},
+ gahu:{t:'가후의 계산',fac:'lijue',need:()=>evO('가후','lijue')>=0&&AF('mateng'),
+  d:'가후가 조용히 말한다. "서량 사람은 말은 잘 달려도 성은 다스리지 못합니다. 석 달이면 장안의 창고가 빕니다. 그때까지 흩어지지 않는 쪽이 이깁니다." 곽사는 가후가 마등과 편지를 나눈다고 의심한다.',
+  o:['가후의 말을 따른다 (가후 충성↑, 사기↑, 장안 치안↓)','가후를 물리친다 (곽사 충성↑ / 가후가 마등에게 갈 수 있다)'],ai:()=>rnd()<.6?0:1,
+  run(k){if(k===0){addLoy('가후',20);evMor('lijue',8);evOrd('changan','mateng',-14);return'이각이 군사를 추스르며 때를 기다린다. 장안에는 흉흉한 소문이 돈다.'}
+   addLoy('곽사',12);if(rnd()<.65&&evGo('가후','mateng',80))return'가후가 홀로 말을 타고 장안으로 떠났다.';addLoy('가후',-24);return'가후는 병을 핑계로 문을 닫았다.'}},
+ momkm:{t:'의형제의 몫',fac:'hansui',need:()=>AF('hansui')&&AF('mateng')&&ally('hansui','mateng'),
+  d:'마등은 장안에서 대장군의 인수를 찼고, 한수는 여전히 천수의 바람 속에 있다. 염행이 묻는다. "함께 피를 흘렸는데 어찌 한 사람만 천자 곁에 있습니까."',
+  o:['몫을 나누자고 청한다 (금 1,500을 받는다 / 마등 우호↓)','형제의 의를 지킨다 (마등 우호↑)','이각과 몰래 손잡는다 (마등과의 동맹이 끝난다, 이각과 정전 1년)'],ai:()=>{const r=rnd();return r<.4?0:r<.8?1:2},
+  run(k){if(k===0){const g=Math.min(1500,S.facs.mateng.gold);evF('mateng','gold',-g);evF('hansui','gold',g);relBoth('hansui','mateng',-14);return'마등이 금을 보내왔지만, 두 사람의 술잔은 예전 같지 않다.'}
+   if(k===1){relBoth('hansui','mateng',12);return'한수가 웃으며 말했다. "형이 앞에 서고 내가 뒤를 막으면 되는 일이다."'}
+   unpact('hansui','mateng',-34);if(AF('lijue'))setPact('hansui','lijue','truce',36,1);return'한수가 이각의 사자를 만났다. 의형제의 맹세가 깨졌다.'}},
+ yeonju:{t:'비어 있는 연주',fac:'cao',need:()=>evO('장막','cao')>=0&&S.offs[offN('장막')].c==='chenliu'&&S.cities.chenliu.o==='cao'&&AF('taoqian'),
+  d:'서주로 떠난 사이 진궁이 장막을 찾아갔다. "천하가 갈라진 지금, 공께서는 어찌 남의 밑에 계십니까. 여포를 부르시지요." 순욱이 급히 이 소식을 전해 왔다.',
+  o:['군사를 돌린다 (도겸과 정전 1년 / 장막·진궁 충성↑)','서주를 먼저 끝낸다 (사기↑ / 장막이 진류에서 일어난다)'],ai:()=>rnd()<.35?0:1,
+  run(k){if(k===0){setPact('cao','taoqian','truce',36,1);evLoy('장막 진궁 장초',26);return'조조가 서주에서 군사를 거두어 돌아왔다. 장막은 아무 일도 없었다는 듯 술을 내었다.'}
+   evMor('cao',6);const i=offN('장막');evRise(i,'chenliu','cao','mauve');const f=S.offs[i].f;['진궁','장초'].forEach(n=>{if(evIn(n,'cao'))evGo(n,f,92)});if(AF('lubu')&&f!=='cao')setPact(f,'lubu','ally',72,1);return'장막이 진류에서 깃발을 들고 여포를 불렀다. 연주가 흔들린다.'}},
+ uisim:{t:'객장을 믿는가',fac:'yuan',need:()=>AF('cao')&&S.facs.cao.lord==='yuan',
+  d:'조조가 평원에서 잇달아 공을 세운다. 곽도가 말한다. "범을 기르고 계십니다." 저수는 말한다. "의심하면 쓰지 말고, 쓰면 의심하지 마십시오."',
+  o:['조조의 가족을 돌려보낸다 (조조 우호↑, 저수 충성↑)','가족을 업에 붙잡아 둔다 (권위↑ / 조조 우호↓)','평원의 군사를 줄이라고 명한다 (조조 병력 -20% / 우호 크게↓)'],ai:()=>{const r=rnd();return r<.25?0:r<.8?1:2},
+  run(k){if(k===0){evGo('변씨','cao',98);relBoth('yuan','cao',18);addLoy('저수',8);addLoy('곽도',-8);return'변씨가 업을 떠나 평원으로 향했다. 조조가 눈물로 감사의 글을 올렸다.'}
+   if(k===1){evF('yuan','auth',4);relBoth('yuan','cao',-12);return'원소는 웃으며 말했다. "가족은 업이 더 편할 것이다."'}
+   facCities('cao').forEach(c=>{S.cities[c].tr=Math.round(S.cities[c].tr*.8)});relBoth('yuan','cao',-26);return'조조는 명을 받들었지만, 하후돈이 칼자루를 움켜쥐었다.'}},
+ dongnip:{t:'황하를 건널 때',fac:'cao',need:()=>AF('cao')&&S.facs.cao.lord==='yuan',
+  d:'정욱이 말한다. "장군은 용과 범의 위엄을 지니셨습니다. 어찌 한신과 팽월처럼 남의 밑에 계시려 하십니까." 연주의 옛 부하들도 사람을 보내온다.',
+  o:['원소를 떠나 자립한다 (원소와 전쟁, 병사 4,000·정통성↑)','조금 더 기다린다 (금 800, 원소 우호↑)'],ai:()=>rnd()<.6?0:1,
+  run(k){if(k===0){breakPact('cao','yuan');startWar('cao','yuan',null);const C=S.cities[S.facs.cao.cap];if(C&&C.o==='cao')C.tr+=4000;evF('cao','leg',8);evMor('cao',8);if(evIn('변씨','yuan'))addLoy('변씨',-20);return'조조가 원소의 깃발을 내리고 자기 깃발을 올렸다. 가족은 아직 업에 있다.'}
+   evF('cao','gold',800);relBoth('cao','yuan',10);return'조조는 원소의 생일에 가장 먼저 잔을 올렸다.'}},
+ jopyo:{t:'조표와 장비',fac:'liubei',need:()=>evIn('조표','liubei')&&evIn('장비','liubei'),
+  d:'하비를 지켜냈지만 도겸의 옛 부하들은 자리를 잃었다고 느낀다. 조표가 술자리에서 여포 이야기를 꺼냈고, 장비가 상을 걷어찼다.',
+  o:['장비에게 사과하게 한다 (조표 충성↑, 하비 치안↑ / 장비 충성↓)','조표를 꾸짖는다 (장비 충성↑ / 조표가 여포에게 달아날 수 있다)'],ai:()=>rnd()<.6?0:1,
+  run(k){if(k===0){addLoy('조표',26);addLoy('장비',-6);evLoy('진등 장패 진규',5);evOrd('xiapi','liubei',10);return'장비가 투덜거리며 술을 따랐다. 단양 군사들이 조용해졌다.'}
+   addLoy('장비',4);addLoy('조표',-24);if(AF('lubu')&&rnd()<.5&&evGo('조표','lubu',82)){evOrd('xiapi','liubei',-12);return'조표가 단양 군사 몇을 이끌고 여포에게 달아났다.'}return'조표는 고개를 숙였지만 눈에는 원망이 가득하다.'}},
+ baehu:{t:'등 뒤의 여포',fac:'lubu',need:()=>AF('lubu')&&S.facs.lubu.lord==='yuanshu',
+  d:'원술이 약속한 군량은 오지 않는다. 진궁이 말한다. "원술의 주력은 회수에 나가 있고 수춘은 비었습니다. 남의 집에 오래 있으면 뼈까지 먹힙니다."',
+  o:['원술의 등 뒤를 친다 (원술과 전쟁, 병량 6,000을 빼앗는다)','원술과 함께 서주를 친다 (병량 8,000 / 원술 우호↑)','유비에게 화해를 청한다 (유비와 정전 1년 / 원술 우호↓)'],ai:()=>{const r=rnd();return r<.45?0:r<.85?1:2},
+  run(k){if(k===0){breakPact('lubu','yuanshu');startWar('lubu','yuanshu',null);evF('yuanshu','food',-6000);evF('lubu','food',6000);evMor('lubu',10);return'여포가 원술의 군량 수레를 빼앗고 깃발을 돌렸다.'}
+   if(k===1){evF('yuanshu','food',-8000);evF('lubu','food',8000);relBoth('lubu','yuanshu',14);evMor('lubu',6);return'원술이 뒤늦게 군량을 보냈다. 여포의 화극이 하비를 겨눈다.'}
+   if(AF('liubei'))setPact('lubu','liubei','truce',36,1);relBoth('lubu','yuanshu',-20);return'여포가 유비를 아우라 부르며 편지를 보냈다. 장비는 편지를 찢었지만 유비는 답장을 썼다.'}},
+ cheonja_maji:{t:'천자를 맞이하라',fac:'cao',need:()=>AF('cao')&&AF('yangfeng')&&S.emp&&S.emp.c==='luoyang'&&S.cities.luoyang.o==='yangfeng'&&S.cities.xuchang.o==='cao',
+  d:'낙양의 천자는 무너진 담장 아래에서 끼니를 거른다. 순욱이 말한다. "지금 천자를 모시는 것은 큰 순리입니다. 머뭇거리면 다른 이가 먼저 갈 것입니다." 동소가 안에서 길을 열겠다고 한다.',
+  o:['천자를 허창으로 모신다 (황제가 허창으로, 정통성↑ / 양봉과 전쟁)','원소를 의식해 미룬다 (원소 우호↑)'],ai:()=>rnd()<.85?0:1,
+  run(k){if(k===1){relBoth('cao','yuan',12);return'조조가 망설이는 사이 낙양의 천자는 여전히 굶주린다.'}
+   evWar('cao','yangfeng');if(rnd()<.8){S.emp.c='xuchang';evF('cao','leg',14);evF('cao','auth',6);evF('yangfeng','leg',-10);['양표','종요','동승','동소','왕자복'].forEach(n=>{if(evIn(n,'yangfeng'))evGo(n,'cao',n==='동승'||n==='왕자복'?42:76)});return'조조가 천자의 수레를 허창으로 모셨다. 뒤쫓던 양봉은 복병에 막혔다.'}
+   evF('cao','auth',-4);return'양봉이 천자의 수레를 막아 세웠다. 조조는 빈손으로 돌아왔다.'}},
+ ipjo:{t:'입조하라',fac:'cao',need:()=>AF('cao')&&AF('yuan')&&empHolder()==='yuan'&&!warOf('cao','yuan'),
+  d:'업에서 조서가 왔다. 조조를 부르는 천자의 글이지만 글씨는 진림의 것이다. 순욱은 시간을 벌자 하고, 하후돈은 조서를 찢자고 한다.',
+  o:['병을 핑계로 시간을 번다 (원소와 정전 1년 / 권위↓)','조서를 물리친다 (사기·권위↑ / 원소와 전쟁)'],ai:()=>rnd()<.6?0:1,
+  run(k){if(k===0){setPact('cao','yuan','truce',36,1);evF('cao','auth',-6);return'조조가 금과 비단을 보내며 병이 나으면 가겠다고 답했다.'}
+   evWar('cao','yuan');evF('cao','auth',6);evMor('cao',8);return'조조가 외쳤다. "이것은 천자의 뜻이 아니라 원소의 뜻이다!"'}},
+ miljo:{t:'동승의 밀조',fac:'yuan',need:()=>evIn('동승','yuan')&&empHolder()==='yuan',
+  d:'심배가 동승의 집에서 피로 쓴 글을 찾아냈다. "역적 원소를 없애라." 이름은 아직 비어 있다. 저수는 덮자 하고, 곽도는 모두 베자고 한다.',
+  o:['동승을 벤다 (권위↑ / 정통성↓, 동승 처형)','글을 태우고 모른 척한다 (정통성↑ / 권위↓, 업 치안↓)'],ai:()=>rnd()<.65?0:1,
+  run(k){if(k===0){const i=offN('동승');die(i,true);evF('yuan','auth',6);evF('yuan','leg',-10);evLoy('왕자복 양표 공융 종요',-18);return'동승이 저잣거리에서 베였다. 천자는 그날 이후 원소의 얼굴을 보지 않는다.'}
+   evF('yuan','leg',7);evF('yuan','auth',-5);evOrd('ye','yuan',-10);addLoy('저수',8);return'원소가 글을 태웠다. 동승은 다른 이를 찾아 편지를 쓴다.'}},
+ cheonjayogu:{t:'천자를 내놓아라',fac:'cao',need:()=>AF('cao')&&AF('yuan')&&empHolder()==='cao'&&S.cities.ye.o==='yuan',
+  d:'원소의 사자가 왔다. "허도는 낮고 습하다. 천자를 업 가까이로 옮기라." 조앙의 상복은 아직 마르지 않았다. 순욱이 고개를 젓는다.',
+  o:['단호히 거절한다 (권위↑ / 원소 우호↓)','금을 보내 달랜다 (금 2,000 / 원소와 정전 1년, 권위↓)','천자를 업으로 보낸다 (원소와 동맹 2년 / 황제를 잃는다)'],ai:()=>{const r=rnd();return r<.5?0:r<.95?1:2},
+  run(k){if(k===0){evF('cao','auth',8);relBoth('cao','yuan',-16);evLoy('순욱 하후돈 조인',6);return'조앙이 답했다. "아버지가 모신 천자를 내가 넘길 수 없다."'}
+   if(k===1){evF('cao','gold',-2000);evF('yuan','gold',2000);setPact('cao','yuan','truce',36,1);evF('cao','auth',-5);return'원소는 금을 받고 한 해를 기다리기로 했다.'}
+   S.emp.c='ye';setPact('cao','yuan','ally',72,1);evF('cao','leg',-14);evF('cao','auth',-10);evLoy('순욱 순유',-20);return'천자의 수레가 황하를 건넜다. 순욱은 방에서 나오지 않는다.'}},
+ boksu:{t:'아버지의 원수',fac:'cao',need:()=>AF('cao')&&AF('zhangxiu'),
+  d:'완성의 장수는 유표의 그늘에 있다. 조홍과 하후연이 갑옷을 입은 채 엎드려 청한다. "선공의 뼈가 아직 완성에 있습니다." 곽가는 허창이 비면 돌아올 곳이 없다고 한다.',
+  o:['완성을 친다 (온 군의 사기↑ / 유표와도 전쟁)','눈물을 삼키고 기다린다 (장수와 정전 1년, 곽가·순욱 충성↑ / 권위↓)'],ai:()=>rnd()<.5?0:1,
+  run(k){if(k===0){evMor('cao',12);if(AF('liubiao'))evWar('cao','liubiao');evLoy('조홍 하후연 조인 하후돈',4);return'흰 깃발을 든 조씨의 군사가 완성으로 향한다.'}
+   setPact('cao','zhangxiu','truce',36,1);evLoy('곽가 순욱 순유',6);evF('cao','auth',-5);return'조앙이 입술을 깨물었다. "삼 년이 걸려도 잊지 않는다."'}},
+ honin:{t:'원술의 혼담',fac:'lubu',need:()=>AF('lubu')&&AF('yuanshu')&&!ally('lubu','yuanshu'),
+  d:'황제를 칭한 원술이 여포의 딸을 며느리로 맞겠다고 한다. 진궁은 받으라 하고, 진규는 역적과 사돈이 되면 천하의 적이 된다고 한다.',
+  o:['딸을 보낸다 (원술과 동맹 3년 / 진규·진등 충성 크게↓, 조조 우호↓)','사자를 묶어 허창으로 보낸다 (조조 우호↑, 정통성↑ / 원술과 전쟁)'],ai:()=>rnd()<.45?0:1,
+  run(k){if(k===0){setPact('lubu','yuanshu','ally',108,1);evLoy('진규 진등',-28);if(AF('cao'))relBoth('lubu','cao',-22);if(AF('liubei'))relBoth('lubu','liubei',-8);return'여포의 딸이 수춘으로 떠났다. 진등이 허창 쪽을 바라본다.'}
+   evWar('lubu','yuanshu');if(AF('cao'))relBoth('lubu','cao',20);evF('lubu','leg',6);evLoy('진규 진등',12);addLoy('진궁',-8);return'한윤이 묶여 허창으로 갔다. 원술이 크게 노했다.'}},
+ sobaewang:{t:'소패왕의 때',fac:'sunce',need:()=>AF('sunce')&&S.facs.sunce.lord==='yuanshu',
+  d:'주유가 말한다. "수춘의 창고는 비었고 백성은 달아납니다. 가라앉는 배에서 내릴 때가 왔습니다." 원술의 손에는 아버지 손견이 남긴 옥새가 있다.',
+  o:['원술과 갈라선다 (원술과 전쟁, 정통성↑, 조조와 정전 1년)','조금 더 신하로 남는다 (금 1,500, 원술 우호↑ / 정통성↓)'],ai:()=>rnd()<.65?0:1,
+  run(k){if(k===0){breakPact('sunce','yuanshu');startWar('sunce','yuanshu',null);evF('sunce','leg',12);if(AF('cao')){if(warOf('sunce','cao'))endWar('sunce','cao');setPact('sunce','cao','truce',36,1)}evMor('sunce',8);return'손책이 왕의 인수를 돌려보냈다. "한나라의 신하로 역적을 치겠다."'}
+   evF('sunce','gold',1500);relBoth('sunce','yuanshu',10);evF('sunce','leg',-6);return'손책이 황제에게 하례를 올렸다. 주유는 말없이 배를 만든다.'}},
+ hwangsukcall:{t:'황숙을 부르다',fac:'liubei',need:()=>AF('liubei')&&AF('dongcheng')&&AF('cao'),
+  d:'천자의 부름이 왔다. "황숙은 어서 와서 짐을 도우라." 원소도 같은 말로 남하하고 있다. 허창에 먼저 손을 내미는 쪽이 조정을 쥔다.',
+  o:['천자의 편에서 조씨를 친다 (조씨와 전쟁, 정통성↑ / 동승에게 병량 5,000)','서주를 굳게 지킨다 (치안↑ / 동승 우호↓)'],ai:()=>rnd()<.75?0:1,
+  run(k){if(k===0){if(!warOf('liubei','cao'))evWar('liubei','cao');evF('liubei','leg',12);evF('liubei','food',-5000);evF('dongcheng','food',5000);relBoth('liubei','dongcheng',10);evMor('liubei',6);return'유비가 의대조를 높이 들고 서쪽으로 군사를 움직인다.'}
+   facCities('liubei').forEach(c=>evOrd(c,'liubei',8));relBoth('liubei','dongcheng',-14);return'유비는 서주의 성벽을 고치며 답을 미루었다.'}},
+ sunuk:{t:'순욱의 마음',fac:'cao',need:()=>evO('순욱','cao')>=0&&AF('dongcheng'),
+  d:'순욱이 상복을 입고 앉아 있다. "나는 한나라를 위해 그분을 도왔소. 이제 그분의 아들을 위해 한나라를 쳐야 하오?" 하후돈은 대답하지 못한다.',
+  o:['천자에게 표를 올려 화해를 청한다 (순욱 충성↑, 동승과 정전 1년 / 무장들 충성↓)','허창을 치겠다고 말한다 (동승과 전쟁, 사기↑ / 순욱이 떠날 수 있다)'],ai:()=>rnd()<.35?0:1,
+  run(k){if(k===0){addLoy('순욱',32);setPact('cao','dongcheng','truce',36,1);evLoy('허저 하후연 조홍 악진',-8);return'하후돈이 칼을 내려놓고 표를 올렸다. 순욱이 그 글을 썼다.'}
+   evWar('cao','dongcheng');evMor('cao',10);if(rnd()<.55&&evGo('순욱','dongcheng',90))return'순욱이 관인을 벗어 두고 홀로 허창으로 떠났다.';addLoy('순욱',-20);return'순욱은 떠나지 않았다. 다만 그날부터 아무 계책도 내지 않는다.'}},
+ zhongyaopick:{t:'관중의 선택',fac:'zhongyao',need:()=>AF('zhongyao')&&!S.facs.zhongyao.lord&&(AF('dongcheng')||AF('cao')),
+  d:'장안의 종요에게 두 통의 글이 왔다. 하나는 천자의 조서, 하나는 하후돈의 격문이다. 장기가 묻는다. "마등이 어느 쪽을 볼지도 생각하셔야 합니다."',
+  o:['조정을 따른다 (동승에게 복속)','조씨를 따른다 (하후돈에게 복속)','관중을 닫고 홀로 지킨다 (치안↑)'],ai:()=>{const r=rnd();return r<.35?0:r<.75?1:2},
+  run(k){const w=k===0?'dongcheng':'cao';if(k===2||!AF(w)){facCities('zhongyao').forEach(c=>evOrd(c,'zhongyao',10));return'종요가 동관을 닫았다. 관중은 숨을 고른다.'}if(S.facs.zhongyao.pact[w])unpact('zhongyao',w,0);setVassal(w,'zhongyao',1);return`종요가 ${k?'하후돈의 격문':'천자의 조서'}에 이름을 올렸다.`}},
+ yungjung:{t:'융중의 손님',fac:'liubei',need:()=>{const i=offN('제갈량');return AF('liubei')&&i>=0&&S.offs[i].st==='ronin'},
+  d:'서서가 말한다. "이 싸움은 칼로 끝나지 않습니다. 양양 서쪽 융중에 와룡이 있습니다. 직접 가셔야 합니다." 허창의 성벽 너머로 조조의 척후가 보이기 시작했다.',
+  o:['틈을 내어 직접 찾아간다 (제갈량이 온다 / 허창 사기·치안↓)','서서를 보내 청한다 (올 수도 있고 거절할 수도 있다)','전선을 떠나지 않는다 (사기↑)'],ai:()=>{const r=rnd();return r<.5?0:r<.85?1:2},
+  run(k){if(k===2){evMor('liubei',6);return'유비는 성벽을 떠나지 않았다. 와룡은 아직 누워 있다.'}
+   if(k===0){const C=S.cities.xuchang;if(C.o==='liubei')C.mor=Math.max(20,C.mor-10);evOrd('xuchang','liubei',-10);evGo('제갈량','liubei',98);['황월영','제갈균'].forEach(n=>evGo(n,'liubei',92));return'세 번째 걸음에 초가의 문이 열렸다. 제갈량이 부채를 들고 따라나선다.'}
+   if(rnd()<.45&&evGo('제갈량','liubei',90))return'제갈량이 서서의 얼굴을 보아 길을 나섰다.';return'제갈량이 웃으며 말했다. "손님이 오셔야 주인이 일어나지요."'}},
+ yupyo:{t:'유표의 자리',fac:'liubiao',need:()=>AF('liubiao')&&S.facs.liubiao.ruler===offN('유표')&&evIn('유기#174','liubiao')&&evIn('유종','liubiao'),
+  d:'유표가 자리에 누웠다. 채씨와 채모는 유종을, 유비와 이적은 맏아들 유기를 말한다. 어느 쪽을 골라도 한쪽은 칼을 간다.',
+  o:['유기를 후계로 세운다 (유비 우호↑ / 채모·괴월 충성↓)','유종을 후계로 세운다 (채모·괴월 충성↑ / 유기 충성·유비 우호↓)','정하지 않는다 (권위↓)'],ai:()=>{const r=rnd();return r<.3?0:r<.8?1:2},
+  run(k){const F=S.facs.liubiao;if(k===2){evF('liubiao','auth',-8);return'유표는 말없이 벽을 향해 돌아누웠다.'}F.heir=offN(k?'유종':'유기#174');if(k===0){if(AF('liubei'))relBoth('liubiao','liubei',14);evLoy('채모 괴월 장윤',-20);addLoy('유기#174',10);return'유기가 후계로 정해졌다. 채모가 군영의 문을 닫았다.'}
+   evLoy('채모 괴월 장윤 채씨',12);addLoy('유기#174',-26);if(AF('liubei'))relBoth('liubiao','liubei',-16);return'유종이 후계로 정해졌다. 유기는 울면서 강하로 떠나겠다고 한다.'}},
+ wonssi:{t:'원씨 형제의 목',fac:'gongsunkang',need:()=>evO('원상','gongsunkang')>=0&&AF('cao'),
+  d:'원희와 원상이 요동의 군사를 빌려 달라고 한다. 조조는 아직 북평에 있다. 공손공이 속삭인다. "까마귀는 집을 빼앗을 새입니다."',
+  o:['두 사람의 목을 조조에게 보낸다 (조조와 동맹 2년 / 원희·원상 죽음)','곁에 두고 지켜본다 (조조 우호↓)','군사를 빌려준다 (조조와 전쟁, 원상·원희 충성↑)'],ai:()=>{const r=rnd();return r<.4?0:r<.85?1:2},
+  run(k){if(k===0){['원상','원희'].forEach(n=>{const i=offN(n);if(i>=0&&S.offs[i].f==='gongsunkang')die(i,true)});if(warOf('gongsunkang','cao'))endWar('gongsunkang','cao');setPact('gongsunkang','cao','ally',72,1);return'두 사람의 목이 상자에 담겨 조조에게 갔다.'}
+   if(k===1){relBoth('gongsunkang','cao',-14);return'공손강은 술을 내면서도 문밖에 군사를 세워 두었다.'}
+   evWar('gongsunkang','cao');evLoy('원상 원희',20);evMor('gongsunkang',6);return'공손강이 원씨의 깃발을 앞세워 북평을 바라본다.'}},
+ gajok:{t:'강 건너의 가족',fac:'zhouyu',need:()=>AF('zhouyu')&&AF('sunquan')&&evIn('소교','sunquan'),
+  d:'시상의 장수들은 밤마다 동쪽을 본다. 아내와 아이들이 건업과 오에 있다. 장소가 편지를 보냈다. "돌아오면 죄를 묻지 않겠다."',
+  o:['몰래 배를 보내 데려온다 (금 1,000 / 소교가 온다, 장수들 충성↑, 손권 우호↓)','군율로 다잡는다 (권위↑ / 장수들 충성↓)','손권에게 맡긴다고 답한다 (손권 우호↑)'],ai:()=>rint(0,2),
+  run(k){const L='정보 황개 한당 여몽 감녕 주태 능통 장흠';if(k===0){evF('zhouyu','gold',-1000);evGo('소교','zhouyu',98);evLoy(L,8);relBoth('zhouyu','sunquan',-14);return'밤안개 속에 배 스무 척이 시상에 닿았다.'}
+   if(k===1){evF('zhouyu','auth',7);evLoy(L,-7);return'주유가 편지를 태우며 말했다. "이기면 모두 만난다."'}
+   relBoth('zhouyu','sunquan',12);return'주유가 손권에게 글을 보냈다. "주공께서 지켜 주실 것을 믿습니다."'}},
+ yeokbyeong:{t:'강가의 돌림병',fac:'cao',need:()=>AF('cao')&&['jiangling','chaisang'].some(c=>S.cities[c].o==='cao'),
+  d:'북쪽 군사들이 물갈이를 하다가 쓰러지기 시작했다. 가후는 형주에서 겨울을 나며 백성을 달래자 하고, 채모는 지금 밀어붙이면 강동이 무너진다고 한다.',
+  o:['진을 물려 쉬게 한다 (남쪽 병력 -6%, 치안↑ / 사기↓)','그대로 밀어붙인다 (사기↑ / 남쪽 병력 -20%)'],ai:()=>rnd()<.5?0:1,
+  run(k){let n=0;['jiangling','chaisang','jiangxia','xiangyang','xinye'].forEach(c=>{const C=S.cities[c];if(C.o!=='cao')return;const d=Math.round(C.tr*(k?.2:.06));C.tr-=d;n+=d;C.mor=clamp(C.mor+(k?8:-6),20,100);if(!k)C.ord=Math.min(100,C.ord+10)});return k?`조조가 진격을 명했다. 병으로 ${n.toLocaleString()}명을 잃었다.`:`조조가 배를 묶고 군사를 쉬게 했다. 병으로 ${n.toLocaleString()}명을 잃었다.`}},
+ bonsim:{t:'손권의 본심',fac:'sunquan',need:()=>AF('sunquan')&&S.facs.sunquan.lord==='cao',
+  d:'조조의 관리가 건업의 창고를 세고 있다. 밤이 되자 제갈근이 주유의 편지를 내민다. "신하는 항복해도 갈 곳이 있지만 주공께는 없습니다."',
+  o:['조조를 버리고 주유와 손잡는다 (조조와 전쟁, 주유와 동맹 3년, 권위↑)','계속 머리를 숙인다 (조조 우호↑, 금 1,000 / 주유 우호↓)'],ai:()=>AF('zhouyu')&&rnd()<.6?0:1,
+  run(k){if(k===0){breakPact('sunquan','cao');startWar('sunquan','cao',null);if(AF('zhouyu'))setPact('sunquan','zhouyu','ally',108,1);if(AF('liubei'))setPact('sunquan','liubei','truce',72,1);evF('sunquan','auth',12);evMor('sunquan',10);addLoy('장소',-14);evLoy('제갈근 육손',8);return'손권이 칼을 뽑아 책상 모서리를 베었다. "다시 항복을 말하는 자는 이 책상과 같을 것이다."'}
+   evF('sunquan','gold',1000);relBoth('sunquan','cao',12);if(AF('zhouyu'))relBoth('sunquan','zhouyu',-22);return'손권은 편지를 접어 불에 넣었다. 촛불이 오래 흔들렸다.'}},
+ hwanggae:{t:'사로잡힌 황개',fac:'cao',need:()=>{const i=offN('황개');return i>=0&&S.offs[i].st==='cap'&&S.offs[i].cap==='cao'},
+  d:'불에 그을린 황개가 끌려왔다. "바람이 한 번만 돌았어도 네 목은 강바닥에 있었다." 장수들은 베자 하고, 정욱은 쓸 곳이 있다고 한다.',
+  o:['후하게 대접해 강 건너에 보인다 (손권 장수들 충성↓)','강가에서 벤다 (손권군 사기↓ / 손권 우호↓)','돌려보내고 화친을 청한다 (손권과 정전 1년)'],ai:()=>{const r=rnd();return r<.5?0:r<.8?1:2},
+  run(k){const i=offN('황개');if(k===0){evLoy('정보 한당 여몽 감녕 능통 주태 장소',-7);return'황개가 비단옷을 입고 배 위에 앉았다는 소문이 강을 건넜다.'}
+   if(k===1){die(i,true);evMor('sunquan',-10);relBoth('cao','sunquan',-10);evLoy('정보 한당',6);return'황개는 끝까지 무릎을 꿇지 않았다. 정보가 갑옷을 벗지 않고 사흘을 울었다.'}
+   S.offs[i].f='sunquan';walkHome(i,capAt(i));if(AF('sunquan'))setPact('cao','sunquan','truce',36,1);return'황개가 조조의 글을 품고 강을 건넜다.'}},
+ yubigil:{t:'동쪽인가, 서쪽인가',fac:'liubei',need:()=>AF('liubei')&&AF('sunquan')&&AF('liuzhang'),
+  d:'노숙이 구원을 청하러 왔다. 같은 날 제갈량은 익주의 지도를 펼친다. "강동이 무너지면 다음은 우리입니다. 그러나 서쪽 문이 열려 있는 것도 지금뿐입니다."',
+  o:['손권을 돕는다 (병량 6,000 / 손권 우호↑, 동맹 3년)','익주에 손을 뻗는다 (장송·법정 충성↓ / 유장 우호↓)','형주 남부를 다진다 (네 도시 치안·민심↑)'],ai:()=>rint(0,2),
+  run(k){if(k===0){evF('liubei','food',-6000);evF('sunquan','food',6000);setPact('liubei','sunquan','ally',108,1);relBoth('liubei','sunquan',12);return'유비의 군량선이 강을 따라 내려갔다.'}
+   if(k===1){evLoy('장송 법정 맹달',-26);relBoth('liubei','liuzhang',-18);evF('liubei','auth',3);return'장송이 지도를 품고 유비를 찾아왔다. 성도의 유장은 아직 모른다.'}
+   facCities('liubei').forEach(c=>{const C=S.cities[c];C.ord=Math.min(100,C.ord+10);C.hs=Math.min(100,(C.hs??50)+8)});return'유비가 밭을 나누고 세금을 덜었다. 형주 남부가 자리를 잡는다.'}},
+ yubital:{t:'유비의 빈 방',fac:'sunquan',need:()=>evO('유비','sunquan')>=0&&evO('관우','sunquan')>=0&&S.offs[offN('관우')].c!==S.facs.sunquan.cap&&S.cities[S.offs[offN('관우')].c].o==='sunquan',
+  d:'새벽에 손상향의 시녀가 달려왔다. 유비의 방이 비었다. 강가에는 조운이 준비한 배가 있었다고 한다. 관우와 장비는 형주 남쪽에서 군사를 쥐고 있다.',
+  o:['뒤쫓아 붙잡는다 (붙잡지 못하면 관우와 장비가 등을 돌린다)','보내 주고 관우의 성을 빌려준다 (유비가 새 세력으로 선다, 동맹 2년)','돌아오라고 달랜다 (금 1,500 / 유비·관우·장비 충성↑)'],ai:()=>{const r=rnd();return r<.4?0:r<.6?1:2},
+  run(k){if(k===2){evF('sunquan','gold',-1500);evLoy('유비 관우 장비 제갈량 조운',18);return'손상향이 직접 나가 유비를 데려왔다. 유비는 웃으며 술을 마셨다.'}
+   if(k===0&&rnd()<.45){addLoy('유비',-30);evLoy('관우 장비',-30);evF('sunquan','auth',4);return'서성과 정봉이 유비를 붙잡아 왔다. 관우가 형주에서 칼을 닦는다.'}
+   const g=offN('관우'),c=S.offs[g].c;evRise(g,c,'sunquan','green');const f=S.offs[g].f;if(f==='sunquan')return'유비는 끝내 떠나지 못했다.';const y=offN('유비');const z=offN('장비'),zc=z>=0&&S.offs[z].f==='sunquan'&&!S.offs[z].u?S.offs[z].c:null;evGo('유비',f,100);S.facs[f].ruler=y;S.offs[y].loy=100;S.offs[g].loy=100;S.facs[f].aggr=AGGR['유비']??.7;S.facs[f].leg=34;S.facs[f].auth=62;S.facs[f].fame=Math.max(S.facs[f].fame,600);
+   if(zc&&zc!==S.facs.sunquan.cap&&S.cities[zc].o==='sunquan'){clearJobs(z);Object.assign(S.offs[z],{f,loy:100,ttl:null});['장포#198','습진','유현','풍습','부융'].forEach(n=>{const i=evO(n,'sunquan');if(i>=0&&S.offs[i].c===zc){clearJobs(i);Object.assign(S.offs[i],{f,loy:92,ttl:null})}});evCity(zc,'sunquan',f)}else if(z>=0)evGo('장비',f,100);
+   ['제갈량','조운','미축','손건','간옹','손상향','관평','주창','요화','조루','진도','제갈균','황월영','유봉'].forEach(n=>{if(evIn(n,'sunquan')&&S.offs[offN(n)].f!==f){const i=offN(n);if(S.offs[i].c===c&&S.cities[c].o===f){clearJobs(i);Object.assign(S.offs[i],{f,loy:95,ttl:null})}else evGo(n,f,95)}});
+   if(k===1){if(warOf(f,'sunquan'))endWar(f,'sunquan');setPact('sunquan',f,'ally',72,1);return`손권이 ${G.SI[c].n}을(를) 유비에게 빌려주었다. 유비가 스스로 깃발을 들었다.`}
+   return`유비가 추격을 뿌리쳤다. 관우가 ${G.SI[c].n}에서, 장비가 뒤이어 유비의 깃발을 올렸다.`}},
+ yuhogong:{t:'너무 큰 공',fac:'sunquan',need:()=>evIn('주유','sunquan')&&evIn('장소','sunquan'),
+  d:'주유가 익주를 얻고 돌아온 뒤 강릉에는 손님이 끊이지 않는다. 장소가 말한다. "주인보다 큰 신하는 재앙의 씨앗입니다." 노숙은 말한다. "의심이 들어오면 문은 안에서 열립니다."',
+  o:['주유에게 북벌을 모두 맡긴다 (주유·여몽 충성↑, 강릉 사기↑ / 장소 충성↓)','군권을 나눈다 (권위↑, 장소 충성↑ / 주유 충성 크게↓)'],ai:()=>rnd()<.65?0:1,
+  run(k){if(k===0){evLoy('주유 여몽 노숙 감녕',10);addLoy('장소',-12);const C=S.cities.jiangling;if(C.o==='sunquan')C.mor=Math.min(100,C.mor+14);return'손권이 자기 칼을 풀어 주유에게 주었다. "북쪽의 일은 공근에게 묻겠다."'}
+   evF('sunquan','auth',7);addLoy('장소',10);addLoy('주유',-24);evLoy('여몽 감녕',-8);return'강릉의 군사 절반이 건업의 명을 받게 되었다. 주유는 거문고를 덮었다.'}},
+ machojangan:{t:'장안의 주인',fac:'mateng',need:()=>AF('mateng')&&AF('sunquan')&&ally('mateng','sunquan'),
+  d:'오의 사자가 장안에 관리를 두자고 한다. 방덕이 말한다. "우리가 흘린 피로 얻은 성입니다. 한중은 고개 하나 너머에 있습니다."',
+  o:['맹약을 지킨다 (손권 우호↑, 금 1,000)','오와 갈라선다 (동맹이 끝난다, 사기·권위↑)'],ai:()=>rnd()<.65?0:1,
+  run(k){if(k===0){evF('mateng','gold',1000);relBoth('mateng','sunquan',12);return'마초가 관리 대신 말 오백 필을 보냈다. 손권이 웃으며 금으로 답했다.'}
+   unpact('mateng','sunquan',-30);evMor('mateng',10);evF('mateng','auth',6);return'마초가 사자를 돌려보냈다. "장안은 서량의 것이다."'}}
+};
 
 /* 도시 사이 길 거리(칸): gen_road.js가 만든 표 */
 const ROADD=[49,153,104,118,167,271,158,207,311,40,111,153,257,104,64,47,79,183,149,134,77,68,99,203,151,114,57,20,87,114,217,161,122,65,40,20,112,115,199,211,171,114,74,67,50,141,147,230,189,149,100,96,78,58,33,158,175,258,175,136,102,110,90,72,62,28,135,161,263,148,108,77,87,67,49,75,41,27,114,145,249,108,68,19,67,46,54,104,81,84,58,142,174,278,103,63,45,95,75,83,124,91,77,49,28,163,194,298,107,67,66,116,95,103,144,111,97,70,49,21,187,218,322,132,92,90,140,119,119,151,118,92,81,73,45,25,191,218,302,184,144,116,144,124,105,105,72,46,59,99,85,78,54,184,222,326,81,41,73,143,123,131,177,144,130,102,77,53,45,70,123,221,259,363,118,78,110,180,160,168,214,181,167,139,114,90,82,94,148,37,269,307,411,155,126,159,228,208,216,262,229,215,188,162,138,124,131,185,85,48,288,337,441,198,177,209,279,259,267,313,280,266,238,213,189,181,191,245,136,99,60,325,374,478,231,202,235,305,284,292,339,305,291,264,238,215,206,217,270,162,124,85,38,397,446,550,332,309,342,411,391,399,445,412,398,371,345,321,313,323,377,268,231,192,145,107,323,354,458,223,183,216,276,255,263,305,271,257,230,209,181,160,166,220,143,127,122,90,57,164,204,236,339,145,105,107,157,137,144,186,152,138,111,90,62,42,49,103,64,49,86,146,172,278,123,201,233,337,146,106,105,154,134,142,183,150,126,108,88,59,39,34,88,79,63,101,161,186,293,132,19,228,259,363,170,131,131,181,160,168,210,176,153,135,114,86,65,61,115,90,74,106,165,178,285,121,45,27,257,289,393,160,120,153,210,190,198,239,206,190,165,144,115,95,98,152,80,64,75,135,133,240,76,58,63,45,265,296,400,209,169,168,218,197,205,247,213,190,172,151,123,102,98,146,130,115,147,207,219,326,162,82,64,41,87,268,300,404,214,174,172,221,201,191,213,179,153,144,155,126,107,82,108,143,127,165,225,246,353,189,92,74,68,113,45,298,330,434,243,203,202,251,231,239,280,247,223,205,185,156,136,131,180,164,148,180,240,248,355,190,115,97,75,114,34,79,322,354,457,267,227,225,275,255,249,271,237,211,202,208,180,160,140,166,190,175,209,269,276,383,219,139,121,103,143,62,59,38,394,425,529,338,298,297,346,326,324,340,307,281,277,280,251,231,215,235,259,243,276,335,328,435,286,211,192,170,209,129,134,104,78,374,406,510,319,279,278,327,307,305,327,293,267,258,261,232,212,196,222,240,224,256,316,298,405,266,191,173,151,190,110,115,85,58,35,306,337,441,208,168,201,258,238,246,287,254,238,213,192,163,143,146,200,128,112,123,183,182,289,125,106,112,94,48,87,132,82,119,186,166,389,420,524,292,252,285,341,321,329,370,337,313,296,275,246,226,222,275,211,196,207,165,131,238,127,189,187,165,132,136,181,132,168,198,168,85,397,428,532,297,258,290,350,329,337,379,345,331,304,283,255,234,240,294,217,198,159,111,78,185,74,197,207,195,150,189,235,185,222,250,220,139,53,429,460,564,329,289,322,381,361,369,410,377,363,336,315,287,266,272,325,248,230,190,143,110,217,106,229,238,227,182,205,251,201,238,261,231,155,69,33,510,541,645,415,375,408,463,442,450,489,455,429,417,396,368,347,343,383,334,319,330,303,270,377,265,312,309,286,255,257,277,240,220,206,176,207,144,192,161,581,613,716,485,445,477,534,514,521,563,529,506,488,467,439,419,414,463,404,387,348,300,267,374,263,382,380,358,325,329,356,319,299,285,255,278,193,189,159,79,227,253,337,219,179,151,179,159,140,141,107,81,94,134,120,112,88,35,157,182,220,279,305,412,254,137,123,149,186,131,87,160,132,199,188,218,267,320,336,350,429,224,241,324,241,201,168,176,156,137,128,94,66,93,150,142,142,118,64,187,212,249,309,335,441,284,167,152,179,216,171,127,200,172,239,228,257,307,358,376,390,469,47,247,264,347,265,225,192,200,180,161,151,118,90,117,174,166,178,154,102,219,248,285,345,371,477,320,203,188,215,252,212,168,241,213,266,269,298,348,394,417,431,510,87,44,279,297,380,297,257,224,232,212,193,183,150,122,149,206,198,209,185,131,251,279,316,376,402,508,351,234,219,233,279,211,168,237,204,232,260,298,347,400,416,422,501,108,74,33,273,300,384,258,218,198,226,206,187,188,154,128,141,181,167,151,126,82,186,170,208,267,289,396,231,135,116,110,156,88,45,114,86,154,142,175,224,277,293,304,383,47,87,127,123,368,386,469,361,322,294,321,301,282,273,239,211,237,277,262,255,231,178,298,283,320,380,401,508,344,247,229,223,269,201,158,226,193,170,204,287,337,390,406,375,454,143,154,123,89,113,481,508,592,437,397,396,434,414,395,395,362,336,349,379,351,330,311,290,361,345,383,442,409,516,402,310,292,286,326,245,230,220,187,123,148,302,279,331,342,284,360,255,294,282,248,208,186,570,601,705,488,448,473,522,502,500,522,489,462,453,456,428,407,391,417,407,392,403,387,354,461,350,385,368,346,328,305,311,274,254,239,209,280,225,276,273,115,191,383,423,464,434,338,372,185,509,540,639,453,414,412,462,441,439,442,409,383,392,395,367,346,330,337,374,359,391,397,364,471,360,326,308,285,325,244,250,220,193,142,140,280,234,286,297,240,316,302,341,329,295,256,233,47,141];
@@ -3137,7 +4072,7 @@ const log=(t,f,k)=>{S.log.push({T:S.T,y:S.y,m:S.m,x:S.x,t,f:f||null,k:k||''});if
 const dateStr=(y=S.y,m=S.m,x=S.x)=>`${y}년 ${m}월 ${'상중하'[x]}순`;
 
 function alive(i,y){const r=ROS[i];return r.a<=y&&y<r.d}
-function resolve(name,y){const c=ROS.filter(r=>r.n===name);if(!c.length)return-1;if(c.length>1&&BIRTH[name]){const b=c.find(r=>r.b===BIRTH[name]);if(b)return b.i}const al=c.filter(r=>r.b<=y-12&&y<=r.d);const pool=al.length?al:c;return pool.reduce((b,r)=>r.s0.reduce((x,v)=>x+v)>b.s0.reduce((x,v)=>x+v)?r:b).i}
+function resolve(name,y){const q=name.indexOf('#');if(q>0){const n=name.slice(0,q),b=+name.slice(q+1);return ROS.findIndex(r=>r.n===n&&r.b===b)}const c=ROS.filter(r=>r.n===name);if(!c.length)return-1;if(c.length>1&&BIRTH[name]){const b=c.find(r=>r.b===BIRTH[name]);if(b)return b.i}const al=c.filter(r=>r.b<=y-12&&y<=r.d);const pool=al.length?al:c;return pool.reduce((b,r)=>r.s0.reduce((x,v)=>x+v)>b.s0.reduce((x,v)=>x+v)?r:b).i}
 
 /* 초기 영토: 원형 반경이 아니라 지형 비용 기준. 도시에서 각 지역의 부까지 가장 쉬운 길을 먼저 잇고(연결 보장),
    그 길과 부에서 지형 비용이 낮은 순서로 지역 땅의 BAL.initOcc 비율만큼 점유한다 */
@@ -3161,11 +4096,14 @@ function initTerritory(){OWNG++;S.own.fill(0);RO=new Int32Array(G.dists.length*R
 function scenExtra(sc){const L=k=>(sc[k]||'').split(' ').filter(Boolean);
  L('vas').forEach(t=>{const m=t.match(/^(.+)>(.+):(\d)$/);if(!S.facs[m[1]]||!S.facs[m[2]])return;const V=S.facs[m[2]];V.lord=m[1];V.vl=+m[3];V.vlT=0;setPact(m[1],m[2],'vas')});
  if(sc.vas)L('rel').forEach(t=>{const[ab,v]=t.split(':'),[x,y]=ab.split('-');if(S.facs[x]&&S.facs[y])S.facs[x].rel[y]=S.facs[y].rel[x]=+v});
+ ['leg','auth'].forEach(q=>L(q).forEach(t=>{const[f,v]=t.split(':');if(S.facs[f])S.facs[f][q]=+v}));
+ L('heir').forEach(t=>{const[f,n]=t.split(':'),i=resolve(n,sc.y);if(S.facs[f]&&i>=0&&S.offs[i].f===f&&S.offs[i].st==='free')S.facs[f].heir=i});
  L('tr').forEach(t=>{const[n,m]=t.split(':'),C=S.cities[CNAME[n]];if(C)C.tr=Math.round(C.tr*m)});
  L('fd').forEach(t=>{const[f,m]=t.split(':');if(S.facs[f])S.facs[f].food=Math.round(S.facs[f].food*m)});
  L('cp').forEach(t=>{const[n,f,c]=t.split('@'),i=resolve(n,sc.y);if(i>=0&&S.facs[f]&&S.offs[i].st!=='dead')Object.assign(S.offs[i],{f:null,st:'cap',cap:f,u:0,c:CNAME[c],job:null,capT:0,loy:80})});
  L('sk').forEach(t=>{const[n,v]=t.split(':'),i=resolve(n,sc.y);if(i>=0)sick(i,+v,'지병')});
- if(sc.hy)S.hy=sc.hy}
+ if(sc.hy)S.hy=sc.hy;else if(sc.iff)S.hy=235;/* 가상: 220년의 선양은 정해진 일이 아니다. 헌제는 234년에 죽는다 */
+ if(sc.id==='if19')S.flags.sgcl=1/* 융중은 따로 묻는다 */}
 /* 민웅: 군주이면 부하 충성을 100으로 고정한다. 야망 성향은 80 이하로만 내려가지 않고, 패왕 특성은 제외 */
 const mwFac=f=>!!f&&!!S.facs[f]&&hasTr(S.facs[f].ruler,'민웅');
 const mwFix=(i,f)=>mwFac(f)&&S.facs[f].ruler!==i&&!hasTr(i,'패왕')&&ROS[i].pe!=='야망';
@@ -3174,11 +4112,11 @@ function mwAll(){if(!S||!S.facs)return;let any=0;for(const f in S.facs)if(S.facs
 function newGame(sid,pf,opt){
  const sc=SCENARIOS.find(s=>s.id===sid);RNG=Math.random;buildRos(CUSTOM);
  /* 가상 시나리오: 역사와 달리 살아남은 무장 */
- const dfix={};(sc.lf||'').split(' ').forEach(t=>{if(!t)return;const[n,yy]=t.split(':');const i=resolve(n,sc.y);if(i>=0)dfix[i]=+yy});if(Object.keys(dfix).length)buildRos(CUSTOM,dfix);
+ const dfix=fateLife(sc);(sc.lf||'').split(' ').forEach(t=>{if(!t)return;const[n,yy]=t.split(':');const i=resolve(n,sc.y);if(i>=0)dfix[i]=+yy});if(Object.keys(dfix).length)buildRos(CUSTOM,dfix);
  S={v:12,mv:2,dfix,sev:(sc.ev||'').split(' ').filter(Boolean).map(t=>{const[id,mo]=t.split('@');return{id,at:+mo*3,done:0}}),cust:JSON.parse(JSON.stringify(CUSTOM)),emp:sc.e?{c:sc.e}:null,scen:sid,y:sc.y,m:sc.m,x:0,T:0,player:pf,opt:Object.assign({life:true,anim:1,council:1},opt||{}),facs:{},fl:[],fidx:{},cities:{},passes:{},dist:[],own:new Int16Array(NH),offs:[],units:[],uid:1,log:[],flags:{},fx:[],props:[],over:null};
  ROS.forEach(r=>{if(r.cust)r.home=r.loc0==='random'||!G.SI[r.loc0]?pick(CITY)[0]:r.loc0});
- const dd0=new Set((DEAD0[sid]||'').split(' ').filter(Boolean).map(n=>rz(n,sc.y)));/* 그해에 죽는 사람도 시나리오가 시작되는 달에는 살아 있다 */
- ROS.forEach((r,i)=>{S.offs.push({f:null,c:r.home,st:r.a>sc.y?'unborn':sc.y>r.d||sc.y===r.d&&(dd0.has(i)||!histTab().has(r.n)&&!histTab().has(r.n+'#'+r.b))?'dead':'ronin',loy:70,job:null,u:0,act:-1,found:false,cap:null,mer:0,ov:STAT_OV[r.n]?STAT_OV[r.n].slice():null})});
+ const dd0=new Set((DEAD0[sid]||'').split(' ').filter(Boolean).map(n=>rz(n,sc.y)));const ddx=fateDead(sc);/* 그해에 죽는 사람도 시나리오가 시작되는 달에는 살아 있다 */
+ ROS.forEach((r,i)=>{S.offs.push({f:null,c:r.home,st:r.a>sc.y?'unborn':ddx.has(i)||sc.y>r.d||sc.y===r.d&&(dd0.has(i)||!histTab().has(r.n)&&!histTab().has(r.n+'#'+r.b))?'dead':'ronin',loy:70,job:null,u:0,act:-1,found:false,cap:null,mer:0,ov:STAT_OV[r.n]?STAT_OV[r.n].slice():null})});
  const taken=new Set(),pin=new Set();/* pin: 배치표가 도시까지 정해 둔 사람 */
  sc.f.forEach(fs=>{
   const[id,col,ruler,cs,os]=fs.split('|');const cl=cs.split(' ').map(n=>CNAME[n]);
@@ -3195,13 +4133,14 @@ function newGame(sid,pf,opt){
  if(NF&&ROS[NF.r]&&!S.cities[NF.c]){const id='new';S.fidx[id]=S.fl.length;S.fl.push(id);
   S.facs[id]={id,ruler:NF.r,col:NF.col||'#c08a3e',alive:true,gold:0,food:0,ord:6,pol:[],polOff:{},pact:{},rel:{},cap:NF.c,aggr:.8,fame:0,rank:0,lost:0};S.cities[NF.c]={o:id};
   [NF.r,...(NF.m||[])].forEach(i=>{if(!ROS[i]||taken.has(i))return;taken.add(i);Object.assign(S.offs[i],{f:id,c:NF.c,st:'free',loy:i===NF.r?100:rint(85,95),found:true})})}
+ fateMove(sc,taken,pin);
  /* 재야 배치 지정 */
  (sc.r||'').split(' ').forEach(tok=>{if(!tok)return;let[n,at]=tok.replace('?','').split('@');const i=resolve(n,sc.y);if(i<0||taken.has(i)||S.offs[i].st==='dead')return;taken.add(i);Object.assign(S.offs[i],{st:'ronin',f:null,c:at?CNAME[at]:ROS[i].home,found:false})});
  /* 혈연 합류: 아버지가 세력에 있고 35세 이하 */
  S.offs.forEach((o,i)=>{if(o.st!=='ronin'||taken.has(i)||sc.y-ROS[i].b>35)return;const k=kinFac(i,true);if(k){Object.assign(o,{f:k.f,c:k.c,st:'free',loy:95})}});
  /* 도시 */
  CITY.forEach((c,k)=>{const id=c[0],t=c[5];const C=S.cities[id]||(S.cities[id]={o:null});const n=S.offs.filter(o=>o.f&&o.c===id&&o.st==='free').length;
-  const pop=Math.round(POP140[id]*10000*eraMult(id,sc.y)*(.94+rnd()*.12));const ruin=id==='luoyang'&&sc.y>=194&&sc.y<219;
+  const pop=Math.round(POP140[id]*10000*eraMult(id,sc.y)*(.94+rnd()*.12));const ruin=id==='luoyang'&&(sc.ruin||sc.y>=194&&sc.y<219);
   Object.assign(C,{pop,mor:C.o?rint(55,75):40,dmax:Math.round((1500+t*1500)*(ruin?.6:1)),ord:C.o?rint(55,80):40,dev:null,mil:null,sec:null,civ:null,jv:2,sg:0});C.dur=Math.round(C.dmax*(ruin?.7:1));
   C.tr=C.o?Math.round(Math.min(pop/55+n*1300+t*1500,6000+t*9000+pop/45)*(.9+rnd()*.2)):Math.round(Math.min(pop/250+t*500,6000))});
  PASSES.forEach(p=>{const s=G.SI[p[0]];const o=S.cities[SITES[s.reg].id].o;S.passes[p[0]]={o,dur:2500,dmax:2500,sg:0}});
@@ -3218,8 +4157,9 @@ function newGame(sid,pf,opt){
  (sc.rel||'').split(' ').forEach(t=>{if(!t)return;const[ab,v]=t.split(':');const[x,y2]=ab.split('-');if(S.facs[x]&&S.facs[y2]){S.facs[x].rel[y2]=S.facs[y2].rel[x]=+v}});
  (sc.loy||'').split(' ').forEach(t=>{if(!t)return;const[n,v]=t.split(':');const i=resolve(n,sc.y);if(i>=0&&S.offs[i].f)S.offs[i].loy=+v});
  if(sid==='s190'){const co=['yuan','hanfu','cao','yuanshu','sunjian','gongsun','liubei','liubiao','taoqian','kongrong','liudai','zhangmiao','mateng','zhangyang'];co.forEach(a=>co.forEach(b=>{if(a!==b&&S.facs[a]&&S.facs[b]){S.facs[a].pact[b]={t:'truce',u:12};S.facs[a].rel[b]=70}}))}
+ if(sc.co){const co=sc.co.split(' '),fx=new Set((sc.rel||'').split(' ').map(t=>t.split(':')[0]));co.forEach(a=>co.forEach(b=>{if(a<b&&S.facs[a]&&S.facs[b]){if(!S.facs[a].pact[b])S.facs[a].pact[b]=S.facs[b].pact[a]={t:'truce',u:9};if(!fx.has(a+'-'+b)&&!fx.has(b+'-'+a))S.facs[a].rel[b]=S.facs[b].rel[a]=66}}))}
  relSeat(sc);histSeat(taken);
- initSys(sc);fillSeat(pin);landSeat(sc);tieSeat(sc.y);loySeat(sc.y,NF);(sc.loy||'').split(' ').forEach(t=>{if(!t)return;const[n,v]=t.split(':');const i=resolve(n,sc.y);if(i>=0&&S.offs[i].f)S.offs[i].loy=+v});SYSC={};tradeNet();
+ initSys(sc);fillSeat(pin);landSeat(sc);tieSeat(sc.y);loySeat(sc.y,NF);if(S.fmv){/* 새 주인을 맞은 사람은 마음이 아직 덜 붙었다 */S.fmv.forEach(i=>{const o=S.offs[i];if(o.f&&!bonded(i,o.f))o.loy=clamp(o.loy-6,40,90)});delete S.fmv}(sc.loy||'').split(' ').forEach(t=>{if(!t)return;const[n,v]=t.split(':');const i=resolve(n,sc.y);if(i>=0&&S.offs[i].f)S.offs[i].loy=+v});SYSC={};tradeNet();
  scenExtra(sc);
  Object.keys(S.facs).forEach(f=>aiAssign(f,true));
  log(`${sc.y}년 ${sc.m}월, ${sc.t}. ${facName(pf)} 세력의 천하 쟁패가 시작되었다.`,pf,'big');
@@ -3450,6 +4390,7 @@ function rebel(i,cid,from){const id='r'+i+'_'+S.T;const used=Object.values(S.fac
  S.fl.forEach(g=>{if(g!==id){S.facs[id].rel[g]=40;S.facs[g].rel[id]=g===from?0:40}});
  const C=S.cities[cid];clearJobs(i);C.o=id;C.rec=C.trn=C.gv=null;Object.assign(S.offs[i],{f:id,loy:100,ttl:null});
  cityOffs(cid,from).forEach(j=>{const o=S.offs[j];if(ROS[j].pe==='야망'||(ROS[j].pe==='실리'&&o.loy<70)||o.loy<50){clearJobs(j);Object.assign(o,{f:id,loy:rint(75,90),ttl:null})}});
+ /* 따르지 않는 사람은 성을 나와 옛 주인의 땅으로 걸어간다 */cityOffs(cid,from).forEach(j=>{clearJobs(j);walkHome(j,G.SI[cid].h)});
  const fi=FI(from)+1,ni=FI(id)+1,k=G.SI[cid].i;G.dists.forEach((d,j)=>{if(d.c===k&&S.dist[j].o===from)setDistOwner(j,id)});G.regHex[k].forEach(h=>{if(S.own[h]===fi)setOwn(h,ni)});
  log(`${nm(i)}이(가) ${G.SI[cid].n}에서 ${facName(from)}에게 반기를 들고 독립했다!`,from===S.player?S.player:null,from===S.player?'bad':'big');
  if(from===S.player)S.props.push({k:'event',t:'반란',d:`${G.SI[cid].n} 태수 ${nm(i)}이(가) 야심을 품고 독립했다. 충성이 낮은 야망가에게 도시를 맡길 때는 조심해야 한다.`})}
@@ -3765,7 +4706,7 @@ function runJob(cid,kind,w){const C=S.cities[cid],f=C.o,F=S.facs[f],k=G.SI[cid].
  else if(kind==='civ'){const fc=Math.round(C.pop/2500);if(F.food>=fc){F.food-=fc;C.pop=Math.round(Math.min(C.pop+r,POP140[cid]*10000*1.4));C.ord=Math.min(100,C.ord+v/200);C.hs=Math.min(100,(C.hs??50)+v/160*trC(w.i,'civ'));civIrr(cid,v)}}
  else if(kind==='srh'){if(rnd()*100>=r)return;const i=w.i??gov(cid);if(i==null||i<0)return;srhStep(f,cid,i,.5)}}
 /* ── 가상 시나리오 사건 ── */
-const offN=n=>{const i=ROS.findIndex(r=>r.n===n&&S.offs[r.i]&&S.offs[r.i].st!=='dead'&&S.offs[r.i].st!=='unborn');return i};
+const offN=n=>{let b=-1,bv=-1,by=0;const q=n.indexOf('#');if(q>0){by=+n.slice(q+1);n=n.slice(0,q)}for(let i=0;i<ROS.length;i++){const r=ROS[i];if(r.n!==n||(by&&r.b!==by)||!S.offs[i]||S.offs[i].st==='dead'||S.offs[i].st==='unborn')continue;const v=r.s0.reduce((x,y)=>x+y);if(v>bv){bv=v;b=i}}return b};/* 이름이 같으면 이름난 쪽 */
 const addLoy=(n,v)=>{const i=offN(n);if(i>=0&&S.offs[i].st==='free')S.offs[i].loy=clamp(S.offs[i].loy+v,0,100)};
 const AF=f=>!!S.facs[f]&&S.facs[f].alive;
 const relBoth=(a,b,v)=>{for(const[x,y]of[[a,b],[b,a]])if(S.facs[x]&&S.facs[y])S.facs[x].rel[y]=clamp((S.facs[x].rel[y]??50)+v,0,100)};
@@ -3864,6 +4805,7 @@ const SCEN_EV={
     log(`복양에서 사라졌던 조조가 살아 돌아왔다! ${nm(old)}이(가) 군권을 돌려주고, 조조가 다시 세력을 이끈다.`,null,'big');
     if(S.player==='cao')S.props.push({k:'event',t:'조조의 귀환',d:'여남의 산중에 숨어 있던 조조가 남은 장수들 앞에 나타났다. "내가 아직 살아 있다. 연주는 반드시 되찾는다." 흩어졌던 군심이 다시 하나로 모인다.'});return}
    Object.assign(o,{st:'ronin',found:true});log('복양에서 사라졌던 조조가 여남 일대에 나타났다는 소문이 돈다.',null,'big')}}};
+Object.assign(SCEN_EV,SCEN_EV2);
 function scenEvents(){(S.sev||[]).forEach(ev=>{if(ev.done||S.T<ev.at)return;const E=SCEN_EV[ev.id];if(!E){ev.done=1;return}if(!E.need()){if(S.T>ev.at+36)ev.done=1;return}ev.done=1;
  if(E.auto){E.run();return}
  const F=S.facs[E.fac];if(!F||!F.alive)return;
@@ -4136,7 +5078,7 @@ function initSys(sc){SYSC={};S.day=0;Object.assign(S,{eid:1,ev:[],evs:{},wars:[]
  ITEMS.forEach(([id,n,ty,b,src])=>{let own=itemSeat(id);if(!own)for(const x of src.split('|')){if(!x)continue;if(x[0]==='@'){own={o:'hid',v:x.slice(1)};break}const i=resolve(x,S.y);if(i>=0&&['free','ronin'].includes(S.offs[i].st)){own={o:'off',v:i};break}}
   if(!own)own={o:'hid',v:CITY[Math.floor(h01(ITEMS.findIndex(a=>a[0]===id),S.y)*NC)][0]};S.it[id]=own;if(own.o==='off')equipBest(own.v)});
  Object.values(S.facs).forEach(F=>{const n=HEIR0[nm(F.ruler)];if(!n)return;const i=resolve(n,S.y);if(i>=0&&i!==F.ruler&&S.offs[i].f===F.id&&S.offs[i].st==='free')F.heir=i});
- (WAR0[S.scen]||'').split(' ').forEach(t=>{const[a,b]=t.split('-');if(S.facs[a]&&S.facs[b]&&hostile(a,b)){S.wars.push(Object.assign(mkWar(a,b,null),{ini:1}));S.facs[a].rel[b]=Math.min(28,S.facs[a].rel[b]??50);S.facs[b].rel[a]=Math.min(28,S.facs[b].rel[a]??50)}});
+ (WAR0[S.scen]||sc.war||'').split(' ').forEach(t=>{const[a,b]=t.split('-');if(S.facs[a]&&S.facs[b]&&hostile(a,b)){S.wars.push(Object.assign(mkWar(a,b,null),{ini:1}));S.facs[a].rel[b]=Math.min(28,S.facs[a].rel[b]??50);S.facs[b].rel[a]=Math.min(28,S.facs[b].rel[a]??50)}});
  for(const a in S.facs)for(const b in S.facs)if(a<b&&hostile(a,b)&&(S.facs[a].rel[b]??50)<=15&&!warOf(a,b))S.wars.push(Object.assign(mkWar(a,b,null),{ini:1}));SYSC.w=null}
 /* 불러온 저장에 새 필드가 없으면 기본값으로 채운다 */
 /* 옛 저장의 도시 담당 6자리·지역 담당관을 네 자리로 옮긴다 */
@@ -5801,7 +6743,7 @@ function custGameSheet(){sheet('신장수',()=>`<p class="note" style="margin-to
  let read;sheetFn.after=sb=>{read=custBind(sb,null)};renderSheet();
  sheetFn.on=e=>{const b=e.target.closest('[data-csave]');if(!b)return;const c=read();if(c.err)return toast(c.err);const r=res(C_.addOfficer(S.player,c));saveCustom();codeOff();Object.keys(PTC).forEach(k=>delete PTC[k]);if(r.ok)closeSheet()}}
 function applyOv(txt){let n=0;txt.split(/\n/).forEach(l=>{const a=l.trim().split(/[\s,\t]+/);if(a.length<6)return;const v=a.slice(1,6).map(Number);if(v.some(x=>!(x>=0&&x<=150)))return;STAT_OV[a[0]]=v;if(S)S.offs.forEach((o,i)=>{if(nm(i)===a[0]){o.ov=v.slice();n++}});else n+=ROS.filter(r=>r.n===a[0]).length});store.set('mk3.ov',JSON.stringify(STAT_OV));Object.keys(PTC).forEach(k=>delete PTC[k]);return n}
-$('menuBtn').onclick=()=>modal(`<h2>메뉴</h2><div class="menu"><button class="btn" data-m="sys">저장 · 불러오기 · 설정</button><button class="btn" data-m="cust">신장수 등록</button><button class="btn" data-m="help">도움말</button><button class="btn ghost" data-close="1">닫기</button></div>`,b=>{closeModal();if(b.dataset.m==='info')infoSheet();else if(b.dataset.m==='sys')sysSheet();else if(b.dataset.m==='cust')custGameSheet();else if(b.dataset.m==='help')helpSheet()});
+$('menuBtn').onclick=()=>modal(`<h2>메뉴</h2><div class="menu"><button class="btn" data-m="sys">저장 · 불러오기 · 설정</button><button class="btn" data-m="cust">신장수 등록</button>${(SCENARIOS.find(s=>s.id===S.scen)||{}).iff?'<button class="btn" data-m="story">시나리오 이야기</button>':''}<button class="btn" data-m="help">도움말</button><button class="btn ghost" data-close="1">닫기</button></div>`,b=>{closeModal();if(b.dataset.m==='info')infoSheet();else if(b.dataset.m==='sys')sysSheet();else if(b.dataset.m==='cust')custGameSheet();else if(b.dataset.m==='help')helpSheet();else if(b.dataset.m==='story'){const sc=SCENARIOS.find(s=>s.id===S.scen);modal(`<h2>${esc(sc.t)}</h2><p>${esc(sc.d)}</p>${scStory(sc)}<div class="mb"><button class="btn pri" data-close="1">닫기</button></div>`)}});
 document.querySelectorAll('#nav [data-cmd]').forEach(b=>b.onclick=()=>{if(busy)return;({news:()=>newsSheet(),court:()=>courtSheet(),fac:()=>factionSheet('sum'),tal:()=>talSheet(),plot:()=>plotSheet(),dip:dipSheet})[b.dataset.cmd]()});
 
 /* ── 바로가기 ── */
@@ -5891,7 +6833,7 @@ function props(){const p=S.props[0];if(!p)return;if(prop2(p))return;
   <p class="note">${ROS[j].pe==='의리'?'의리를 중시해 쉽게 마음을 바꾸지 않아요.':ROS[j].pe==='실리'?'이익을 따지는 성격이라 조건이 좋으면 넘어올 수 있어요.':'야망이 커서 출세할 길이 보이면 움직여요.'} 처형하면 다른 세력과의 관계가 나빠져요.</p>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px"><button class="btn pri" data-c="recruit" style="grid-column:1/-1">설득해서 등용 (${capRecruitP(S.player,j)}%)</button><button class="btn" data-c="release">석방</button>${back?'<button class="btn" data-c="return">본국에 반환</button>':''}<button class="btn ghost" data-c="execute">처형</button><button class="btn ghost" data-c="keep">나중에 결정</button></div>`,
   b=>{if(!b.dataset.c)return;closeModal();if(b.dataset.c!=='keep'){const r=C_.captive(S.player,j,b.dataset.c);if(r&&r.msg)toast(r.msg)}else toast('인재 → 포로에서 언제든 처분할 수 있어요');hud();setTimeout(props,250)});return}
- if(p.k==='event'){S.props.shift();modal(`<h2>${esc(p.t)}</h2><p>${esc(p.d)}</p><div class="mb"><button class="btn pri" data-close="1">확인</button></div>`);$('modal').addEventListener('click',()=>setTimeout(props,200),{once:true});return}
+ if(p.k==='event'){S.props.shift();modal(`<h2>${esc(p.t)}</h2><p>${esc(J(p.d))}</p><div class="mb"><button class="btn pri" data-close="1">확인</button></div>`);$('modal').addEventListener('click',()=>setTimeout(props,200),{once:true});return}
  modal(`<div style="display:flex;gap:12px;align-items:center">${S.facs[p.f]?pt(S.facs[p.f].ruler,56,S.facs[p.f].col):''}<div><h2>${esc(p.t)}</h2></div></div><p>${esc(p.d)}</p><div class="mb"><button class="btn ghost" data-n="1">거절</button><button class="btn pri" data-y="1">수락</button></div>`,b=>{if(b.dataset.y||b.dataset.n){closeModal();const r=propAnswer(p,!!b.dataset.y);if(r)toast(r);dirty=1;hud();draw();setTimeout(props,250)}})}
 function ending(){const w=S.over.win;modal(`<h2>${w?'천하통일':'세력 멸망'}</h2><p>${w?`${S.y}년, ${esc(nm(S.facs[S.player].ruler))}이(가) 마침내 천하를 하나로 모았다. 오랜 난세가 막을 내린다.`:`${S.y}년 ${S.m}월, 우리 세력은 역사의 뒤안길로 사라졌다.`}</p><p class="mute">시나리오 「${esc(SCENARIOS.find(s=>s.id===S.scen).t)}」 · ${S.T}순 경과</p><div class="mb"><button class="btn pri" data-t="1">처음 화면으로</button></div>`.replace(/이\(가\)/,m=>J('다'+m).slice(1)),b=>{if(b.dataset.t){closeModal();store.del('mk3.auto');showTitle()}})}
 
@@ -5900,6 +6842,16 @@ function saveText(){const t=serialize();const meta=JSON.stringify({t:`${facName(
 function autosave(){store.set('mk3.auto',saveText())}
 
 /* ── 타이틀 ── */
+/* 가상 시나리오의 배경: 갈라진 곳 · 지금의 형세 · 달라진 운명 */
+function scStory(sc){if(!sc.iff)return'';const y=i=>BASE_ROS[i].d,L=fateLife(sc);(sc.lf||'').split(' ').forEach(t=>{if(!t)return;const[n,v]=t.split(':');const i=resolve(n,sc.y);if(i>=0)L[i]=+v});
+ const fc={};sc.f.forEach(l=>{const a=l.split('|');fc[a[0]]=[a[2],PALETTE[a[1]]]});
+ const G0=fateOf(sc),cnt=k=>G0.filter(g=>g.k===k).reduce((a,g)=>a+g.who.length,0);
+ const who=(g,w)=>`<b>${esc(w.n)}</b>${g.k==='+'&&w.i>=0?`<i>${y(w.i)}→${L[w.i]||y(w.i)}</i>`:''}`;
+ const row=g=>`<div class="ft"><p class="fw">${g.who.map(w=>who(g,w)).join(' ')}</p><p>${g.k==='>'?`<span class="fd" style="background:${fc[g.f]?fc[g.f][1]:'#888'}"></span>${esc(fc[g.f]?fc[g.f][0]:'')} · `:''}${esc(g.why)}</p></div>`;
+ const seen=new Set();G0.forEach(g=>g.who.forEach(w=>seen.add(w.i)));const rest=Object.keys(L).map(Number).filter(i=>!seen.has(i)&&L[i]>y(i)&&BASE_ROS[i].a<=sc.y+25).sort((a,b)=>BASE_ROS[b].s0.reduce((p,q)=>p+q)-BASE_ROS[a].s0.reduce((p,q)=>p+q));
+ const sec=(k,t)=>{const r=G0.filter(g=>g.k===k);return r.length?`<div class="sec">${t}</div>${r.map(row).join('')}`:''};
+ const fate=sec('+','살아남은 사람')+sec('-','이미 죽은 사람')+sec('>','다른 세력에 있는 사람')+sec('~','재야로 흩어진 사람')+(rest.length?`<div class="sec">정해진 죽음이 사라진 사람</div><div class="ft"><p>역사에서 싸움이나 처형으로 죽은 ${rest.length}명도 이 세계에서는 그 해에 죽는다고 정해져 있지 않아요. 병으로 죽은 사람의 몰년은 그대로예요.</p><p class="fw">${rest.slice(0,14).map(i=>`<b>${esc(BASE_ROS[i].n)}</b><i>${y(i)}→${L[i]}</i>`).join(' ')}${rest.length>14?' …':''}</p></div>`:'');
+ return`<div class="stry">${fold('갈라진 곳',`<div class="hv"><p><small>역사</small>${esc(sc.hs||'')}</p><p><small>여기서는</small>${esc(sc.iv||'')}</p></div>${sc.st?`<ol>${sc.st.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}`,esc(SC_IF[sc.id]||''))}${sc.jq?fold('정세',sc.jq.map(x=>{const k=x.indexOf(': ');return`<div class="ft"><p><b>${esc(x.slice(0,k))}</b> ${esc(x.slice(k+2))}</p></div>`}).join('')):''}${fold('달라진 운명',fate,[['+','생존'],['-','사망'],['>','이동'],['~','재야']].filter(([k])=>cnt(k)).map(([k,t])=>t+' '+cnt(k)).join(' · '))}</div>`}
 let tState={step:'menu',scen:null,fac:null,life:true};
 function showTitle(){S=null;busy=false;$('game').hidden=true;$('title').hidden=false;tState.step='menu';renderTitle()}
 /* 검색: 입력칸은 그대로 두고 목록만 바꾼다 (한글 조합이 끊기지 않게) */
@@ -5907,14 +6859,14 @@ function liveList(id,html){const el=$(id);if(!el)return;const d=document.createE
 function renderTitle(into){const tw=into||$('tw');const st2=tState;if(!into){const el=$('title'),sub=st2.step!=='menu';el.classList.toggle('sub',sub);if(el._s!==st2.step){el._s=st2.step;el.scrollTop=0}}
  if(st2.step==='menu'){let auto=store.get('mk3.auto'),meta=null;try{meta=auto&&JSON.parse(auto.slice(0,400).match(/"meta":(\{[^}]*\})/)[1])}catch(e){}
   tw.innerHTML=`<div class="menu">${meta?`<button class="btn pri" data-t="cont">이어하기 <small>${esc(meta.t)}</small></button>`:''}<button class="btn ${meta?'':'pri'}" data-t="new">새로 시작</button><button class="btn" data-t="load">불러오기</button><button class="btn ghost" data-t="ov">능력치 가져오기</button><button class="btn ghost" data-t="cust">신장수 관리 <small>${CUSTOM.length}명</small></button><button class="btn ghost" data-t="cred">크레딧 · 라이선스</button></div><p class="note" style="text-align:center;margin-top:18px">수묵으로 그린 천하에서 땅을 칠하고, 병참을 잇고, 인재를 모아 난세를 끝내세요.</p>`}
- else if(st2.step==='scen'){tw.innerHTML=`<button class="back" data-t="menu">‹ 처음으로</button><h2>시나리오</h2>${[0,1].map(q=>`<div class="sec">${q?'가상 (IF)':'역사'}</div>${SCENARIOS.filter(s=>!!s.iff===!!q).map(s=>`<button class="scn" data-s="${s.id}"><span class="yr">${s.y}</span><b>${s.iff?'<span class="iftag">IF</span> ':''}${s.t}</b><p>${esc(s.d)}</p></button>`).join('')}`).join('')}`}
+ else if(st2.step==='scen'){tw.innerHTML=`<button class="back" data-t="menu">‹ 처음으로</button><h2>시나리오</h2>${[0,1].map(q=>`<div class="sec">${q?'가상 (IF)':'역사'}</div>${SCENARIOS.filter(s=>!!s.iff===!!q).sort((a,b)=>a.y*12+a.m-b.y*12-b.m).map(s=>`<button class="scn" data-s="${s.id}"><span class="yr">${s.y}</span><b>${esc(s.t)}</b><p>${esc(s.iff?SC_IF[s.id]:s.d)}</p></button>`).join('')}`).join('')}`}
  else if(st2.step==='fac'){const sc=SCENARIOS.find(s=>s.id===st2.scen);const fs=sc.f.map(x=>{const[id,col,ruler,cs,os]=x.split('|');const n=cs.split(' ').length;return{id,col:PALETTE[col],ruler,cap:cs.split(' ')[0],n,o:os.split(' ').filter(t=>!t.includes('?')).length}}).sort((a,b)=>b.n-a.n);
-  if(!st2.fac||!fs.some(f=>f.id===st2.fac))st2.fac=fs[0].id;
-  tw.innerHTML=`<button class="back" data-t="scen">‹ 시나리오</button><h2>${sc.y}년 ${sc.m}월 · ${sc.t}</h2><p class="note" style="margin-top:-4px">${esc(sc.d)}</p><div class="opts"><button class="chip" data-life="1" aria-pressed="${st2.life}">수명: 사실</button><button class="chip" data-life="0" aria-pressed="${!st2.life}">수명: 가상(죽지 않음)</button></div>
+  if(!st2.fac||!fs.some(f=>f.id===st2.fac))st2.fac=fs[0].id;const op=[...tw.querySelectorAll('details[open]')].map(x=>x.dataset.fd);
+  tw.innerHTML=`<button class="back" data-t="scen">‹ 시나리오</button><h2>${sc.y}년 ${sc.m}월 · ${sc.t}</h2><p class="note" style="margin-top:-4px">${esc(sc.d)}</p>${scStory(sc)}<div class="opts"><button class="chip" data-life="1" aria-pressed="${st2.life}">수명: 사실</button><button class="chip" data-life="0" aria-pressed="${!st2.life}">수명: 가상(죽지 않음)</button></div>
   <button class="fc" data-t="newfac" style="border-style:dashed"><span class="pt" style="width:48px;height:48px;display:grid;place-items:center;font:800 24px var(--disp);color:var(--gold2)">＋</span><div class="nmx"><b>신세력으로 시작</b><span>신장수를 군주로 빈 도시에서 일어선다</span></div></button>
-  ${fs.map(f=>{const ri=resolve(f.ruler,sc.y);const D=(DIFF[sc.id]||{})[f.id]||{g:3,surv:1};const lv=[null,['e','매우 쉬움'],['e','쉬움'],['','보통'],['h','어려움'],['h','매우 어려움']][D.g];return`<button class="fc" data-f="${f.id}" aria-pressed="${st2.fac===f.id}" style="${bandC(f.col)}">${pt(ri,48,f.col)}<div class="nmx"><b>${esc(f.ruler)}</b><span>${esc(f.cap)} · 도시 ${f.n} · 무장 ${f.o} · 생존 ${Math.round(D.surv*100)}%</span></div><span class="lv ${lv[0]}">${lv[1]}</span></button>`}).join('')}
+  ${fs.map(f=>{const ri=resolve(f.ruler,sc.y);const D=(DIFF[sc.id]||{})[f.id]||{g:3,surv:1};const lv=[null,['e','매우 쉬움'],['e','쉬움'],['','보통'],['h','어려움'],['h','매우 어려움']][D.g];return`<button class="fc" data-f="${f.id}" aria-pressed="${st2.fac===f.id}" style="${bandC(f.col)}">${pt(ri,48,f.col)}<div class="nmx"><b>${esc(f.ruler)}</b><span>${esc(f.cap)} · 도시 ${f.n} · 무장 ${D.o||f.o} · 생존 ${Math.round(D.surv*100)}%</span>${sc.nt&&sc.nt[f.id]?`<span class="nt">${esc(sc.nt[f.id])}</span>`:''}</div><span class="lv ${lv[0]}">${lv[1]}</span></button>`}).join('')}
   <p class="note" style="margin-top:14px">난이도와 생존율은 AI끼리 6년씩 여섯 번 겨룬 모의전 결과예요.</p>
-  <div class="stick"><button class="btn pri" data-t="start">${esc(fs.find(f=>f.id===st2.fac).ruler)}(으)로 천하를 노린다</button></div>`;tw.querySelector('.stick .btn').textContent=J(tw.querySelector('.stick .btn').textContent)}
+  <div class="stick"><button class="btn pri" data-t="start">${esc(fs.find(f=>f.id===st2.fac).ruler)}(으)로 천하를 노린다</button></div>`;tw.querySelector('.stick .btn').textContent=J(tw.querySelector('.stick .btn').textContent);op.forEach(k=>{const x=[...tw.querySelectorAll('details')].find(x=>x.dataset.fd===k);if(x)x.open=true})}
  else if(st2.step==='load'){tw.innerHTML=`<button class="back" data-t="menu">‹ 처음으로</button><h2>불러오기</h2>${[1,2,3].map(n=>{let m=null;try{m=JSON.parse(store.get('mk3.slot'+n).slice(0,400).match(/"meta":(\{[^}]*\})/)[1])}catch(e){}return`<button class="scn" data-ld="${n}" ${m?'':'disabled'}><span class="yr">${n}</span><b>${m?esc(m.t):'비어 있음'}</b></button>`}).join('')}<div class="sec">저장 코드</div><textarea id="tcode" rows="3" style="width:100%"></textarea><button class="btn" data-t="code" style="margin-top:8px;width:100%">코드로 불러오기</button>`}
  else if(st2.step==='newfac'){const sc=SCENARIOS.find(s=>s.id===st2.scen);if(!st2.pre||st2.pre.sid!==sc.id){st2.pre=Object.assign({sid:sc.id},ronins(sc.id));st2.nf={r:null,c:st2.pre.empty[0]||null,m:[],col:null};st2.q=''}
   const P2=st2.pre,NF=st2.nf;buildRos(CUSTOM);const base=BASE_ROS.length;
@@ -5936,6 +6888,7 @@ function renderTitle(into){const tw=into||$('tw');const st2=tState;if(!into){con
  else if(st2.step==='cred'){tw.innerHTML=`<button class="back" data-t="menu">‹ 처음으로</button><h2>크레딧 · 라이선스</h2><div class="notice">이 게임은 코에이테크모의 「삼국지 14」(Romance of the Three Kingdoms XIV)에 대한 존중을 담은 <b>비공식 팬 오마주</b>입니다. 비영리 개인 플레이용이며, 코에이테크모와는 관련이 없고 승인이나 후원을 받지 않았습니다.</div>
  <div class="cred"><h3>오마주 대상</h3><p><b>삼국지 14 / Romance of the Three Kingdoms XIV</b><br>© KOEI TECMO GAMES CO., LTD. 상표와 저작권은 해당 권리자에게 있습니다. 헥스 영토, 병참, 순 단위 진행 같은 게임 규칙과 시스템 구성을 참고했고, 그래픽·초상·지도·화면 디자인·코드는 새로 만들었습니다.</p>
  <h3>무장 능력치</h3><p>통솔·무력·지력·정치·매력, 생몰년, 등장년, 혈연은 플레이어가 직접 작성해 제공한 데이터입니다. 특성 16종과 고유 특성 40개도 플레이어가 작성한 전달서를 그대로 옮긴 것입니다.</p>
+ <h3>가상 시나리오</h3><p>줄거리와 세력 배치는 플레이어가 작성한 문서를 옮겼습니다. 「달라진 운명」은 그 줄거리에 맞춰 이 게임에서 새로 정한 것이라 사료의 기록이 아닙니다.</p>
  <h3>역사 자료</h3><p>도시 인구는 『후한서』 군국지(140년 무렵 호적)를 도시 단위로 나눈 추정치에 시기별 보정을 곱한 값입니다. 인물과 사건은 정사 『삼국지』와 『삼국지연의』를 바탕으로 했습니다.</p>
  <h3>글꼴</h3><p><b>Pretendard</b> © Kil Hyung-jin — SIL Open Font License 1.1<br><b>Hahmlet</b> © Hypertype — SIL Open Font License 1.1</p>
  <h3>제작</h3><p>지도, 수묵 지형, 초상 생성기, 게임 엔진은 이 파일을 위해 새로 작성했습니다.</p></div>`}
@@ -5964,7 +6917,7 @@ $('tw').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)re
  else if(t==='ovreset'){STAT_OV={};store.del('mk3.ov');Object.keys(PTC).forEach(k=>delete PTC[k]);toast('기본 능력치로 돌렸어요');renderTitle()}});
 function startLoaded(o,fresh){load(o);sel=null;$('title').hidden=true;$('game').hidden=false;dirty=1;PATHS=null;Object.keys(PTC).forEach(k=>delete PTC[k]);
  requestAnimationFrame(()=>{resize();const c=S.facs[S.player].cap;const id=S.cities[c]&&S.cities[c].o===S.player?c:facCities(S.player)[0];cam.k=MS>=4?.7:1.0;if(id){focus(G.SI[id].h);select({k:'city',v:id})}hud();
-  if(fresh){autosave();const sc=SCENARIOS.find(s=>s.id===S.scen);flash(`${sc.y}년`,sc.t);setTimeout(()=>modal(`<h2>${esc(sc.t)}</h2><p>${esc(sc.d)}</p><p class="note">우리 도시를 누르고 <b>도시 관리</b>에서 담당을 맡기거나 <b>출진</b>으로 빈 땅과 적 도시를 노리세요. 준비가 끝나면 가운데 붉은 도장 <b>진행</b>을 눌러 열흘을 보내요.</p><div class="mb"><button class="btn pri" data-close="1">시작</button></div>`),700)}else props()})}
+  if(fresh){autosave();const sc=SCENARIOS.find(s=>s.id===S.scen);flash(`${sc.y}년`,sc.t);setTimeout(()=>modal(`<h2>${esc(sc.t)}</h2><p>${esc(sc.d)}</p>${sc.nt&&sc.nt[S.player]?`<p><b>${esc(nm(S.facs[S.player].ruler))}</b> — ${esc(sc.nt[S.player])}</p>`:''}<p class="note">우리 도시를 누르고 <b>도시 관리</b>에서 담당을 맡기거나 <b>출진</b>으로 빈 땅과 적 도시를 노리세요. 준비가 끝나면 가운데 붉은 도장 <b>진행</b>을 눌러 열흘을 보내요.</p><div class="mb"><button class="btn pri" data-close="1">시작</button></div>`),700)}else props()})}
 
 
 /* ───────── 지형 그림 ─────────
