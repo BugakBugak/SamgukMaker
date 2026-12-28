@@ -1757,7 +1757,7 @@ const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘�
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v19.0 (2026-12-28)';
+const CODE_VER='v19.1 (2026-12-28)';
 /* 13개 권역: 상위 지리 분류. 소유 단위가 아니라 집계·표시용 */
 const ZONES=['중원','하북','관중','서량','파촉','형주','양주','강동','영남','요동','만주','몽골 초원','서역 동부'];
 const ZONE_OF={};[['중원','puyang chenliu xuchang runan luoyang xiaopei xiapi langya jinan beihai pingyuan'],['하북','ji beiping jinyang shangdang ye nanpi'],['관중','changan hongnong'],['서량','wuwei tianshui anding'],['파촉','hanzhong zitong chengdu jiangzhou yongan jianning yunnan'],['형주','wan xinye xiangyang shangyong jiangling jiangxia wuling changsha guiyang lingling'],['양주','shouchun lujiang'],['강동','jianye wu kuaiji chaisang jianan'],['영남','nanhai jiaozhi cangwu'],['요동','xiangping']].forEach(([z,c])=>c.split(' ').forEach(id=>ZONE_OF[id]=ZONES.indexOf(z)));
@@ -6989,7 +6989,7 @@ const seaM=(id,m)=>{const z=seaZ(id);return SEAN[m-1]*(1-z)+SEAS[m-1]*z};
 const nxM=()=>S.m%12+1,fdNx=I=>Math.round(I.fN*SEAN[nxM()-1]+I.fS*SEAS[nxM()-1]);
 const seaW=m=>m===5||m===6?'보리':m>=8&&m<=10?'가을':'';
 /* 앞으로 열두 달의 곡식 들고남. mn 가장 아래로 내려가는 폭, k 그때까지 남은 달, end 한 해 뒤의 차이 */
-function foodPlan(f){const p=turnC('fpl'+f,()=>{const I=income(f);let uf=0;S.units.forEach(u=>{if(u.f===f&&!u.rout)uf+=dayUse(u)*30*(u.sup?haulM(u):0)});let c=0,mn=0,k=0;for(let q=1;q<=12;q++){const m=(S.m+q-1)%12+1;c+=I.fN*SEAN[m-1]+I.fS*SEAS[m-1]-I.use-(q<=2?uf:0);if(c<mn){mn=c;k=q}}return{mn,k,end:c,use:I.use,fy:I.fy}});return Object.assign({lo:stTot(f,'fd')+p.mn},p)}
+function foodPlan(f){const p=turnC('fpl'+f,()=>{const I=income(f);let uf=0;S.units.forEach(u=>{if(u.f===f&&!u.rout)uf+=dayUse(u)*30*(u.sup?haulM(u):0)});let c=0,mn=0,k=0;for(let q=1;q<=12;q++){const m=(S.m+q-1)%12+1;c+=I.fN*SEAN[m-1]+I.fS*SEAS[m-1]-I.use-(q<=2?uf:0);if(c<mn){mn=c;k=q}}return{mn,k,end:c,use:I.use,fy:I.fy,uf}});return Object.assign({lo:stTot(f,'fd')+p.mn},p)}
 /* 시작할 때의 창고: 다음 추수까지 먹고 한 달 반쯤 남을 만큼. 금은 거두는 땅과 거느린 사람에 따라 */
 function seatStock(sc){SYSC={};const mul={},mg={};(sc.res||'').split(' ').forEach(t=>{const[f,m]=t.split(':');if(f)mg[f]=+m});(sc.res||'').split(' ').forEach(t=>{const[f,m]=t.split(':');if(f)mul[f]=+m});(sc.fd||'').split(' ').forEach(t=>{const[f,m]=t.split(':');if(f)mul[f]=(mul[f]||1)*+m});S.fl.forEach(f=>{const F=S.facs[f];F.food=0;/* 제 땅이 먹일 수 있는 것보다 훨씬 많은 군사는 처음부터 거느리지 못한다 */{const I=income(f),q=I.fy/Math.max(1,I.use);if(q<.7){const w=clamp(q/.7,.6,1);facCities(f).forEach(c=>{const C=S.cities[c];C.tr=Math.round(Math.max(Math.min(C.tr,3500),C.tr*w))});SYSC={}}}const p=foodPlan(f),I=income(f),m=mul[f]||1;F.food=Math.round(clamp((I.use*1.6-p.mn)*clamp(p.fy/Math.max(1,p.use),.75,1.35),Math.max(3000,I.use*2),I.use*11)*m*pastFood(f));F.gold=Math.round((900+I.g*.85+facOffs(f).length*12)*(mg[f]||1))});for(const c in S.cities)delete S.cities[c].p0;SYSC={}}
 
@@ -8403,13 +8403,15 @@ function ledMe(i,up){if(S.ledT===S.T)return R(0,'이번 순에는 이미 손을 
 
 /* ══ 군주가 듣는 보고 ══ 멀리 있는 고을과 창고의 일은 늦게, 고쳐진 채로 닿는다 */
 const cReal=c=>{const C=S.cities[c];return{T:S.T,tr:Math.round(C.tr),pop:Math.round(C.pop),hs:Math.round(C.hs),ord:Math.round(C.ord),dur:Math.round(C.dur),cm:Math.round(cmOf(c)),gd:Math.round(stAt(c,'gd')),fd:Math.round(stAt(c,'fd')),arm:Math.round(C.arm||0),hrs:Math.round(C.hrs||0),bow:Math.round(C.bow||0)}};
-function cityMail(){if(!newMode()||!isLord()||meF()===NOF)return;const f=meF();if(S.facs[f].wander)return;const q=S.m%3===1,here=new Set(myCities());for(const c of facCities(f)){const C=S.cities[c],g=headOf(c);if(here.has(c)){C.rp=cReal(c);C.rp.k='seen';continue}const v=cReal(c);
+/* 자리에 오르거나 성을 얻으면 먼저 그곳의 장부부터 받아 본다 */
+function rpSeed(f){if(!newMode()||!isLord()||f===NOF||!S.facs[f]||S.facs[f].wander)return;for(const c of facCities(f)){const C=S.cities[c];if(!C.rp){C.rp=cReal(c);C.rp.k='led'}}}
+function cityMail(){if(!newMode()||!isLord()||meF()===NOF)return;const f=meF();if(S.facs[f].wander)return;const q=S.m%3===1,here=new Set(myCities());rpSeed(f);for(const c of facCities(f)){const C=S.cities[c],g=headOf(c);if(here.has(c)){C.rp=cReal(c);C.rp.k='seen';continue}const v=cReal(c);
   if(g!=null&&g!==S.me&&(q||C.lk==null)){const R0=S.me,rk=-(abil(R0,'장부')-46)*.24-(sEye(c)?16:0);const d=decide(g,'고을 보고',[opt('truth',[['곧은 성품',(honI(g)-42)*.42],['그대로 적으면 됨',14]],1),opt('puff',[['인정받고 싶음',offGap(g)*4+3],['거짓을 꺼리지 않음',(46-honI(g))*.36],['들킬 위험',rk]],1),(v.hs<42||v.ord<42)&&opt('hide',[['꾸중이 두려움',8+(48-Math.min(v.hs,v.ord))*.4],['거짓을 꺼리지 않음',(52-honI(g))*.3],['들킬 위험',rk*.6]],1)]);C.lk=d.k;if(d.k!=='truth'){(S.lies=S.lies||[]).push({T:S.T,f,by:g,k:'city',vi:null,v:5,w:3,h:abil(g,'숨김'),t:G.SI[c].n});if(S.lies.length>70)S.lies.shift()}}
   if(C.lk==='puff'){v.pop=Math.round(v.pop*1.05);v.hs=Math.min(96,v.hs+8);v.ord=Math.min(96,v.ord+10);v.tr=Math.round(v.tr*1.07);v.fd=Math.round(v.fd*1.08)}else if(C.lk==='hide'){v.hs=Math.max(v.hs,51);v.ord=Math.max(v.ord,53)}(C.rq=C.rq||[]).push([S.T+mailT(c,whereC(S.me)),v])}}
 const sEye=c=>(S.eyes||[]).some(e=>e.c===c)||S.eyV&&S.eyV[c]!=null&&S.T-S.eyV[c]<6;
 function mailCity(){if(!isLord()||meF()===NOF)return;delete S.fh;for(const c of facCities(meF())){const C=S.cities[c];if(C.rq)C.rq=C.rq.filter(x=>x[0]>S.T||(C.rp=x[1],false));if(S.eyV&&S.eyV[c]===S.T)C.rp=Object.assign(cReal(c),{k:'eye'})}}
 /* 창고의 합계: 내가 있는 도시는 눈으로 보고, 다른 도시는 올라온 보고를 더한다 */
-function treSee(){if(!newMode()||!isLord()||meF()===NOF)return null;const f=meF(),F=S.facs[f];if(F.wander)return null;const here=whereC(S.me);let g=F._gd||0,d=F._fd||0,n=0;for(const c of facCities(f)){const r=c===here?null:S.cities[c].rp;if(r&&r.gd!=null){g+=r.gd;d+=r.fd;n=1}else{g+=S.cities[c].gd||0;d+=S.cities[c].fd||0}}return{gold:Math.round(g),food:Math.round(d),old:n}}
+function treSee(){if(!newMode()||!isLord()||meF()===NOF)return null;const f=meF(),F=S.facs[f];if(F.wander)return null;const q=stSee(f),my=myCities();q.old=facCities(f).some(c=>!my.includes(c)&&S.cities[c].rp)?1:0;return q}
 
 /* ══ 가족 ══ 군주 곁에 남은 가족은 마음을 붙든다 */
 const kinL=(i,f)=>facOffs(f).filter(k=>k!==i&&(ROS[k].fam===ROS[i].fam&&relv(i,k)>=0||S.tk.some(t=>(t.k==='혼인'||t.k==='양자')&&(t.a===i&&t.b===k||t.b===i&&t.a===k))));
@@ -8614,6 +8616,9 @@ let UIC=null;
 const payFor=id=>{const c=PAY||UIC&&UIC(id);return c&&S.cities[c]&&S.cities[c].o===id?c:null};
 function stGet(F,k){const id=F.id,at=payFor(id);if(at){const C=S.cities[at];return C[stK(C,k)]||0}return stTot(id,k)}
 function stTot(id,k){const F=S.facs[id];if(!F)return 0;if(!S.sto)return k==='gd'?F.gold:F.food;let t=F['_'+k]||0;for(let q=0;q<NC;q++){const C=S.cities[SITES[q].id];if(C.o===id)t+=C[k]||0}return t}
+/* 화면에 보일 합계: 도시마다 보이는 값을 그대로 더한다. 둘러싸인 성안의 군량도 들어간다. 길 위의 짐은 닿기 전까지 빼고 따로 알린다 */
+const seeAt=(c,k)=>{const C=S.cities[c];if(!C)return null;if(newMode()&&isLord()&&!myCities().includes(c)){const r=C.rp;return r&&r[k]!=null?r[k]:null}return stAt(c,k)};
+function stSee(f){const F=S.facs[f],r={gold:F._gd||0,food:F._fd||0,gn:0,gnC:[],un:[],wg:0,wf:0,wn:0};for(const c of facCities(f)){const g=seeAt(c,'gd'),d=seeAt(c,'fd');if(d==null){r.un.push(c);continue}r.gold+=Math.round(g||0);r.food+=Math.round(d);if(S.cities[c].gn!=null){r.gn+=Math.round(d);r.gnC.push(c)}}(S.mov||[]).forEach(m=>{if(m.f===f&&m.cg&&(m.cg.gd||m.cg.fd)){r.wg+=Math.round(m.cg.gd||0);r.wf+=Math.round((m.cg.fd||0)*(1-(m.ls||0)));r.wn++}});r.gold=Math.round(r.gold);r.food=Math.round(r.food);return r}
 function stSet(F,k,v){if(!isFinite(v))return;const id=F.id,at=payFor(id);if(at){const C=S.cities[at];C[stK(C,k)]=v;return}stMove(id,k,v-stTot(id,k))}
 /* d 만큼 넣거나 뺀다. 뺄 때는 at, 지닌 것, 본거지, 많은 곳 차례 */
 function stMove(f,k,d,at){const F=S.facs[f];if(!d)return;const t=tres(f);if(d>0){const c=at&&S.cities[at]&&S.cities[at].o===f?at:t;if(c)S.cities[c][stK(S.cities[c],k)]=(S.cities[c][stK(S.cities[c],k)]||0)+d;else F['_'+k]=(F['_'+k]||0)+d;return}
@@ -8624,7 +8629,7 @@ function spreadStock(F,g,fd){const cs=[];for(let q=0;q<NC;q++){const c=SITES[q].
 function storeInit(){S.sto=1;PAY=null;for(const id in S.cities){const C=S.cities[id];if(!C.o){C.gd=C.gd??Math.round(60+C.pop/9000);C.fd=C.fd??Math.round(500+C.tr*.5)}}S.fl.forEach(f=>{const F=S.facs[f],p=storeFac(F);if(p)spreadStock(F,p[0],p[1])});SYSC={}}
 seatStock=(g=>function(sc){g(sc);storeInit()})(seatStock);
 facInit=(g=>function(F,...a){const r=g(F,...a);/* 새로 일어난 세력만. 저장을 읽을 때도 불리는데, 그때는 _gd 가 이미 있다 */if(S&&S.sto&&F._gd==null){const p=storeFac(F);if(p){F._gd=(F._gd||0)+p[0];F._fd=(F._fd||0)+p[1]}}return r})(facInit);
-load=(g=>function(o){PAY=null;const old=!o.sto;g(o);if(old){S.fl.forEach(f=>{const F=S.facs[f];if(F){delete F._gd;delete F._fd}});storeInit()}else S.fl.forEach(f=>storeFac(S.facs[f]))})(load);
+load=(g=>function(o){PAY=null;const old=!o.sto;g(o);if(old){S.fl.forEach(f=>{const F=S.facs[f];if(F){delete F._gd;delete F._fd}});storeInit()}else S.fl.forEach(f=>storeFac(S.facs[f]));if(S.me!=null&&newMode()&&isLord())rpSeed(meF())})(load);
 
 /* ── 도시마다 드나드는 것 ── 거둔 것은 그 도시로, 군사의 밥과 녹도 그 도시에서. 장수의 봉록과 정책은 본거지에서 */
 function cityFlow(f,I){return turnC('cfl'+f,()=>{I=I||income(f);const B=I.by||{},t=tres(f),R={},ts=.0105;let sal=0;for(const c of facCities(f)){const C=S.cities[c],b=B[c]||{g:0,fN:0,fS:0};let hu=0;S.units.forEach(u=>{if(u.f===f&&u.home===c)hu+=u.tr});const s=(C.tr+hu)*ts;sal+=s;R[c]={g:b.g,fN:b.fN,fS:b.fS,fd:b.fN*SEAN[S.m-1]+b.fS*SEAS[S.m-1],use:C.gn!=null?0:C.tr*.135,sal:s,hu}}/* 장수의 봉록은 그 사람이 있는 고을에서, 시정에 드는 금은 본거지에서 */const L=facOffs(f),ow=Math.max(0,I.sal-sal);if(ow&&L.length){let W=0;const w={};L.forEach(i=>{const o=S.offs[i],c=o.c&&R[o.c]?o.c:t,v=20+(tOf(i)?OGR[tOf(i).g].s:0)+(o.pg?PEER[o.pg].s:0);W+=v;w[c]=(w[c]||0)+v});for(const c in w)if(R[c])R[c].sal+=ow*w[c]/W}if(t&&R[t])R[t].sal+=I.pc;return R})}
@@ -9627,7 +9632,7 @@ function factionSheet(tab0){const P=S.player,F=S.facs[P];const SUB={war:1,pol:1,
  sheet(`${nm(F.ruler)} 세력`,tab=>(SUB[tab]?'<button class="bk" data-go="more">‹ 더보기</button>':'')+facTab(tab),[['sum','할 일'],['cities','도시'],['units','부대'],['rule','통치'],['more','더보기']]);
  sheetFn.par=Object.fromEntries(Object.keys(SUB).map(k=>[k,'more']));
  function facTab(tab){
-  if(tab==='sum'){const I=income(P),n=facCities(P).length;let uf=0;S.units.forEach(u=>{if(u.f===P)uf+=Math.round(u.tr*.004*30)});const tl=todoList();
+  if(tab==='sum'){const I=income(P),n=facCities(P).length;const uf=Math.round(foodPlan(P).uf||0);const tl=todoList();
    const ng=I.g-I.sal-I.pc,nf=I.fd-I.use-uf,sg=v=>(v<0?'-':'+')+man(Math.abs(v));const td=([k,ic,t,d,go])=>`<button class="todo" data-go="${go}"><i class="${k}">${ic}</i><div><b>${esc(t)}</b><span>${esc(d)}</span></div><span class="go"></span></button>`;
    return`${tl.slice(0,4).map(td).join('')||'<p class="note">지금 급한 일은 없어요.</p>'}${tl.length>4?fold('다른 할 일',tl.slice(4).map(td).join(''),tl.length-4+'개'):''}
     ${fold('세력 정보',`<dl class="kv"><dt>작위</dt><dd>${esc(facTitle(P))}${empHolder()===P?' · 천자 옹립':''}</dd><dt>명성</dt><dd>${fmt(F.fame)}</dd><dt>규모</dt><dd>도시 ${n} · 무장 ${facOffs(P).length} · 부대 ${S.units.filter(u=>u.f===P).length} · 국력 ${man(power(P))}</dd><dt>금</dt><dd>수입 ${fmt(I.g)} − 봉록·군비 ${fmt(I.sal)} − 시정 ${fmt(I.pc)}</dd><dt>군량</dt><dd>다음 달 ${man(fdNx(I))} − 도시 ${man(I.use)} − 부대 ${man(uf)}<br>한 해 평균 ${man(I.fy)} · 앞으로 가장 적을 때 ${(q=>`${(S.m+q.k-1)%12+1}월 ${q.lo<0?'−':''}${man(Math.abs(q.lo))}`)(foodPlan(P))}</dd></dl>`)}`}
@@ -9656,7 +9661,7 @@ function hud(){const P=S.player,F=S.facs[P];const I=income(P);ctDot();
  const SC=SCENARIOS.find(s=>s.id===S.scen);$('hName').textContent=`${nm(F.ruler)} 세력`;$('hRank').textContent=`${facTitle(P)}${empHolder()===P?' · 천자 옹립':''}`;
  $('hDate').innerHTML=`${S.y}년 ${S.m}월<small>${'상중하'[S.x]}순 · ${['봄','여름','가을','겨울'][Math.floor((S.m-1)/3)]}</small>`;
  const tr=power(P);
- const net=I.g-I.sal-I.pc,fn=fdNx(I)-I.use;const sg=v=>(v<0?'-':'+')+man(Math.abs(v));
+ const net=I.g-I.sal-I.pc,fn=fdNx(I)-I.use-(foodPlan(P).uf||0);const sg=v=>(v<0?'-':'+')+man(Math.abs(v));
  const nu=S.units.filter(u=>u.f===P).length;
  $('hRes').innerHTML=`<button class="g" data-h="sum" aria-label="금"><i>金</i>${man(F.gold)}<span class="${net<0?'bad':''}">${sg(net)}</span></button><button class="f" data-h="sum" aria-label="군량"><i>糧</i>${man(F.food)}<span class="${fn<0?'bad':''}">${sg(fn)}</span></button><button class="t" data-h="units" aria-label="병력과 부대"><i>兵</i>${man(tr)}${nu?`<span>출진 ${nu}</span>`:''}</button><button class="m" data-h="cities" aria-label="도시"><i>城</i>${facCities(P).length}</button>`;newsDot();hudH()}
 document.querySelector('#hud .who').onclick=$('hPt').onclick=()=>{if(!busy)factionSheet('sum')};
@@ -10917,8 +10922,10 @@ const inTab=()=>{const l=(S.intel[S.player]||[]).slice().sort((a,b)=>b.T-a.T).sl
 rankSheet=(g=>function(t0){g(t0);const f=S.player,T=newMode()&&f&&!S.facs[f].wander&&!isLord()?tOf(S.me):null,ex=T?[T.id==='gc'&&['ld','공적 장부'],['jb','gs','ss','zj'].includes(T.id)&&['in','첩보']].filter(Boolean):[];if(!ex.length||!sheetFn)return;const s=sheetFn,fn=s.fn,on=s.on;s.tabs=(s.tabs||[]).concat(ex);s.fn=t=>t==='ld'?mrBox()+ledTab():t==='in'?inTab():fn(t);s.on=e=>{const b=e.target.closest('button');if(b&&b.dataset.ld)return ledAsk(+b.dataset.ld);return on&&on(e)};renderSheet()})(rankSheet);
 
 /* ── 군주가 듣는 값 ── */
-hud=(g=>function(){g();const q=newMode()&&isLord()&&!nl()?treSee():null;if(!q)return;const set=(c,v)=>{const b=document.querySelector(`#hRes .${c}[data-h="sum"]`);if(b&&b.childNodes[1]&&b.childNodes[1].nodeType===3)b.childNodes[1].nodeValue=man(v)};set('g',q.gold);set('f',q.food)})(hud);
-const repW=id=>{const r=S.cities[id].rp;return r?r.k==='seen'?'눈으로 본 형편':r.k==='eye'?`보낸 사람이 살핀 형편 (${dateOfT(r.T)})`:`${dateOfT(r.T)}에 적어 올린 보고`:''};
+/* 위에 보이는 금과 군량은 도시마다 보이는 값의 합이다. 큰 수도 천 단위까지 보여 준다 */
+const manH=n=>n>=1e5&&n<1e6?(n/1e4).toFixed(1).replace(/\.0$/,'')+'만':man(n);
+hud=(g=>function(){g();if(newMode()&&(nl()||!isLord())||!S.sto||!S.facs[S.player]||!isLord())return;const q=stSee(S.player);const set=(c,v)=>{const b=document.querySelector(`#hRes .${c}[data-h="sum"]`);if(b&&b.childNodes[1]&&b.childNodes[1].nodeType===3)b.childNodes[1].nodeValue=manH(v)};set('g',q.gold);set('f',q.food)})(hud);
+const repW=id=>{const r=S.cities[id].rp;return r?r.k==='seen'?'눈으로 본 형편':r.k==='led'?`${dateOfT(r.T)}에 받아 본 장부`:r.k==='eye'?`보낸 사람이 살핀 형편 (${dateOfT(r.T)})`:`${dateOfT(r.T)}에 적어 올린 보고`:''};
 cityView=(g=>function(cid){g(cid);if(!newMode()||!isLord()||S.cities[cid].o!==S.player||!sheetFn)return;const fn=sheetFn.fn;sheetFn.fn=t=>{const r=S.cities[cid].rp,h=fn(t);if(!r)return h;const box=`<div class="cs" style="padding:0;margin-top:8px"><div>인구<b>${man(r.pop)}</b></div><div>민심<b>${r.hs}</b></div><div>치안<b>${r.ord}</b></div></div><p class="note" style="margin:6px 0 0">${repW(cid)}</p>`,k=h.indexOf('<div class="sec">');return k<0?h+box:h.slice(0,k)+box+h.slice(k)};renderSheet()})(cityView);
 
 /* ── 주인공에게 온 일 ── */
@@ -10945,7 +10952,7 @@ addEventListener('unhandledrejection',()=>{if(!busy)return;busy=false;skip=false
 /* ══ 곳간과 수송 화면 ══ */
 /* 화면이 보는 곳간: 도시 화면에서는 그 도시, 그 밖의 창에서는 세력의 일을 치르는 본거지. 아무것도 열지 않으면 합계 */
 let CTOT=0;UIC=id=>{if(busy||CTOT||!S.sto||id!==S.player)return null;const s=!$('sheet').hidden&&sheetFn,c=s&&s.cid;if(c&&S.cities[c]&&S.cities[c].o===id)return c;return s||!$('modal').hidden?tres(id):null};
-const stAll=fn=>{CTOT++;try{return fn()}finally{CTOT--}};
+const stAll=fn=>{const p=PAY;PAY=null;CTOT++;try{return fn()}finally{CTOT--;PAY=p}};
 hud=(g=>function(){return stAll(g)})(hud);
 const cityUI=g=>function(cid,...a){const p=sheetFn;if(p)p.cid=cid;const r=atPay(S.cities[cid]&&S.cities[cid].o===S.player?cid:null,()=>g(cid,...a));if(sheetFn&&sheetFn!==p){sheetFn.cid=cid;renderSheet()}return r};
 deploySheet=cityUI(deploySheet);levySheet=cityUI(levySheet);supplySheet=cityUI(supplySheet);
@@ -10953,7 +10960,9 @@ citySheet=(g=>function(cid,tab){const r=g(cid,tab);if(sheetFn){sheetFn.cid=cid;r
 
 /* ── 도시 카드의 곳간 줄 ── */
 const monW=p=>p.mon>=6?'반년 넘게 버텨요':p.mon<1?'<span class="bad">이달을 넘기기 어려워요</span>':`<span class="${p.mon<3?'bad':''}">${['','한','두','석','넉','다섯'][p.mon]} 달치</span>`;
-const stLine=c=>{const C=S.cities[c];if(newMode()&&isLord()&&!myCities().includes(c)){const r=C.rp;return r&&r.gd!=null?`금 <b>${man(r.gd)}</b> · 군량 <b>${man(r.fd)}</b> <span class="mute">(${dateOfT(r.T)} 보고)</span>`:''}return`금 <b>${man(stAt(c,'gd'))}</b> · 군량 <b>${man(stAt(c,'fd'))}</b> · ${monW(cityPlan(c))}`};
+/* 위쪽 합계가 어떻게 나온 수인지 적는다 */
+const stSum=P=>{const q=stSee(P),l=[];if(q.gnC.length)l.push(`둘러싸인 ${q.gnC.map(c=>G.SI[c].n).join('·')} 성안의 군량 ${fmt(q.gn)}도 들어 있어요. 포위가 풀릴 때까지 밖으로 꺼내지 못해요`);if(q.wn)l.push(`길 위에 있는 짐(${[q.wg&&`금 ${fmt(q.wg)}`,q.wf&&`군량 ${fmt(q.wf)}`].filter(Boolean).join(', ')})은 닿은 뒤에 더해져요`);if(q.un.length)l.push(`${q.un.map(c=>G.SI[c].n).slice(0,3).join('·')}${q.un.length>3?` 등 ${q.un.length}곳`:''}은(는) 아직 보고가 오지 않아 빠져 있어요`);if(newMode())l.push('멀리 있는 도시는 마지막 보고에 적힌 값이라 지금과 다를 수 있어요');return{q,h:l.map(t=>`<p class="note" style="margin:4px 0">${J0(t)}.</p>`).join('')}};
+const stLine=c=>{const C=S.cities[c];if(newMode()&&isLord()&&!myCities().includes(c)){const r=C.rp;return r&&r.gd!=null?`금 <b>${fmt(r.gd)}</b> · 군량 <b>${fmt(r.fd)}</b> <span class="mute">(${dateOfT(r.T)} 보고)</span>`:''}return`금 <b>${fmt(stAt(c,'gd'))}</b> · 군량 <b>${fmt(stAt(c,'fd'))}</b> · ${monW(cityPlan(c))}`};
 cityNote=(g=>function(c,...a){const C=S.cities[c],h=g(c,...a);if(C.o!==S.player||!S.player)return h;const l=stLine(c);return(l?`<p class="note crn" style="margin-top:8px">${l}</p>`:'')+h})(cityNote);
 const stBox=c=>{const C=S.cities[c],p=cityPlan(c),dv=(k,n,v,x='')=>`<div>${n}<b${x}>${v}</b></div>`;return`<div class="sec" style="margin-top:0">곳간</div><div class="cs" style="padding:0">${dv('gd','금',fmt(stAt(c,'gd')))}${dv('fd','군량',fmt(stAt(c,'fd')))}${dv('m','버티는 달',p.mon>=6?'넉넉':p.mon<1?'이달뿐':p.mon+'달',p.mon<3?' class="bad"':'')}${dv('arm','병장기',man(C.arm||0))}${dv('hrs','군마',man(C.hrs||0))}${dv('bow','활',man(C.bow||0))}</div><div style="margin-top:10px">${btn(`data-haul="${c}"`,'다른 도시로 수송','pri')}</div>`};
 /* 다음 달 살림: 그 도시에서 나가는 녹까지 함께 보인다 */
@@ -10973,13 +10982,16 @@ citySheet=(g=>function(cid,tab){const r=g(cid,tab);const s=sheetFn;if(s&&s.cid==
 cityView=(g=>function(cid){g(cid);const s=sheetFn;if(!s||!newMode()||!isLord()||S.cities[cid].o!==S.player)return;const f0=s.fn,o0=s.on,r=S.cities[cid].rp;s.fn=t=>{const h=f0(t),k=h.indexOf('<div class="sec">방침');const b=`${r&&r.gd!=null?`<div class="cs" style="padding:0;margin-top:8px"><div>금<b>${man(r.gd)}</b></div><div>군량<b>${man(r.fd)}</b></div><div>병장기<b>${man(r.arm||0)}</b></div></div>`:''}<div style="margin-top:10px">${btn('data-haul="1"','물자를 보내게 한다')}</div>`;return k<0?h+b:h.slice(0,k)+b+h.slice(k)};s.on=e=>{if(e.target.closest('[data-haul]'))return haulSheet(cid);return o0&&o0(e)};renderSheet()})(cityView);
 
 /* ── 세력 화면 ── 도시 목록에 곳간을 보인다 */
-factionSheet=(g=>function(t0){g(t0);const s=sheetFn,P=S.player;if(!s||!s.fn)return;const f0=s.fn,o0=s.on;const row=c=>{const p=cityPlan(c,4);return`<button class="ct ct4" data-city="${c}"><span><b>${G.SI[c].n}</b>${c===tres(P)?' <em class="pe pe-실리">본거</em>':''}</span><span class="num"><b>${man(stAt(c,'gd'))}</b></span><span class="num ${p.mon<2?'bad':''}"><b>${man(stAt(c,'fd'))}</b></span><span class="num ${p.mon<3?'bad':'mute'}">${p.mon>=4?'넉넉':p.mon<1?'이달뿐':p.mon+'달'}</span></button>`};
- s.fn=t=>stAll(()=>{const h=f0(t);if(t!=='cities'||!isLord())return h;if(newMode()){const my=new Set(myCities()),cs=facCities(P),v=(c,k)=>my.has(c)?stAt(c,k):(S.cities[c].rp||{})[k];return h+`<div class="sec">도시별 곳간 <small class="mute">올라온 보고대로</small></div><div class="ct ct4 hd2"><span>도시</span><span>금</span><span>군량</span><span>보고</span></div>${cs.map(c=>`<button class="ct ct4" data-city="${c}"><span><b>${G.SI[c].n}</b>${c===tres(P)?' <em class="pe pe-실리">본거</em>':''}</span><span class="num"><b>${v(c,'gd')==null?'—':man(v(c,'gd'))}</b></span><span class="num"><b>${v(c,'fd')==null?'—':man(v(c,'fd'))}</b></span><span class="num mute">${my.has(c)?'여기':S.cities[c].rp?dateOfT(S.cities[c].rp.T).replace(/^\d+년 /,''):'—'}</span></button>`).join('')}`}const cs=facCities(P).sort((a,b)=>(b===tres(P))-(a===tres(P))||cityPlan(a,4).mon-cityPlan(b,4).mon||stAt(b,'fd')-stAt(a,'fd'));return h+`<div class="sec">도시별 곳간 <small class="mute">합계 금 ${fmt(stTot(P,'gd'))} · 군량 ${fmt(stTot(P,'fd'))}</small></div><div class="ct ct4 hd2"><span>도시</span><span>금</span><span>군량</span><span>버팀</span></div>${cs.map(row).join('')}<button class="tg" data-htg="1" aria-pressed="${(S.opt.haul??1)!==0}"><span>저절로 나르기<small>모자란 도시에는 이웃이 보내고, 남는 금은 본거지로 모아요</small></span><i></i></button>`});
+factionSheet=(g=>function(t0){g(t0);const s=sheetFn,P=S.player;if(!s||!s.fn)return;const f0=s.fn,o0=s.on;const row=c=>{const p=cityPlan(c,4);return`<button class="ct ct4" data-city="${c}"><span><b>${G.SI[c].n}</b>${c===tres(P)?' <em class="pe pe-실리">본거</em>':''}</span><span class="num"><b>${fmt(stAt(c,'gd'))}</b></span><span class="num ${p.mon<2?'bad':''}"><b>${fmt(stAt(c,'fd'))}</b></span><span class="num ${p.mon<3?'bad':'mute'}">${p.mon>=4?'넉넉':p.mon<1?'이달뿐':p.mon+'달'}</span></button>`};
+ s.fn=t=>stAll(()=>{const h=f0(t);if(t!=='cities'||!isLord())return h;if(newMode()){const my=new Set(myCities()),cs=facCities(P),v=(c,k)=>my.has(c)?stAt(c,k):(S.cities[c].rp||{})[k];const sm=stSum(P);return h+`<div class="sec" data-stk="1">도시별 곳간 <small class="mute">합계 금 ${fmt(sm.q.gold)} · 군량 ${fmt(sm.q.food)}</small></div>${sm.h}<div class="ct ct4 hd2"><span>도시</span><span>금</span><span>군량</span><span>보고</span></div>${cs.map(c=>`<button class="ct ct4" data-city="${c}"><span><b>${G.SI[c].n}</b>${c===tres(P)?' <em class="pe pe-실리">본거</em>':''}</span><span class="num"><b>${v(c,'gd')==null?'—':fmt(v(c,'gd'))}</b></span><span class="num"><b>${v(c,'fd')==null?'—':fmt(v(c,'fd'))}</b></span><span class="num mute">${my.has(c)?'여기':S.cities[c].rp?dateOfT(S.cities[c].rp.T).replace(/^\d+년 /,''):'—'}</span></button>`).join('')}`}const cs=facCities(P).sort((a,b)=>(b===tres(P))-(a===tres(P))||cityPlan(a,4).mon-cityPlan(b,4).mon||stAt(b,'fd')-stAt(a,'fd'));const sm=stSum(P);return h+`<div class="sec" data-stk="1">도시별 곳간 <small class="mute">합계 금 ${fmt(sm.q.gold)} · 군량 ${fmt(sm.q.food)}</small></div>${sm.h}<div class="ct ct4 hd2"><span>도시</span><span>금</span><span>군량</span><span>버팀</span></div>${cs.map(row).join('')}<button class="tg" data-htg="1" aria-pressed="${(S.opt.haul??1)!==0}"><span>저절로 나르기<small>모자란 도시에는 이웃이 보내고, 남는 금은 본거지로 모아요</small></span><i></i></button>`});
  s.on=e=>{if(e.target.closest('[data-htg]')){S.opt.haul=(S.opt.haul??1)?0:1;renderSheet();return}return o0(e)};renderSheet()})(factionSheet);
 sysSheet=(g=>function(){g();if(!isLord()||!S.player||S.facs[S.player].wander)return;const s=sheetFn,f0=s.fn,o0=s.on;s.fn=t=>f0(t).replace('<div class="sec">저장</div>',`<button class="tg" data-htg="1" aria-pressed="${(S.opt.haul??1)!==0}"><span>저절로 나르기<small>군량이 모자란 도시에는 이웃 도시가 보내고, 쓰고 남는 금은 본거지로 모아요</small></span><i></i></button><div class="sec">저장</div>`);s.on=e=>{if(e.target.closest('[data-htg]')){S.opt.haul=(S.opt.haul??1)?0:1;renderSheet();return}return o0(e)};renderSheet()})(sysSheet);
 
 /* 할 일: 곡식이 이달을 넘기기 어려운 도시. 오고 있는 짐이 있으면 뺀다 */
 todoMore=(g=>function(out,P){g(out,P);if(!P||!S.sto)return;const l=(newMode()?myCities():facCities(P)).filter(c=>S.cities[c].o===P&&S.cities[c].gn==null&&cityPlan(c).mon<1&&!(S.mov||[]).some(m=>m.f===P&&m.to===c&&m.cg&&m.cg.fd>500));if(l.length&&(isLord()||newMode()))out.unshift(['w','輸',`군량이 떨어져 가는 도시 ${l.length}곳`,`${l.slice(0,3).map(c=>G.SI[c].n).join('·')}에 이웃 도시의 군량을 날라 주세요`,'cities'])})(todoMore);
+
+/* 위쪽의 금·군량을 누르면 도시마다 얼마씩인지 바로 보인다 */
+$('hRes').onclick=(g=>function(e){const b=e.target.closest('[data-h="sum"]');if(b&&!busy&&S.sto&&isLord()&&S.facs[S.player]&&!S.facs[S.player].wander){factionSheet('cities');const x=document.querySelector('#sheet [data-stk]');if(x)$('sb').scrollTop+=x.getBoundingClientRect().top-$('sb').getBoundingClientRect().top-8;return}return g.call(this,e)})($('hRes').onclick);
 
 /* ══ 군주의 화면 ══ 왜 그렇게 되는지 보이고, 손이 덜 가게 한다 ══ */
 const pkB=(k,p)=>{const w=pkWord(k,p);return`<b class="${w[1]}" style="flex:none;font-size:14px">${w[0]}</b>`};
