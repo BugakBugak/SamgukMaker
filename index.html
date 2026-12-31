@@ -439,8 +439,9 @@ select{appearance:none;-webkit-appearance:none;min-height:44px;padding:0 34px 0 
 
 .ibw{text-align:left;justify-content:flex-start}.ibt{margin:16px 0 8px;font-weight:700;color:var(--gold,#e2b765);font-size:14px}
 
-#cvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}.glm #cv{inset:auto;left:0;top:0;pointer-events:none;will-change:transform}.glm #cvw{display:none}
+#cvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}.glm #cv{pointer-events:none}.glm #cvw{display:none}
 #mleg{position:absolute;left:10px;bottom:42px;display:grid;grid-template-columns:16px auto;gap:6px 8px;align-items:center;padding:9px 12px 9px 10px;border-radius:10px;background:rgba(15,13,10,.86);color:#f6efe0;font:700 12.5px/1.25 'Pretendard Variable',Pretendard,sans-serif;pointer-events:none;max-width:calc(100% - 90px)}#mleg[hidden]{display:none}#mleg i{height:13px;border:1px solid rgba(255,255,255,.35)}#mleg b{color:#f0c060;text-align:center}
+button,.row,summary,label,input[type=range]{touch-action:manipulation}#tapo{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid #fff3cf;box-shadow:0 0 0 1.5px rgba(30,18,8,.7),inset 0 0 0 1px rgba(30,18,8,.4);pointer-events:none;opacity:0}#tapo.on{animation:tapo .34s ease-out}@keyframes tapo{0%{opacity:.95;transform:scale(.35)}100%{opacity:0;transform:scale(1.05)}}
 
 /* ══ 꾸밈 ══ 군막의 옻칠 책상과 비단 깃발. 판은 결이 도는 옻칠 나무, 목록의 한 줄 한 줄은 그 위에 놓인 나무패, 머리판은 성씨를 수놓은 세력의 깃발 */
 :root{--bg:#120d09;--pn:#1d1610;--pn2:#2a2017;--pn3:#3a2c1d;--r:5px;--plate:linear-gradient(180deg,#30261b,#261d14);--rim:#4d3c26;--rim2:#6d5533;--goldl:rgba(212,176,106,.42);
@@ -1940,7 +1941,7 @@ const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘�
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v27.2 (2026-12-31)';
+const CODE_VER='v27.3 (2026-12-31)';
 /* 13개 권역: 상위 지리 분류. 소유 단위가 아니라 집계·표시용 */
 const ZONES=['중원','하북','관중','서량','파촉','형주','양주','강동','영남','요동','만주','몽골 초원','서역 동부'];
 const ZONE_OF={};[['중원','puyang chenliu xuchang runan luoyang xiaopei xiapi langya jinan beihai pingyuan'],['하북','ji beiping jinyang shangdang ye nanpi'],['관중','changan hongnong'],['서량','wuwei tianshui anding'],['파촉','hanzhong zitong chengdu jiangzhou yongan jianning yunnan'],['형주','wan xinye xiangyang shangyong jiangling jiangxia wuling changsha guiyang lingling'],['양주','shouchun lujiang'],['강동','jianye wu kuaiji chaisang jianan'],['영남','nanhai jiaozhi cangwu'],['요동','xiangping']].forEach(([z,c])=>c.split(' ').forEach(id=>ZONE_OF[id]=ZONES.indexOf(z)));
@@ -14203,10 +14204,10 @@ let SHOWL=new Set();
 function paintMarks(k){ctx.setTransform(dpr,0,0,dpr,0,0);const vis=(x,y,m=40)=>x>-m&&y>-m&&x<cw+m&&y<ch+m;
  /* 겹침 방지: 도시·부대 자리를 먼저 잡고, 나머지는 빈자리에만 그린다 (중요도: 도시 > 관문 > 명소 > 지역 > 나루) */
  const occ=[];const hitR=(x,y,w,h)=>occ.some(r=>x<r[0]+r[2]&&x+w>r[0]&&y<r[1]+r[3]&&y+h>r[1]);const take=(x,y,w,h)=>{if(hitR(x,y,w,h))return false;occ.push([x,y,w,h]);return true};
- const lbo=[];SHOWL=new Set();
+ const lbo=[],SH0=SHOWL||new Set();/* 보이던 이름은 되도록 그대로 둔다: 키우고 줄이는 동안 깜빡이지 않게 */SHOWL=new Set();
  SITES.forEach(s=>{const x=sx(HX[s.h]),y=sy(HY[s.h]);if(!vis(x,y,80))return;if(s.k==='pass'){const z=gateZ(k),r=[x-z-2,y-z*1.3,z*2+4,z*2+4];occ.push(r);lbo.push(r);if(k>GATEL){const q=[x-26,y+z*.72+2,52,20];occ.push(q);lbo.push(q)}return}if(s.k==='cst'){if(cstShow(s,k)){const z=cstZ(s,k);occ.push([x-z*.9,y-z,z*1.8,z*1.8])}return}const z=(7+s.t*2.4)*siteSc(s);occ.push([x-z-3,y-z-9,z*2+6,z*1.8+12])});
  /* 도시 이름: 큰 도시·우리 도시·선택한 도시부터, 서로 겹치면 작은 쪽을 생략 */
- SITES.filter(s=>s.k==='city').map(s=>({s,p:(sel&&sel.v===s.id?100:0)+(S.cities[s.id].o===S.player?10:0)+s.t*3})).sort((a,b)=>b.p-a.p).forEach(({s})=>{const x=sx(HX[s.h]),y=sy(HY[s.h]);if(!vis(x,y,80))return;const z=(7+s.t*2.4)*siteSc(s),fs=12+s.t*.8,w=s.n.length*fs*1.05+16,r=[x-w/2,y+z+2,w,fs+9];
+ SITES.filter(s=>s.k==='city').map(s=>({s,p:(sel&&sel.v===s.id?100:0)+(S.cities[s.id].o===S.player?10:0)+s.t*3+(SH0.has(s.id)?4:0)})).sort((a,b)=>b.p-a.p).forEach(({s})=>{const x=sx(HX[s.h]),y=sy(HY[s.h]);if(!vis(x,y,80))return;const z=(7+s.t*2.4)*siteSc(s),fs=12+s.t*.8,w=s.n.length*fs*1.05+16,r=[x-w/2,y+z+2,w,fs+9];
   if(lbo.some(o=>r[0]<o[0]+o[2]&&r[0]+r[2]>o[0]&&r[1]<o[1]+o[3]&&r[1]+r[3]>o[1]))return;lbo.push(r);occ.push(r);SHOWL.add(s.id)});
  /* 작은 성의 이름: 도시 이름과 겹치지 않는 자리에만. 싸우는 성과 고른 성이 먼저다 */
  if(k>.5||sel&&sel.k==='cst')CSTS.filter(s=>cstShow(s,k)===2&&(k>.5||sel.v===s.id)).map(s=>({s,p:(sel&&sel.v===s.id?100:0)+(cHot(s)?20:0)+(cP(s).o===S.player?5:0)+cP(s).lv})).sort((a,b)=>b.p-a.p).forEach(({s})=>{const x=sx(HX[s.h]),y=sy(HY[s.h]);if(!vis(x,y,60))return;const w=s.n.length*12+10,r=[x-w/2,y+cstZ(s,k)*.85+2,w,17];if(lbo.some(o=>r[0]<o[0]+o[2]&&r[0]+r[2]>o[0]&&r[1]<o[1]+o[3]&&r[1]+r[3]>o[1]))return;lbo.push(r);occ.push(r);SHOWL.add(s.id)});
@@ -14230,10 +14231,10 @@ function siteDraw(s,k,vis,now){const x=sx(HX[s.h]),y=sy(HY[s.h]);if(!vis(x,y,80)
   if(s.k==='city'){const z=(7+s.t*2.4)*sc;cityIcon(ctx,x,y,z,col,s.t);
    if(o&&S.facs[o].cap===s.id){ctx.fillStyle='#c8372d';ctx.beginPath();ctx.arc(x+z,y-z,3.5*sc,0,7);ctx.fill()}
    const C=pc?{...S.cities[s.id],dur:pc[1],cm:pc[2]}:S.cities[s.id];const eyk=!o||!S.player||!S.facs[S.player]||eyeC(S.player,s.id).v>=.4;if(eyk&&C.dur<C.dmax*.98){ctx.fillStyle='#000';ctx.fillRect(x-z,y-z-7,z*2,3);ctx.fillStyle=C.dur<C.dmax*.35?'#e06a5a':'#e6c886';ctx.fillRect(x-z,y-z-7,z*2*C.dur/C.dmax,3)}if(eyk&&o&&C.sg>=S.T-1&&C.cm!=null){ctx.fillStyle='#000';ctx.fillRect(x-z,y-z-3,z*2,3);ctx.fillStyle=C.cm<28?'#e06a5a':'#7fb4e0';ctx.fillRect(x-z,y-z-3,z*2*C.cm/100,3)}
-   if(SHOWL.has(s.id)){const fs=Math.round(12+s.t*.8+(k>1.2?1:0));ctx.font=`800 ${fs}px Pretendard Variable,Pretendard,sans-serif`;const nmT=o?s.n:s.n+' · 빈 성';const tw=ctx.measureText(nmT).width+14,th=fs+7;ctx.fillStyle='rgba(15,13,10,.86)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-tw/2,y+z+3,tw,th,6):ctx.rect(x-tw/2,y+z+3,tw,th);ctx.fill();ctx.fillStyle=col;ctx.fillRect(x-tw/2+3,y+z+3+th-3,tw-6,2);ctx.fillStyle=o?'#f6efe0':'#c9c1ae';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(nmT,x,y+z+3+th/2)}
+   if(SHOWL.has(s.id)){const fs=Math.round(12+s.t*.8);ctx.font=`800 ${fs}px Pretendard Variable,Pretendard,sans-serif`;const nmT=o?s.n:s.n+' · 빈 성';const tw=ctx.measureText(nmT).width+14,th=fs+7;ctx.fillStyle='rgba(15,13,10,.86)';ctx.beginPath();ctx.roundRect?ctx.roundRect(x-tw/2,y+z+3,tw,th,6):ctx.rect(x-tw/2,y+z+3,tw,th);ctx.fill();ctx.fillStyle=col;ctx.fillRect(x-tw/2+3,y+z+3+th-3,tw-6,2);ctx.fillStyle=o?'#f6efe0':'#c9c1ae';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(nmT,x,y+z+3+th/2)}
    if(sel&&sel.k==='city'&&sel.v===s.id){ctx.strokeStyle='#c8372d';ctx.lineWidth=2.5;ctx.setLineDash([5,3]);ctx.beginPath();ctx.arc(x,y,z+9,0,7);ctx.stroke();ctx.setLineDash([])}}
   else{const z=gateZ(k);gateIcon(ctx,x,y,z,col);
-   if(k>GATEL){const t=s.n,fs=k>.6?13:11.5;ctx.font=`800 ${fs}px ${MF}`;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(t).width+12,th=fs+6,ty=y+z*.72+3;ctx.fillStyle='rgba(74,22,14,.94)';ctx.strokeStyle='#e6c886';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,ty,w,th,3):ctx.rect(x-w/2,ty,w,th);ctx.fill();ctx.stroke();ctx.fillStyle='#ffe9bd';ctx.fillText(t,x,ty+th/2+.5)}
+   if(k>GATEL){const t=s.n,fs=12;ctx.font=`800 ${fs}px ${MF}`;ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(t).width+12,th=fs+6,ty=y+z*.72+3;ctx.fillStyle='rgba(74,22,14,.94)';ctx.strokeStyle='#e6c886';ctx.lineWidth=1.2;ctx.beginPath();ctx.roundRect?ctx.roundRect(x-w/2,ty,w,th,3):ctx.rect(x-w/2,ty,w,th);ctx.fill();ctx.stroke();ctx.fillStyle='#ffe9bd';ctx.fillText(t,x,ty+th/2+.5)}
    if(sel&&sel.k==='pass'&&sel.v===s.id){ctx.strokeStyle='#c8372d';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y-z*.2,z+7,0,7);ctx.stroke()}}}
 /* 부대 */
 function paintUnits(k,vis){
@@ -14271,14 +14272,14 @@ function unitLayout(k){const L=PLAY?plUnits().map(({u,X,Y,tr})=>({u,x:sx(X),y:sy
 function addFx(list){const t=performance.now();list.forEach((f,i)=>{if(f.t==='hit'&&FX.filter(x=>x.t==='hit').length>40)return;FX.push(Object.assign({t0:t+(f.t==='hit'?Math.random()*150:0),life:f.t==='cap'||f.t==='core'?1400:f.t==='tac'||f.t==='amb'?1300:800},f))});draw()}
 
 /* ── 조작 ── */
-const PT=new Map();let BB=null,pinch=null,down=null,moved=false;
+const PT=new Map();let BB=null,pinch=null,down=null,moved=false,two=false,downT=0;
 const pinfo=()=>{const[a,b]=[...PT.values()];return{d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,x:(a[0]+b[0])/2,y:(a[1]+b[1])/2}};
 function zoomAt(x,y,f){const wx=cam.x+x/cam.k,wy=cam.y+y/cam.k;cam.k*=f;clampCam();cam.x=wx-x/cam.k;cam.y=wy-y/cam.k;clampCam();draw()}
-const MEV={pointerdown:e=>{/* 첫 손가락이 새로 닿으면, 끝을 놓친 옛 손가락은 잊는다 */if(e.isPrimary){PT.clear();pinch=null}try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}const b=BB=$('stage').getBoundingClientRect();PT.set(e.pointerId,[e.clientX-b.left,e.clientY-b.top]);if(PT.size===1){down=[...PT.get(e.pointerId)];moved=false}else if(PT.size===2){pinch=pinfo();moved=true;pxOn()}},
+const MEV={pointerdown:e=>{/* 첫 손가락이 새로 닿으면, 끝을 놓친 옛 손가락은 잊는다 */if(e.isPrimary){PT.clear();pinch=null}try{e.currentTarget.setPointerCapture(e.pointerId)}catch(_){}const b=BB=$('stage').getBoundingClientRect();PT.set(e.pointerId,[e.clientX-b.left,e.clientY-b.top]);if(PT.size===1){down=[...PT.get(e.pointerId)];downT=performance.now();two=false;moved=false}else if(PT.size===2){pinch=pinfo();moved=two=true;pxOn()}},
  pointermove:e=>{if(!PT.has(e.pointerId))return;const b=BB,p=[e.clientX-b.left,e.clientY-b.top],pr=PT.get(e.pointerId);PT.set(e.pointerId,p);
- if(PT.size===1){if(!moved&&Math.hypot(p[0]-down[0],p[1]-down[1])>7)moved=true;if(moved){cam.x-=(p[0]-pr[0])/cam.k;cam.y-=(p[1]-pr[1])/cam.k;clampCam();draw()}}
+ if(PT.size===1){if(!moved&&Math.hypot(p[0]-down[0],p[1]-down[1])>9)moved=true;if(moved){cam.x-=(p[0]-pr[0])/cam.k;cam.y-=(p[1]-pr[1])/cam.k;clampCam();draw()}}
  else if(PT.size===2&&pinch){const n=pinfo();cam.x-=(n.x-pinch.x)/cam.k;cam.y-=(n.y-pinch.y)/cam.k;zoomAt(n.x,n.y,n.d/pinch.d);pinch=n}}};
-const pup=e=>{if(!PT.has(e.pointerId))return;const p=PT.get(e.pointerId);PT.delete(e.pointerId);if(PT.size<2){pinch=null;pxOff()}if(!PT.size&&moved)draw();if(!PT.size&&!moved&&e.type==='pointerup')tap(p[0],p[1]);if(PT.size===1)down=[...PT.values()][0]};
+const pup=e=>{if(!PT.has(e.pointerId))return;const p=PT.get(e.pointerId);PT.delete(e.pointerId);if(PT.size<2){pinch=null;pxOff()}if(!PT.size&&moved)draw();/* 짧게 스친 손가락은 끌기가 아니라 누르기다 */if(!PT.size&&!two&&e.type==='pointerup'&&(!moved||performance.now()-downT<260&&Math.hypot(p[0]-down[0],p[1]-down[1])<20)){moved=false;tap(down[0],down[1])}if(PT.size===1)down=[...PT.values()][0]};
 MEV.pointerup=MEV.pointercancel=MEV.lostpointercapture=pup;MEV.wheel=e=>{e.preventDefault();const b=$('stage').getBoundingClientRect();zoomAt(e.clientX-b.left,e.clientY-b.top,e.deltaY>0?1/1.15:1.15)};
 const mapBind=el=>{for(const k in MEV)el.addEventListener(k,MEV[k],{passive:false})};mapBind(cv);
 $('zin').onclick=()=>zoomAt(cw/2,ch/2,1.35);$('zout').onclick=()=>zoomAt(cw/2,ch/2,1/1.35);
@@ -14287,15 +14288,22 @@ const MODES=['fac','ter','dist','occ','sup','geo'],MODEN={geo:'권역',fac:'세�
 $('zmode').onclick=()=>modal(`<h2>지도 보기</h2>${MODES.map(m=>{const[a,b]=[MODEN[m],MODET[m].replace(/^[^:]*:\s*/,'')];return`<button class="row ${m===mode?'on':''}" data-mode="${m}"><div class="nmx"><b>${a}${m===mode?' <span class="gold" style="display:inline;font-size:13px">보는 중</span>':''}</b><span style="white-space:normal">${m==='fac'?'세력마다 색으로 칠해요':b}</span></div></button>`}).join('')}`,b=>{if(!b.dataset.mode)return;mode=b.dataset.mode;if(mode==='sup'){SUPC=null;PVER++}$('zmode').textContent=mode==='fac'?'보기':MODEN[mode];$('zmode').setAttribute('aria-pressed',mode!=='fac');closeModal();draw()});
 addEventListener('resize',()=>{if(S)resize()});
 function focus(h,k){if(k)cam.k=k;cam.x=HX[h]-cw/2/cam.k;cam.y=HY[h]-ch*.38/cam.k;clampCam();draw()}
-function hitTest(px,py){const wx=cam.x+px/cam.k,wy=cam.y+py/cam.k;
- let bu=null,bd=24;ULAY.forEach(o=>{const d=Math.hypot(o.x-px,o.y-py);if(d<bd){bd=d;bu=o.u}});if(bu)return{k:'unit',v:bu.id,h:bu.h};{const q=travHit(px,py)||lootHit(px,py)||fortHit(px,py);if(q)return q}
-/*명소*/ if(cam.k>.95){let bm=null,bmd=13;G.marks.concat(G.ports).forEach(m=>{const d=Math.hypot(sx(HX[m.h])-px,sy(HY[m.h])-py);if(d<bmd){bmd=d;bm=m}});if(bm){const d=G.distOf[bm.h];return d>=0?{k:'dist',v:d,h:bm.h}:{k:'mark',v:bm.n,h:bm.h}}}
- let bs=null;bd=1e9;SITES.forEach(s=>{if(s.k==='cst'&&!cstShow(s,cam.k))return;const x=sx(HX[s.h]),y=sy(HY[s.h]);const dx=Math.abs(x-px),dy=py-y;const r=s.k==='city'?30:s.k==='cst'?18:24;if(dx<r&&dy>-r&&dy<r+(s.k==='city'?26:12)){const d=Math.hypot(dx,dy*.7);if(d<bd){bd=d;bs=s}}});if(bs)return{k:bs.k,v:bs.id,h:bs.h};
- const h=hexAt(wx,wy);if(h<0)return null;if(!G.land[h])return pickCb&&G.lane[h]?{k:'hex',v:h,h}:null;const d=G.distOf[h];return d>=0?{k:'dist',v:d,h}:{k:'hex',v:h,h}}
+/* 누른 자리에 있는 것들을 가까운 차례로 고른다. 저마다 그려진 크기에 견주어 얼마나 한가운데를 눌렀는지로 따진다 */
+function hitAll(px,py){const L=[],add=(t,d)=>{if(d<1)L.push([d,t])};
+ ULAY.forEach(o=>add({k:'unit',v:o.u.id,h:o.u.h},Math.hypot((o.x-px)/25,(o.y+3-py)/25)));TLAY.forEach(o=>add({k:o.t.k,v:o.t.id,h:o.t.h},Math.hypot((o.x-px)/20,(o.y+4-py)/22)));FLAY.forEach(o=>add({k:'fort',v:o.b.id,h:o.b.h},Math.hypot(o.x-px,o.y-py)/20));lootVis().forEach(l=>add({k:'loot',v:l.id,h:l.h},Math.hypot(sx(HX[l.h])-px,sy(HY[l.h])-py)/17));
+ if(cam.k>.95)G.marks.concat(G.ports).forEach(m=>{const d=G.distOf[m.h];add(d>=0?{k:'dist',v:d,h:m.h}:{k:'mark',v:m.n,h:m.h},Math.hypot(sx(HX[m.h])-px,sy(HY[m.h])-py)/14)});
+ SITES.forEach(s=>{if(s.k==='cst'&&!cstShow(s,cam.k))return;const x=sx(HX[s.h]),y=sy(HY[s.h]);if(Math.abs(x-px)>60||Math.abs(y-py)>70)return;const t={k:s.k,v:s.id,h:s.h},z=s.k==='city'?(7+s.t*2.4)*siteSc(s):s.k==='cst'?cstZ(s,cam.k):gateZ(cam.k),r=Math.max(z*1.25,s.k==='cst'?17:22);let d=Math.hypot(x-px,y-py)/r;/* 이름표를 눌러도 그 성이다 */if(SHOWL.has(s.id)||s.k==='pass'&&cam.k>GATEL){const w=s.n.length*7+12,ty=y+z*(s.k==='city'?1:.8)+13;if(Math.abs(x-px)<w&&Math.abs(ty-py)<14)d=Math.min(d,.55+Math.abs(ty-py)/50)}add(t,d)});
+ return L.sort((a,b)=>a[0]-b[0]).map(x=>x[1])}
+/* 겹친 자리를 거듭 누르면 다음 것으로 넘어간다 */
+let TAPL=null;
+function hitTest(px,py){const L=hitAll(px,py);if(L.length){const now=performance.now(),q=TAPL&&now-TAPL.t<6000&&Math.hypot(TAPL.x-px,TAPL.y-py)<18&&sel?L.findIndex(t=>t.k===sel.k&&t.v===sel.v):-1;TAPL={x:px,y:py,t:now};return L[q>=0&&!pickCb?(q+1)%L.length:0]}
+ const h=hexAt(cam.x+px/cam.k,cam.y+py/cam.k);if(h<0)return null;if(!G.land[h])return pickCb&&G.lane[h]?{k:'hex',v:h,h}:null;const d=G.distOf[h];return d>=0?{k:'dist',v:d,h}:{k:'hex',v:h,h}}
+/* 눌린 자리를 바로 보여 준다 */
+function tapMark(x,y){let e=$('tapo');if(!e){e=document.createElement('i');e.id='tapo';$('stage').appendChild(e)}e.className='';e.style.left=x+'px';e.style.top=y+'px';void e.offsetWidth;e.className='on'}
 
 /* ── 선택 / 상황 카드 ── */
 let sel=null,pickCb=null;
-function tap(px,py){const t=hitTest(px,py);if(pickCb){if(t){const cb=pickCb;endPick();cb(t)}return}if(!t){select(null);return}select(t)}
+function tap(px,py){tapMark(px,py);const t=hitTest(px,py);if(pickCb){if(t){const cb=pickCb;endPick();cb(t)}return}if(!t){select(null);return}select(t)}
 const spotAt=h=>G.marks.find(m=>hdist(m.h,h)<=MX)||null,portAt=h=>G.ports.find(p=>hdist(p.h,h)<=MX)||null;
 function spotHtml(h){const m=spotAt(h),p=G.ter[h]===7?null:portAt(h);return(m?`<p style="font-size:12.5px;margin-top:3px"><b style="color:#e0a58f">◆ ${esc(m.n)}</b> ${esc(m.d)}</p>`:'')+(p?`<p style="font-size:12.5px;margin-top:3px"><b style="color:#8fc3d8">津 ${esc(p.n)}</b> 강을 평지처럼 빨리 건널 수 있는 나루</p>`:'')}
 function select(t){sel=t&&t.k==='hex'?null:t;renderCtx();draw()}
@@ -14864,13 +14872,15 @@ function spr(b){if(SPR[b])return SPR[b];const mk=(w,h,fn,sd)=>{const c=document.
  const dune=(g,w,h,R)=>{const by=h*.8;g.beginPath();g.moveTo(w*.04,by);g.quadraticCurveTo(w*.4,by-h*.95,w*.56,by-h*.5);g.quadraticCurveTo(w*.62,by-h*.1,w*.96,by);g.closePath();const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#f6e6b4');gr.addColorStop(.55,'#dfc07c');gr.addColorStop(1,'#b9945280');g.fillStyle=gr;g.fill();g.strokeStyle='rgba(140,104,50,.6)';g.lineWidth=.9;g.beginPath();g.moveTo(w*.04,by);g.quadraticCurveTo(w*.4,by-h*.95,w*.56,by-h*.5);g.quadraticCurveTo(w*.62,by-h*.1,w*.96,by);g.stroke()};
  const five=(n,f)=>[...Array(n)].map((_,i)=>f(i));const Z={s:five(4,i=>mk(27,20,peak(M),11+i)),m:five(5,i=>mk(38,31,peak(M),31+i)),b:five(6,i=>mk(54,48,peak(M),51+i)),bs:five(4,i=>mk(56,54,peak(M,1),71+i)),rs:five(4,i=>mk(30,29,peak(K),91+i)),rb:five(6,i=>mk(56,62,peak(K,1),111+i)),h:five(5,i=>mk(32+i%3*4,14+i%2*3,hill,131+i)),fw:five(6,i=>mk(26,22,wood(0),151+i)),fc:five(6,i=>mk(26,24,wood(1),171+i)),r:five(4,i=>mk(22,16,reed,191+i)),d:five(4,i=>mk(30,12,dune,211+i))};
  return SPR[b]=Z}
-/* ── 땅·물·길·봉우리를 한 영역에 그린다. zs: 그림 크기 배율, far: 멀리 볼 때(칸을 막대로 묶음) ── */
-function paintTerrain(g,r0,r1,c0,c1,b,zs,far){const D=MDP||mdepth(),Z=spr(b*zs),p0=far?0:2,p1=far?0:4,p2=far?0:3;/* 둘레의 봉우리는 위로 넉 줄까지 솟는다 */const R0=Math.max(0,r0-p0),R1=Math.min(ROWS,r1+p1),C0=Math.max(0,c0-p2),C1=Math.min(COLS,c1+p2);
+/* ── 땅·물·길·봉우리를 한 영역에 그린다. zs: 그림 크기 배율, far: 온 천하를 한 장에 담을 때(칸을 막대로 묶음) ──
+   산과 숲, 길과 강의 굵기는 어느 그림에서나 같다. 배율에 따라 다르면 키우고 줄일 때 커졌다 작아졌다 한다 */
+const TZS=1.5;
+function paintTerrain(g,r0,r1,c0,c1,b,zs,far){const D=MDP||mdepth(),Z=spr(b*zs),p0=far?0:3,p1=far?0:6,p2=far?0:4;/* 둘레의 봉우리는 위로 넉 줄까지 솟는다 */const R0=Math.max(0,r0-p0),R1=Math.min(ROWS,r1+p1),C0=Math.max(0,c0-p2),C1=Math.min(COLS,c1+p2);
  let P;if(far)P=runFill(R0,R1,C0,C1,TT,{});else{P={};for(let r=R0;r<R1;r++)for(let c=C0;c<C1;c++){const h=r*COLS+c,t=TT(h);hexPath(P[t]||(P[t]=new Path2D()),h)}}
  const sea=far||P[11]||P[12],u=new Path2D();let us=u;if(sea)for(const t in P)if(t<11)u.addPath(P[t]);
  /* 물가는 바다에 닿은 칸만 두른다 */if(sea&&!far){us=new Path2D();for(let r=R0;r<R1;r++)for(let c=C0;c<C1;c++){const h=r*COLS+c;if(TT(h)>10)continue;for(let k=0;k<6;k++){const n=NB[h*6+k];if(n<0||TT(n)>10){hexPath(us,h);break}}}}g.lineJoin='round';g.lineCap='round';
  const fs=(p,c,w)=>{if(!p)return;g.fillStyle=c;g.fill(p);if(w){g.strokeStyle=c;g.lineWidth=w;g.stroke(p)}},stk=(p,c,w)=>{if(!p)return;g.strokeStyle=c;g.lineWidth=w;g.stroke(p)};
- const q=far?2.2:1;if(sea){fs(P[12],TPAL.deep,4);fs(P[11],TPAL.sea,8);stk(us,TPAL.sh1,46*q);stk(us,TPAL.sh2,22*q);stk(us,'#5b4a2c',11*q);stk(us,TPAL.sand,8*q);fs(u,TPAL[0],3)}else{g.fillStyle=TPAL[0];g.fillRect(C0*HW-HW*2,R0*HV-HV*2,(C1-C0+4)*HW,(R1-R0+4)*HV)}
+ const q=1.5;if(sea){fs(P[12],TPAL.deep,4);fs(P[11],TPAL.sea,8);stk(us,TPAL.sh1,46*q);stk(us,TPAL.sh2,22*q);stk(us,'#5b4a2c',11*q);stk(us,TPAL.sand,8*q);fs(u,TPAL[0],3)}else{g.fillStyle=TPAL[0];g.fillRect(C0*HW-HW*2,R0*HV-HV*2,(C1-C0+4)*HW,(R1-R0+4)*HV)}
  [6,4,3,5,2,8].forEach(t=>fs(P[t],TPAL[t],4));
  {const sk=h=>SCOL[G.sub[h]]&&!G.blk[h]&&TT(h)<9?G.sub[h]:-1;let Q={};if(far)Q=runFill(R0,R1,C0,C1,sk,{});else for(let r=R0;r<R1;r++)for(let c=C0;c<C1;c++){const h=r*COLS+c,k=sk(h);if(k>=0)hexPath(Q[k]||(Q[k]=new Path2D()),h)}for(const k in Q)fs(Q[k],SCOL[k],far?1:2.5)}
  /* 칸마다 밝기를 조금씩 달리해 밋밋하지 않게 */
@@ -14878,21 +14888,21 @@ function paintTerrain(g,r0,r1,c0,c1,b,zs,far){const D=MDP||mdepth(),Z=spr(b*zs),
    if((t===0||sb===2||sb===10)&&!G.road[h]&&G.siteAt[h]<0){const q=sb===1?(hr(h,44)>.42?.95:.5):sb===2?hr(h,44)*.42:hr(h,44),x=HX[h],y=HY[h];if(q<.17){for(let i=-1;i<2;i++){gr.moveTo(x+i*2.6+(q-.08)*30,y+3);gr.lineTo(x+i*4+(q-.08)*30,y-2.5+Math.abs(i))}}else if(q>.93&&sb===1){/* 밭 */for(let i=0;i<4;i++){const fl=hr(h,45)<.5?1:-1;fa.moveTo(x+fl*(-8+i*4.4),y+5);fa.lineTo(x+fl*(-4+i*4.4),y-5)}}}}
   g.fillStyle='rgba(255,255,235,.11)';g.fill(lt);g.fillStyle='rgba(60,60,20,.05)';g.fill(dk);g.strokeStyle='rgba(98,128,58,.75)';g.lineWidth=1.1;g.stroke(gr);g.strokeStyle='rgba(150,122,50,.6)';g.lineWidth=1.5;g.stroke(fa)}
  /* 물: 둑 → 물색 → 물결 */
- const wt=new Path2D();if(P[9])wt.addPath(P[9]);if(P[10])wt.addPath(P[10]);stk(wt,'rgba(52,66,34,.85)',far?9:8);stk(wt,'#e8dcae',far?0.1:4.4);fs(P[9],TPAL.w,2);fs(P[10],TPAL.lk,2);
+ const wt=new Path2D();if(P[9])wt.addPath(P[9]);if(P[10])wt.addPath(P[10]);stk(wt,'rgba(52,66,34,.85)',8.6);stk(wt,'#e8dcae',3.6);fs(P[9],TPAL.w,2);fs(P[10],TPAL.lk,2);
  if(!far){g.lineWidth=1.3;for(let r=R0;r<R1;r++)for(let c=C0;c<C1;c++){const h=r*COLS+c,t=TT(h);if(t<9)continue;const x=HX[h],y=HY[h];if(t===9||t===10){if(hr(h,3)<.5){g.strokeStyle='rgba(225,243,252,.62)';g.beginPath();g.moveTo(x-6,y+(hr(h,4)-.5)*8);g.quadraticCurveTo(x-2,y-3+(hr(h,4)-.5)*8,x+1,y+(hr(h,4)-.5)*8);g.quadraticCurveTo(x+4,y+3+(hr(h,4)-.5)*8,x+7,y+(hr(h,4)-.5)*8);g.stroke()}}else if(hr(h,5)<(t===11?.1:.05)){g.strokeStyle='rgba(210,234,245,.4)';g.beginPath();g.moveTo(x-9,y);g.quadraticCurveTo(x-4,y-4,x,y);g.quadraticCurveTo(x+4,y+4,x+9,y);g.stroke()}}}
  /* 길 */
  /* 나란한 길이 삼각형으로 얽히지 않게: 세 칸이 서로 맞닿으면 한 변을 뺀다 */const tri=(a,b)=>{const lo=Math.min(a,b);for(let k=0;k<6;k++){const m=NB[a*6+k];if(m>=0&&m<lo&&st(m)&&hdist(m,b)===1)return true}return false};
  const st=n=>G.road[n]||(G.siteAt[n]>=0),rp=new Path2D(),br=[];let any=0;for(let r=R0;r<R1;r++)for(let c=C0;c<C1;c++){const h=r*COLS+c;if(!G.road[h])continue;any=1;if(G.bridge[h])br.push(h);for(let k=0;k<6;k++){const n=NB[h*6+k];if(n>=0&&st(n)&&(n>h||!G.road[n]||n<R0*COLS)&&!tri(h,n)){rp.moveTo(HX[h],HY[h]);rp.lineTo(HX[n],HY[n])}}}
- if(any){stk(rp,'rgba(74,48,20,.9)',far?10:7);stk(rp,'#e7cf9d',far?5.5:4)}
- br.forEach(h=>{let a=0,n0=0;for(let k=0;k<6;k++){const n=NB[h*6+k];if(n>=0&&st(n)){a=Math.atan2(HY[n]-HY[h],HX[n]-HX[h]);n0++;break}}g.save();g.translate(HX[h],HY[h]);g.rotate(a);const s=far?1.8:1;if(G.bridge[h]===1){g.fillStyle='#5b3a1b';g.fillRect(-13*s,-6.5*s,26*s,13*s);g.fillStyle='#b98a52';g.fillRect(-13*s,-4.6*s,26*s,9.2*s);g.strokeStyle='#6f4a24';g.lineWidth=1;g.beginPath();for(let x=-11;x<13;x+=4){g.moveTo(x*s,-4.6*s);g.lineTo(x*s,4.6*s)}g.stroke()}else{g.fillStyle='#d9cfae';g.strokeStyle='#5d5a48';g.lineWidth=1;for(let i=-1;i<2;i++){g.beginPath();g.ellipse(i*8*s,0,3.4*s,2.6*s,0,0,7);g.fill();g.stroke()}}g.restore()});
+ if(any){stk(rp,'rgba(74,48,20,.9)',8);stk(rp,'#e7cf9d',4.7)}
+ br.forEach(h=>{let a=0,n0=0;for(let k=0;k<6;k++){const n=NB[h*6+k];if(n>=0&&st(n)){a=Math.atan2(HY[n]-HY[h],HX[n]-HX[h]);n0++;break}}g.save();g.translate(HX[h],HY[h]);g.rotate(a);const s=1.2;if(G.bridge[h]===1){g.fillStyle='#5b3a1b';g.fillRect(-13*s,-6.5*s,26*s,13*s);g.fillStyle='#b98a52';g.fillRect(-13*s,-4.6*s,26*s,9.2*s);g.strokeStyle='#6f4a24';g.lineWidth=1;g.beginPath();for(let x=-11;x<13;x+=4){g.moveTo(x*s,-4.6*s);g.lineTo(x*s,4.6*s)}g.stroke()}else{g.fillStyle='#d9cfae';g.strokeStyle='#5d5a48';g.lineWidth=1;for(let i=-1;i<2;i++){g.beginPath();g.ellipse(i*8*s,0,3.4*s,2.6*s,0,0,7);g.fill();g.stroke()}}g.restore()});
  /* 봉우리·숲·구릉·습지: 위(뒤)에서 아래(앞)로 겹쳐 그린다 */
  const vl=n=>G.sub[n]===10&&!G.blk[n];const rd=h=>{if(G.road[h]||G.siteAt[h]>=0)return true;for(let k=0;k<6;k++){const n=NB[h*6+k];if(n<0||HY[n]>=HY[h]-1)continue;if(G.road[n]||G.siteAt[n]>=0||vl(n))return true;for(let q=0;q<6;q++){const m=NB[n*6+q];if(m>=0&&HY[m]<HY[n]-1&&(G.road[m]||G.siteAt[m]>=0||vl(m)))return true}}return false};
- const put=(s,x,y)=>g.drawImage(s.c,x-s.w*zs/2,y-s.h*zs*.9,s.w*zs,s.h*zs);const dn=far?1/(zs*zs)*1.25:1;
+ const put=(s,x,y)=>g.drawImage(s.c,x-s.w*zs/2,y-s.h*zs*.9,s.w*zs,s.h*zs);const dn=1.3/(zs*zs);
  for(let r=R0;r<R1;r++)for(let c=C0;c<C1;c++){const h=r*COLS+c,t=TT(h);if(t===0||t>8)continue;const v=hr(h,21),w=hr(h,22),x=HX[h]+(hr(h,23)-.5)*9*zs,y=HY[h]+(hr(h,24)-.5)*6*zs+4;
-  if(t===2&&vl(h)){if(!far&&!G.road[h]&&v<.16)put((G.clim[h]<=1?Z.fc:Z.fw)[w*6|0],x,y+4)}
-  else if(t===2){const near=!far&&rd(h);if(G.road[h])continue;const d=D[h];if(near||d<=1){if(v<.62*dn)put(Z.s[w*4|0],x,y)}else if(d===2){if(v<.55*dn)put(Z.m[w*5|0],x,y+2)}else if(v<.42*dn)put(d>4&&G.clim[h]<3?Z.bs[w*4|0]:Z.b[w*6|0],x,y+5)}
+  if(t===2&&vl(h)){if(!G.road[h]&&v<.16*dn)put((G.clim[h]<=1?Z.fc:Z.fw)[w*6|0],x,y+4)}
+  else if(t===2){const near=rd(h);if(G.road[h])continue;const d=D[h];if(near||d<=1){if(v<.62*dn)put(Z.s[w*4|0],x,y)}else if(d===2){if(v<.55*dn)put(Z.m[w*5|0],x,y+2)}else if(v<.42*dn)put(d>4&&G.clim[h]<3?Z.bs[w*4|0]:Z.b[w*6|0],x,y+5)}
   else if(t===8){const d=D[h];if(d<=1){if(v<.75*dn)put(Z.rs[w*4|0],x,y+2)}else if(v<.44*dn)put(Z.rb[w*6|0],x,y+7)}
-  else if(t===3){if(G.road[h]||G.siteAt[h]>=0)continue;const T=G.clim[h]<=1||G.sub[h]===5&&v<.5?Z.fc:Z.fw;if(v<(G.sub[h]===5?1:.72)*dn)put(T[w*6|0],x,y+5);if(!far&&G.sub[h]===5)put(T[(w*6+3)%6|0],x+8-w*16,y-2)}
+  else if(t===3){if(G.road[h]||G.siteAt[h]>=0)continue;const T=G.clim[h]<=1||G.sub[h]===5&&v<.5?Z.fc:Z.fw;if(v<(G.sub[h]===5?1:.72)*dn)put(T[w*6|0],x,y+5);if(G.sub[h]===5&&v<dn)put(T[(w*6+3)%6|0],x+8-w*16,y-2)}
   else if(t===4){if(G.road[h]||G.siteAt[h]>=0)continue;if(v<(G.sub[h]===7?.72:.5)*dn)put(Z.h[w*5|0],x,y+3)}
   else if(t===5){if(v<.7*dn)put(Z.r[w*4|0],x,y+4)}
   else if(t===6){if(G.road[h]||G.sub[h]===2)continue;if(v<.26*dn)put(Z.d[w*4|0],x,y+3)}}
@@ -14902,7 +14912,7 @@ function paintTerrain(g,r0,r1,c0,c1,b,zs,far){const D=MDP||mdepth(),Z=spr(b*zs),
 /* ── 조각 비트맵: 배율 단계별로 만들어 두고, 오래 안 쓴 것부터 버린다 ── */
 const TB=new Map(),TBS=[.55,.8,1.15,1.65,2.35,3.3,4.4],TW=TS*HW,TH=TS*HV;let tbQ=0,TBM=0;
 function terrTile(ti,b,force){const key=ti*10+b;let t=TB.get(key);if(t){TB.delete(key);TB.set(key,t);return t}if(!force&&tbQ<=0)return null;tbQ--;
- const s=TBS[b],[r0,r1,c0,c1]=boxOf(ti);const c=document.createElement('canvas');c.width=Math.ceil((TW+2)*s);c.height=Math.ceil((TH+2)*s);const g=c.getContext('2d');const x0=c0*HW-6,y0=r0*HV+4-HV/2;g.setTransform(s,0,0,s,-x0*s,-y0*s);paintTerrain(g,r0,r1,c0,c1,s,1,false);t={c,x:x0,y:y0,w:c.width/s,h:c.height/s};TB.set(key,t);TBM+=c.width*c.height*4;/* 모두 합쳐 약 48MB까지만: 오래 안 쓴 조각부터 버린다 (지금 화면에 쓰는 조각은 남긴다) */if(TBM>4.8e7){const keep=Math.ceil((cw/cam.k/TW+2)*(ch/cam.k/TH+2));for(const k of TB.keys()){if(TBM<=4.8e7||TB.size<=keep)break;const z=TB.get(k);TBM-=z.c.width*z.c.height*4;z.c.width=z.c.height=1;TB.delete(k)}}return t}
+ const s=TBS[b],[r0,r1,c0,c1]=boxOf(ti);const c=document.createElement('canvas');c.width=Math.ceil((TW+2)*s);c.height=Math.ceil((TH+2)*s);const g=c.getContext('2d');const x0=c0*HW-6,y0=r0*HV+4-HV/2;g.setTransform(s,0,0,s,-x0*s,-y0*s);paintTerrain(g,r0,r1,c0,c1,s,TZS,false);t={c,x:x0,y:y0,w:c.width/s,h:c.height/s};TB.set(key,t);TBM+=c.width*c.height*4;/* 모두 합쳐 약 48MB까지만: 오래 안 쓴 조각부터 버린다 (지금 화면에 쓰는 조각은 남긴다) */if(TBM>4.8e7){const keep=Math.ceil((cw/cam.k/TW+2)*(ch/cam.k/TH+2));for(const k of TB.keys()){if(TBM<=4.8e7||TB.size<=keep)break;const z=TB.get(k);TBM-=z.c.width*z.c.height*4;z.c.width=z.c.height=1;TB.delete(k)}}return t}
 /* 화면에 지형 깔기. 아직 못 만든 조각은 전체 그림으로 메우고 다음 프레임에 이어서 만든다 */
 const terrB=k=>{const b=TBS.findIndex(s=>s>=k*dpr*.97);return b<0?TBS.length-1:b};
 const terrBox=k=>[Math.max(0,Math.floor((cam.y-HV)/TH)),Math.min(TRn-1,Math.floor((cam.y+ch/k+HV)/TH)),Math.max(0,Math.floor(cam.x/TW)),Math.min(TCn-1,Math.floor((cam.x+cw/k+HW)/TW))];
@@ -14911,7 +14921,7 @@ function terrNeed(k){const b=terrB(k),[r0,r1,c0,c1]=terrBox(k);for(let r=r0;r<=r
 function drawTerrain(k){if(TERR)ctx.drawImage(TERR,0,0,W,H);if(k<.17)return false;const b=terrB(k),[r0,r1,c0,c1]=terrBox(k);let miss=false;tbQ=0;
  for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const t=terrTile(r*TCn+c,b,false);if(t)ctx.drawImage(t.c,t.x,t.y,t.w,t.h);else{miss=true;/* 다른 배율로 만들어 둔 조각이 있으면 우선 그것을 쓴다 */for(const q of[b+1,b-1,b+2,b-2]){const z=TB.get((r*TCn+c)*10+q);if(z){ctx.drawImage(z.c,z.x,z.y,z.w,z.h);break}}}}
  return miss}
-function bake(sz){try{const SC=(sz||2790)/W,c=document.createElement('canvas');c.width=Math.round(W*SC);c.height=Math.round(H*SC);const g=c.getContext('2d');g.scale(SC,SC);g.fillStyle=TPAL.deep;g.fillRect(0,0,W,H);paintTerrain(g,0,ROWS,0,COLS,SC,2.3,true);TERR=c}catch(e){console.warn('땅 그림',e);TERR=null;/* 그림을 담을 자리가 모자라면 작게라도 다시 만든다 */if((sz||2790)>1000)setTimeout(()=>bake(Math.round((sz||2790)*.7)),300)}CK.forEach(c=>{c.st=1});draw()}
+function bake(sz){try{const SC=(sz||2790)/W,c=document.createElement('canvas');c.width=Math.round(W*SC);c.height=Math.round(H*SC);const g=c.getContext('2d');g.scale(SC,SC);g.fillStyle=TPAL.deep;g.fillRect(0,0,W,H);paintTerrain(g,0,ROWS,0,COLS,SC,TZS,true);TERR=c}catch(e){console.warn('땅 그림',e);TERR=null;/* 그림을 담을 자리가 모자라면 작게라도 다시 만든다 */if((sz||2790)>1000)setTimeout(()=>bake(Math.round((sz||2790)*.7)),300)}CK.forEach(c=>{c.st=1});draw()}
 
 /* 관문 양옆의 성벽: 영토선 위에 그려 언제나 또렷하게 보인다 */
 let WALLP=null;
@@ -14938,7 +14948,7 @@ function terrInfo(h){const q=G.sub[h],s=SUBT[q],pc=v=>(v>1?'+':'−')+Math.abs(M
 let GLM=false;const GLX={gl:null,cv:null,P:null,T:{},D:new Map(),dm:0,sig:'',terr:null,lost:0,fail:0,wait:0,fr:0};
 const GLV='attribute vec2 a;uniform vec4 uV;uniform vec4 uR;varying highp vec2 vP;void main(){vec2 p=uR.xy+a*uR.zw;vP=p;gl_Position=vec4((p.x-uV.x)*uV.z*2.-1.,1.-(p.y-uV.y)*uV.w*2.,0.,1.);}';
 const GLF=`precision highp float;precision highp sampler2D;
-uniform sampler2D uT,uB,uF,uD,uP;uniform vec4 uR,uG;uniform vec2 uS;uniform float uM,uK,uA,uH;uniform vec3 uO;varying highp vec2 vP;
+uniform sampler2D uT,uB,uF,uD,uP;uniform vec4 uR,uG;uniform vec2 uS;uniform float uM,uK,uA,uH,uQ;uniform vec3 uO;varying highp vec2 vP;
 const float HR=12.,HW=20.784609690826528,HV=18.,N=640.;
 vec2 cell(vec2 p){vec2 a=vec2(p.x-4.392304845,p.y-4.);float r=a.y*2./3./HR,q=(a.x*.5773502692-a.y/3.)/HR,s=-q-r,Q=floor(q+.5),R=floor(r+.5),Z=floor(s+.5);vec3 d=abs(vec3(Q-q,R-r,Z-s));if(d.x>d.y&&d.x>d.z)Q=-R-Z;else if(d.y>d.z)R=-Q-Z;return vec2(Q+(R-mod(R,2.))*.5,R);}
 vec4 dat(vec2 c){return c.x<0.||c.y<0.||c.x>=N||c.y>=N?vec4(0.):floor(texture2D(uD,(c+.5)/N)*255.+.5);}
@@ -14948,10 +14958,11 @@ float rel(vec4 a,vec4 b){float la=bit(a.a,4.),lb=bit(b.a,4.);if(la+lb<.5)return 
 void main(){
  vec3 t=texture2D(uB,vP/uS).rgb;if(uM>0.)t=mix(t,texture2D(uT,(vP-uR.xy)*uG.xy).rgb,uM);
  vec2 c=cell(vP);vec4 A=dat(c);vec4 f=c.x<0.||c.y<0.||c.x>=N||c.y>=N?vec4(0.):texture2D(uF,(c+.5)/N);vec3 o=mix(t,f.rgb,f.a);
+ /* 고른 고을 */float q0=A.b+mod(A.a,4.)*256.,sq=uQ>.5&&abs(q0-uQ)<.5?1.:0.;o=mix(o,vec3(1.,.97,.86),sq*.2);float eq=99.;
  vec3 own=texture2D(uP,vec2((A.r+.5)/128.,.5)).rgb;float has=step(.5,A.r)*uO.x;float e5=99.,e2=99.,e1=99.,e3=99.,e4=99.,eg=99.,rb=99.;
  if(uK>=.34){vec2 d=vP-vec2(c.x*HW+mod(c.y,2.)*HW*.5+4.392304845,c.y*HV+4.);float od=mod(c.y,2.),h=HW*.5,v,z;vec2 n;
   for(int i=0;i<3;i++){if(i==0){v=d.x;n=c+vec2(v>0.?1.:-1.,0.);}else if(i==1){v=d.x*.5+d.y*.8660254;n=v>0.?c+vec2(od,1.):c+vec2(od-1.,-1.);}else{v=-d.x*.5+d.y*.8660254;n=v>0.?c+vec2(od-1.,1.):c+vec2(od,-1.);}
-   z=(h-abs(v))*uK;eg=min(eg,z);float r=rel(A,dat(n));if(r>4.5){e5=min(e5,z);rb=min(rb,z);}else if(r>3.5){e4=min(e4,z);rb=min(rb,z);}else if(r>2.5){e3=min(e3,z);rb=min(rb,z);}else if(r>1.5)e2=min(e2,z);else if(r>.5)e1=min(e1,z);}
+   z=(h-abs(v))*uK;eg=min(eg,z);vec4 B=dat(n);float r=rel(A,B);if(uQ>.5&&abs((B.b+mod(B.a,4.)*256.)-q0)>.5&&(sq>.5||abs(B.b+mod(B.a,4.)*256.-uQ)<.5))eq=min(eq,z);if(r>4.5){e5=min(e5,z);rb=min(rb,z);}else if(r>3.5){e4=min(e4,z);rb=min(rb,z);}else if(r>2.5){e3=min(e3,z);rb=min(rb,z);}else if(r>1.5)e2=min(e2,z);else if(r>.5)e1=min(e1,z);}
  }else{/* 멀리서 볼 때는 칸이 화면 점보다 작으니, 둘레 여덟 점을 짚어 본다 */vec2 q;for(int i=0;i<8;i++){float a=float(i)*.7853982+.39;q=vec2(cos(a),sin(a))/uK;float r=rel(A,dat(cell(vP+q*1.*uH)));if(r>4.5)e5=min(e5,.6);else if(r>3.5)e4=min(e4,.6);else if(r>2.5)e3=min(e3,.6);else if(r>1.5)e2=min(e2,.6);
    if(has>.5){r=rel(A,dat(cell(vP+q*2.9*uH)));if(r>2.5)rb=min(rb,2.);}}}
  float w=.62*uA,s=uK>=.34?clamp(.62+uK*.55,1.,2.6):1.;
@@ -14961,6 +14972,7 @@ void main(){
  o=mix(o,vec3(.118,.098,.07),uO.y*LN(e1,uO.z));
  o=mix(o,vec3(1.,.98,.933),.42*LN(e2,1.5*s));o=mix(o,vec3(.11,.086,.055),.66*LN(e2,.65*s));
  o=mix(o,own,.94*has*LN(rb,3.1*s));o=mix(o,vec3(.07,.047,.024),.92*LN(e5,.95*s));
+ o=mix(o,vec3(.12,.07,.03),.8*LN(eq,2.3*s));o=mix(o,vec3(1.,.93,.7),.98*LN(eq,1.25*s));
  gl_FragColor=vec4(o,1.);}`;
 const hx3=(()=>{const m={};return c=>m[c]||(m[c]=(()=>{let s=String(c||'#888').replace('#','');if(s.length===3)s=[...s].map(x=>x+x).join('');const n=parseInt(s.slice(0,6),16);return Number.isFinite(n)?[n>>16&255,n>>8&255,n&255]:[136,136,136]})())})();
 function glTex(gl,name,unit,filt){const t=GLX.T[name]||(GLX.T[name]=gl.createTexture());gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filt);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filt);return t}
@@ -14969,7 +14981,7 @@ function glInit(){try{let c=GLX.cv;if(!c){c=document.createElement('canvas');c.i
  const o={alpha:false,antialias:false,depth:false,stencil:false,preserveDrawingBuffer:false,premultipliedAlpha:false},gl=c.getContext('webgl2',o)||c.getContext('webgl',o);if(!gl||gl.isContextLost())return false;if(gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096)return false;{const h=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT);if(!h||h.precision<23)return false}
  const sh=(k,s)=>{const x=gl.createShader(k);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw new Error('셰이더 '+gl.getShaderInfoLog(x));return x},p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,GLV));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,GLF));gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error('연결 '+gl.getProgramInfoLog(p));gl.useProgram(p);
  const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([0,0,1,0,0,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
- const U={};for(const n of['uV','uR','uG','uS','uM','uK','uA','uH','uO','uT','uB','uF','uD','uP'])U[n]=gl.getUniformLocation(p,n);['uT','uB','uF','uD','uP'].forEach((n,i)=>gl.uniform1i(U[n],i));gl.uniform2f(U.uS,W,H);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
+ const U={};for(const n of['uV','uR','uG','uS','uM','uK','uA','uH','uQ','uO','uT','uB','uF','uD','uP'])U[n]=gl.getUniformLocation(p,n);['uT','uB','uF','uD','uP'].forEach((n,i)=>gl.uniform1i(U[n],i));gl.uniform2f(U.uS,W,H);gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,false);
  Object.assign(GLX,{gl,P:p,U,T:{},D:new Map(),dm:0,sig:'',terr:null,own:null});/* 땅 그림이 다 되기 전에 쓸 바탕 */glTex(gl,'base',1,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([176,190,120,255]));glTex(gl,'none',0,gl.LINEAR);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([176,190,120,255]));c.hidden=false;document.body.classList.add('glm');GLM=true;return true}catch(e){console.warn('지도 장치',e&&e.message);return false}}
 function glAgain(){if(!GLX.lost||++GLX.fail>4)return glOff();const old=GLX.cv;GLX.cv=null;GLX.lost=0;if(old)old.remove();if(!glInit())glOff();TOPV.key='';draw()}
 function glOff(){if(!GLM&&!GLX.cv)return;GLM=false;document.body.classList.remove('glm');if(GLX.cv){GLX.cv.remove();GLX.cv=null}GLX.gl=GLX.P=null;cv.style.cssText='';PXE=1;if(S)resize()}
@@ -14991,35 +15003,34 @@ function glCells(){const sig=glSig();if(GLX.sig===sig)return;GLX.sig=sig;const g
 /* ── 가까이서 볼 때의 고운 땅 그림 ── 한 화면에 한 장씩 만들고, 다 되면 서서히 겹쳐 나타난다. 못 만든 자리는 전체 그림이 그대로 보인다 */
 const GTS=[.45,.9,1.8,3.2],GTMAX=5.6e7;let GSC=null;
 const glWant=k=>{const s=k*Math.min(dpr,2);if(s<.27)return-1;const b=GTS.findIndex(q=>q>=s*.8);return b<0?GTS.length-1:b};
-function glTile(ti,b){const gl=GLX.gl,s=GTS[b],[r0,r1,c0,c1]=boxOf(ti),x0=c0*HW-6,y0=r0*HV+4-HV/2,w=Math.ceil((TW+2)*s),h=Math.ceil((TH+2)*s);const c=GSC||(GSC=document.createElement('canvas'));c.width=w;c.height=h;const g=c.getContext('2d');if(!g)return null;g.setTransform(s,0,0,s,-x0*s,-y0*s);paintTerrain(g,r0,r1,c0,c1,s,1,false);
+function glTile(ti,b){const gl=GLX.gl,s=GTS[b],[r0,r1,c0,c1]=boxOf(ti),x0=c0*HW-6,y0=r0*HV+4-HV/2,w=Math.ceil((TW+2)*s),h=Math.ceil((TH+2)*s);const c=GSC||(GSC=document.createElement('canvas'));c.width=w;c.height=h;const g=c.getContext('2d');if(!g)return null;g.setTransform(s,0,0,s,-x0*s,-y0*s);paintTerrain(g,r0,r1,c0,c1,s,TZS,false);
  const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,t);for(const[p,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,p,v);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);
  const z={t,b,ti,ux:s/w,uy:s/h,m:w*h*4,at:performance.now(),q:++GLX.fr};GLX.D.set(ti*8+b,z);GLX.dm+=z.m;return z}
 function glTrim(use){if(GLX.dm<=GTMAX)return;for(const[k,z]of[...GLX.D].sort((a,b)=>a[1].q-b[1].q)){if(GLX.dm<=GTMAX*.85)break;if(use.has(k))continue;GLX.gl.deleteTexture(z.t);GLX.dm-=z.m;GLX.D.delete(k)}}
-let GLT=0;const glKick=ms=>{if(!GLT)GLT=setTimeout(()=>{GLT=0;if(!GLM||!GLX.P||!S||document.hidden)return;if(PT.size||busy&&!PLAY){glKick(90);return}if(glFill(1))draw()},ms||0)};
+let GLT=0;const glKick=ms=>{if(!GLT)GLT=setTimeout(()=>{GLT=0;if(!GLM||!GLX.P||!S||document.hidden)return;if(PT.size&&performance.now()-TOPV.at<140||busy&&!PLAY){glKick(60);return}if(glFill(1))glNow()},ms||0)};
+/* 땅만 다시 그린다: 이름과 성은 그대로 두므로 가볍다 */
+let GLA=0;const glNow=()=>{if(raf||GLA)return;GLA=requestAnimationFrame(()=>{GLA=0;if(GLM&&GLX.P&&!GLX.lost&&S&&!document.hidden)glDraw()})};
 /* 지금 보이는 자리에 모자란 조각을 가운데부터 만든다 */
 function glFill(n){const k=cam.k,b=glWant(k);if(b<0)return 0;const[r0,r1,c0,c1]=terrBox(k),L=[];for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const ti=r*TCn+c;if(!GLX.D.has(ti*8+b))L.push([ti,(c*TW+TW/2-cam.x-cw/k/2)**2+(r*TH+TH/2-cam.y-ch/k/2)**2])}if(!L.length)return 0;L.sort((a,b)=>a[1]-b[1]);const t0=performance.now();let m=0;for(const[ti]of L){if(!glTile(ti,b))break;m++;if(m>=n&&performance.now()-t0>7)break}return m}
 function glDraw(){const gl=GLX.gl,U=GLX.U,c=GLX.cv,D=Math.min(dpr,2.5),w=Math.round(cw*D),h=Math.round(ch*D),k=cam.k;if(!GLX.P||gl.isContextLost())return;if(c.width!==w||c.height!==h){c.width=w;c.height=h}
  if(TERR&&GLX.terr!==TERR){glTex(gl,'base',1,gl.LINEAR);try{gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,TERR);GLX.terr=TERR}catch(e){console.warn(e)}}
  glCells();gl.viewport(0,0,w,h);gl.clearColor(48/255,109/255,150/255,1);gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(GLX.P);[['none',0],['base',1],['fill',2],['data',3],['pal',4]].forEach(([n,i])=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,GLX.T[n])});gl.activeTexture(gl.TEXTURE0);
- gl.uniform4f(U.uV,cam.x,cam.y,k/cw,k/ch);gl.uniform1f(U.uK,k);gl.uniform1f(U.uA,1/D);gl.uniform1f(U.uH,clamp(k/.16,.62,1));const sm=mode==='dist'||mode==='occ';gl.uniform3f(U.uO,sm||mode==='geo'?0:1,sm&&k>.14?.55:k>1.1?.2:0,sm?.7:.5);const grid=k>2?.07:0;
+ gl.uniform4f(U.uV,cam.x,cam.y,k/cw,k/ch);gl.uniform1f(U.uK,k);gl.uniform1f(U.uA,1/D);gl.uniform1f(U.uH,clamp(k/.16,.62,1));gl.uniform1f(U.uQ,sel&&sel.k==='dist'?sel.v+1:0);const sm=mode==='dist'||mode==='occ';gl.uniform3f(U.uO,sm||mode==='geo'?0:1,sm&&k>.14?.55:k>1.1?.2:0,sm?.7:.5);const grid=k>2?.07:0;
  const quad=(x,y,a,b,z,m)=>{gl.uniform4f(U.uR,x,y,a,b);gl.uniform1f(U.uM,m);gl.uniform4f(U.uG,z?z.ux:0,z?z.uy:0,grid,0);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)},b=glWant(k),use=new Set();let more=false,fade=false;
  if(b<0)quad(0,0,W,H,null,0);else{const now=performance.now(),[r0,r1,c0,c1]=[Math.max(0,Math.floor((cam.y-4+HV/2)/TH)),Math.min(TRn-1,Math.floor((cam.y+ch/k-4+HV/2)/TH)),Math.max(0,Math.floor((cam.x+6)/TW)),Math.min(TCn-1,Math.floor((cam.x+cw/k+6)/TW))];
   /* 칸 조각이 닿지 않는 맨 가장자리 */for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const ti=r*TCn+c;let z=null;for(const q of[b,b+1,b-1,b+2,b-2,b+3,b-3]){const y=GLX.D.get(ti*8+q);if(y){z=y;use.add(ti*8+q);break}}if(!z||z.b!==b)more=true;let m=0;if(z){z.q=++GLX.fr;m=Math.min(1,(now-z.at)/160);if(z.old)m=1;if(m<1)fade=true;gl.bindTexture(gl.TEXTURE_2D,z.t)}
    const x=c?c*TW-6:0,y=r?r*TH+4-HV/2:0,X=Math.min(W,(c+1)*TW-6),Y=Math.min(H,(r+1)*TH+4-HV/2);if(z){/* 조각 그림의 왼쪽 위는 언제나 c*TW-6 이다 */quad(c*TW-6,r*TH+4-HV/2,X-(c*TW-6),Y-(r*TH+4-HV/2),z,m)}else quad(x,y,X-x,Y-y,null,0)}}
- glTrim(use);if(fade)draw();if(more)glKick(PT.size?90:0)}
+ glTrim(use);if(fade)glNow();if(more)glKick(PT.size?90:0)}
 
-/* ── 위에 얹는 그림 ── 화면보다 조금 넓게 그려 두고, 손을 대고 있는 동안에는 통째로 옮기고 늘린다 */
-const TOPV={x:0,y:0,k:0,key:'',t:0,ms:8,M:.18};
-function ovlPlace(){const z=cam.k/TOPV.k;cv.style.transform=`translate3d(${((TOPV.x-cam.x)*cam.k).toFixed(2)}px,${((TOPV.y-cam.y)*cam.k).toFixed(2)}px,0) scale(${z.toFixed(5)})`}
-function ovlPaint(kd){const t0=performance.now(),k=cam.k,mx=Math.round(cw*TOPV.M),my=Math.round(ch*TOPV.M),D=dpr,w=Math.round((cw+mx*2)*D),h=Math.round((ch+my*2)*D);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}if(cv.style.width!==cw+mx*2+'px'||cv.style.height!==ch+my*2+'px'){cv.style.width=cw+mx*2+'px';cv.style.height=ch+my*2+'px'}
- const o=[cam,cw,ch];cam={x:cam.x-mx/k,y:cam.y-my/k,k};cw+=mx*2;ch+=my*2;ctx=cvx;try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,w,h);ctx.setTransform(D*k,0,0,D*k,-cam.x*D*k,-cam.y*D*k);if(GLX.lost){/* 장치가 잠깐 끊긴 사이: 땅과 색을 여기에 그려 빈 화면을 막는다 */ctx.fillStyle=TPAL.deep;ctx.fillRect(cam.x,cam.y,cw/k,ch/k);if(TERR)ctx.drawImage(TERR,0,0,W,H);drawTerritory(ctx,k,visTiles(k))}drawWalls(ctx,k);vMap(ctx,k);if(kd==='p'){PLAY.c0=PLAY.c;paintMarks(k)}else paintTop(k);Object.assign(TOPV,{x:cam.x,y:cam.y,k})}finally{[cam,cw,ch]=o}TOPV.t=performance.now();TOPV.ms=TOPV.t-t0;ovlPlace()}
-const ovlCov=()=>{const k=cam.k,v=1+TOPV.M*2;return TOPV.k&&cam.x>=TOPV.x-1&&cam.y>=TOPV.y-1&&cam.x+cw/k<=TOPV.x+cw*v/TOPV.k+1&&cam.y+ch/k<=TOPV.y+ch*v/TOPV.k+1};
-function glRender(){if(dirty||!PATHS||OWND.length)buildPaths();const k=cam.k,q=TOPV.k?k/TOPV.k:0,now=performance.now(),g=PT.size>0&&moved;if(!GLX.lost)glDraw();
- const key=(PLAY?'p'+PLAY.sg:'')+mode+cw+'x'+ch+'@'+dpr+(sel?sel.k+sel.v:'');
- if(g){/* 손을 대고 있는 동안: 크게 벗어났을 때만, 그것도 띄엄띄엄 새로 그린다 */if(TOPV.key!==key||(!ovlCov()||q>1.7||q<.6)&&now-TOPV.t>Math.max(110,TOPV.ms*5)){TOPV.key=key;ovlPaint(PLAY?'p':'g')}else ovlPlace()}
- else if(PLAY){if(TOPV.key!==key||TOPV.k!==k||!ovlCov()||GLX.pc!==cam.x+','+cam.y){TOPV.key=key;ovlPaint('p')}}
- else{TOPV.key=key;ovlPaint('g')}
- GLX.pc=cam.x+','+cam.y;const c2=$('cv2');if(!PLAY){if(!c2.hidden)c2.hidden=true;return}
+/* ── 위에 얹는 그림 ── 이름·성·부대. 옮기고 키우는 동안에도 화면이 바뀔 때마다 그 배율에 맞게 다시 그린다. 그림을 늘였다가 되돌리지 않으므로 크기가 튀지 않고, 보이는 자리와 누르는 자리가 언제나 같다.
+   기기가 버거워하면 손을 대고 있는 동안만 조금 성기게 그리고, 손을 떼면 또렷하게 고친다 */
+const TOPV={key:'',D:0,gd:0,at:0,ft:0,lo:0};
+function ovlPaint(kd,g){const D0=dpr,D=g?Math.min(D0,TOPV.gd||(TOPV.gd=D0)):D0,k=cam.k,w=Math.round(cw*D),h=Math.round(ch*D);if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}dpr=D;ctx=cvx;try{ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;ctx.clearRect(0,0,w,h);ctx.setTransform(D*k,0,0,D*k,-cam.x*D*k,-cam.y*D*k);if(GLX.lost){/* 장치가 잠깐 끊긴 사이: 땅과 색을 여기에 그려 빈 화면을 막는다 */ctx.fillStyle=TPAL.deep;ctx.fillRect(cam.x,cam.y,cw/k,ch/k);if(TERR)ctx.drawImage(TERR,0,0,W,H);drawTerritory(ctx,k,visTiles(k))}drawWalls(ctx,k);vMap(ctx,k);if(kd==='p'){PLAY.c0=PLAY.c;paintMarks(k)}else paintTop(k)}finally{dpr=D0}TOPV.D=D}
+function glRender(){if(dirty||!PATHS||OWND.length)buildPaths();const k=cam.k,now=performance.now(),g=PT.size>0&&moved;if(!GLX.lost)glDraw();
+ /* 손을 대고 있는 동안 화면이 얼마나 자주 바뀌는지 재어 성긴 정도를 정한다 */if(g){const d=now-TOPV.at;if(d>0&&d<120){TOPV.ft=TOPV.ft*.85+d*.15;if(TOPV.ft>27&&TOPV.gd>1.25){TOPV.gd=Math.max(1.25,TOPV.gd-.5);TOPV.ft=18}}else TOPV.ft=TOPV.ft||16;TOPV.at=now}
+ const key=(PLAY?'p'+PLAY.sg:'g')+mode+cw+'x'+ch+'@'+dpr+(sel?sel.k+sel.v:'')+'/'+cam.x+','+cam.y+','+k+(g?'~':'');
+ if(PLAY){if(TOPV.key!==key){TOPV.key=key;ovlPaint('p',g)}}else{TOPV.key=key;ovlPaint('g',g)}
+ const c2=$('cv2');if(!PLAY){if(!c2.hidden)c2.hidden=true;return}
  const D0=dpr;dpr=Math.min(2,D0);const w=Math.round(cw*dpr),h=Math.round(ch*dpr);if(c2.width!==w||c2.height!==h){c2.width=w;c2.height=h}c2.hidden=false;ctx=c2.getContext('2d');try{ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,w,h);ctx.setTransform(dpr*k,0,0,dpr*k,-cam.x*dpr*k,-cam.y*dpr*k);paintTop(k)}finally{dpr=D0;ctx=cvx}}
 render=(g=>function(){if(!S)return;if(GLM){if(PXE)PXE=0;return glRender()}return g()})(render);
 resize=(g=>function(){if(!GLM)return g();hudH();const r=$('stage').getBoundingClientRect();dpr=Math.min(MAPQ,window.devicePixelRatio||1);cw=r.width||360;ch=r.height||600;TOPV.key='';clampCam();draw()})(resize);
