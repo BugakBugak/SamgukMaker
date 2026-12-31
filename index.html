@@ -1937,7 +1937,7 @@ const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘�
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v27.0 (2026-12-31)';
+const CODE_VER='v27.1 (2026-12-31)';
 /* 13개 권역: 상위 지리 분류. 소유 단위가 아니라 집계·표시용 */
 const ZONES=['중원','하북','관중','서량','파촉','형주','양주','강동','영남','요동','만주','몽골 초원','서역 동부'];
 const ZONE_OF={};[['중원','puyang chenliu xuchang runan luoyang xiaopei xiapi langya jinan beihai pingyuan'],['하북','ji beiping jinyang shangdang ye nanpi'],['관중','changan hongnong'],['서량','wuwei tianshui anding'],['파촉','hanzhong zitong chengdu jiangzhou yongan jianning yunnan'],['형주','wan xinye xiangyang shangyong jiangling jiangxia wuling changsha guiyang lingling'],['양주','shouchun lujiang'],['강동','jianye wu kuaiji chaisang jianan'],['영남','nanhai jiaozhi cangwu'],['요동','xiangping']].forEach(([z,c])=>c.split(' ').forEach(id=>ZONE_OF[id]=ZONES.indexOf(z)));
@@ -5827,7 +5827,7 @@ function giveBack(a,b){const ia=FI(a)+1,ib=FI(b)+1;const l=occD(a,b);l.forEach(j
 /* 속국의 자치 수준: 0 자치 / 1 번속 / 2 직속. 조공과 군사 의무가 다르다 */
 const VAS=[{n:'자치',g:.07,f:.04,m:0,d:'조공이 가볍고 군사 의무가 없다'},{n:'번속',g:.14,f:.08,m:18,d:'매달 조공하고 위급할 때 돕는다'},{n:'직속',g:.22,f:.13,m:42,d:'무겁게 조공하고 출병 요구에 응할 의무가 있다'}];
 /* 종속 없는 세폐: 강화 조건으로 1년 동안 매달 낸다. 두 달 거르면 약속 위반 */
-function tribMonthly(){S.trb.forEach(x=>{const A=S.facs[x.a],B=S.facs[x.b];if(!A||!B||!A.alive||!B.alive||warOf(x.a,x.b)||S.T>=x.u){x.u=-1;return}const q=Math.round(Math.min(Math.max(0,A.gold),x.g));A.gold-=q;B.gold+=q;if(q<x.g*.5){x.ms=(x.ms||0)+1;if(x.ms>=2){x.u=-1;evt('renege',{a:x.a,b:x.b,t:`${facName(x.a)}군이 약속한 세폐를 보내지 않았다`});relAdd(x.b,x.a,-10);if(x.a===S.player||x.b===S.player)log(`${facName(x.a)}군이 강화 때 약속한 세폐를 끊었다.`,S.player,'bad')}}else if((x.a===S.player||x.b===S.player)&&S.m%3===0)log(`강화 조건에 따라 ${facName(x.a)}군이 ${facName(x.b)}군에 금 ${q}을 보냈다.`,S.player,x.b===S.player?'good':'')});S.trb=S.trb.filter(x=>x.u>=0)}
+function tribMonthly(){S.trb.forEach(x=>{const A=S.facs[x.a],B=S.facs[x.b];if(!A||!B||!A.alive||!B.alive||warOf(x.a,x.b)||S.T>=x.u){x.u=-1;return}const q=Math.min(Math.floor(Math.max(0,A.gold)),Math.round(x.g));A.gold-=q;B.gold+=q;if(q<x.g*.5){x.ms=(x.ms||0)+1;if(x.ms>=2){x.u=-1;evt('renege',{a:x.a,b:x.b,t:`${facName(x.a)}군이 약속한 세폐를 보내지 않았다`});relAdd(x.b,x.a,-10);if(x.a===S.player||x.b===S.player)log(`${facName(x.a)}군이 강화 때 약속한 세폐를 끊었다.`,S.player,'bad')}}else if((x.a===S.player||x.b===S.player)&&S.m%3===0)log(`강화 조건에 따라 ${facName(x.a)}군이 ${facName(x.b)}군에 금 ${q}을 보냈다.`,S.player,x.b===S.player?'good':'')});S.trb=S.trb.filter(x=>x.u>=0)}
 const cityVal=id=>14+G.SI[id].t*7+S.cities[id].pop/60000;
 function peaceP(f,g,t={}){const w=warOf(f,g);const ws=warScore(f,g);let v=34+ws*.55+(w?Math.min(16,(S.T-w.T)*.35):0)+(warsOf(g).length-1)*8+((S.facs[g].rel[f]??50)-40)*.25+trust(g,f)*.18+(S.facs[g].food<income(g).use*2?10:0);const fo=S.facs[g].plan;if(fo&&fo.foe===f&&ws<-20)v-=16;(t.take||[]).forEach(c=>v-=cityVal(c)*1.35);(t.give||[]).forEach(c=>v+=cityVal(c)*1.1);(t.kg||[]).forEach(c=>v+=cstValF(g,G.SI[c]));(t.kt||[]).forEach(c=>v-=cstValF(g,G.SI[c])*1.1);v+=(t.gold||0)/130;if(t.pow)v+=3;if(t.wd){v+=occD(f,g).length*2.2*(t.wd===-1?0:1);v-=occD(g,f).length*2.2*(t.wd===1?0:1)}if(t.trib)v+=t.trib*12/170;if(t.grt)v+=5+trust(g,t.grt)*.06;if(t.vas===1)v-=42-14*(1-(t.vl??1));if(t.vas===-1)v+=30+8*((t.vl??1)-1);return clamp(Math.round(v),0,97)}
 function dipChance(k,f,g,i,ex={}){const F=S.facs[f],G2=S.facs[g];const b=(i!=null?envScore(f,i,g):0)*.8+PROT[ex.pro||0].b,rel=G2.rel[f]??50,tr=trust(g,f),rt=power(f)/Math.max(1,power(g));
@@ -8610,7 +8610,7 @@ function cityFlow(f,I){return turnC('cfl'+f,()=>{I=I||income(f);const B=I.by||{}
 /* 앞으로 n달의 군량. lo 가장 내려갔을 때 남는 양, mon 지금 것으로 버티는 달 */
 function cityPlan(c,n=6){const C=S.cities[c],f=C.o;if(!f)return{lo:C.fd||0,mon:99,use:0};const R=cityFlow(f)[c];if(!R)return{lo:C.fd||0,mon:99,use:0};let ut=0;S.units.forEach(u=>{if(u.f===f&&u.home===c&&!u.rout)ut+=dayUse(u)*30});let s=stAt(c,'fd'),lo=s,mon=n;const hv=s;for(let q=1;q<=n;q++){const m=(S.m+q-1)%12+1;s+=R.fN*SEAN[m-1]+R.fS*SEAS[m-1]-R.use-(q<=2?ut:0);if(s<lo)lo=s;if(s<0&&mon===n)mon=q-1}return{lo,mon,use:R.use+ut,fy:(R.fN+R.fS)*13/12,hv}}
 /* 다달이: monthly 안에서 부른다 */
-function facMonth(F,I){const f=F.id,R=cityFlow(f,I),cs=Object.keys(R);if(!cs.length){F.gold+=I.g-I.sal-I.pc;F.food+=I.fd-I.use;return}
+function facMonth(F,I){const f=F.id,R=cityFlow(f,I),cs=Object.keys(R);if(!cs.length){/* 땅 없이 떠도는 무리: 줄 것이 없으면 못 줄 뿐, 빚이 되지는 않는다 */F.gold=Math.max(0,F.gold+I.g-I.sal-I.pc);F.food=Math.max(0,F.food+I.fd-I.use);return}
  if(F._gd){stPut(tres(f),'gd',F._gd);F._gd=0}if(F._fd){stPut(tres(f),'fd',F._fd);F._fd=0}let hun=0,all=0;const poor=[],hung=[];
  for(const c of cs){const C=S.cities[c],r=R[c],b=C.gn!=null;/* 둘러싸인 성은 성 밖의 들을 거두지 못한다 */C.gd=(C.gd||0)+r.g*(b?.4:1)-r.sal;if(b)C.gn+=r.fd*.15;else C.fd=(C.fd||0)+r.fd-r.use;all+=C.tr;
   /* 한 해 반 치를 넘겨 쌓아 둔 곡식은 묵는다 */const old=0;if(old>0)C.fd-=Math.round(old*.06);C.hun=0;
