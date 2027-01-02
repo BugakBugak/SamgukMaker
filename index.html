@@ -1975,7 +1975,7 @@ const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘�
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v34.3 (2027-01-02)';
+const CODE_VER='v34.4 (2027-01-02)';
 /* 큰 고을에 묻혀 있던 현 열 곳 가운데 자리가 따로 있는 아홉 곳 [이름, 한자, 칸, 본디 속해 있던 고을]. 심양은 이미 고을이 있어 그 자리로 합쳤다.
    섭현은 곤양과 두 칸 사이라 겹쳐 보이던 것을 옛 성터(섭읍진, 동경 113.33 북위 33.49)에 가까운 칸으로 옮겼다 */
 const SPLITD=[['거현','莒縣',130998,'양도'],['범현','范縣',129019,'동무양'],['옹구','雍丘縣',150128,'외황'],['섭현','葉縣',167384,'곤양'],['유현','攸縣',271706,'예릉'],['경현','涇縣',209717,'완릉'],['섬성','陝縣',147505,'의양'],['포판','蒲坂縣',145569,'해현'],['약양','略陽縣',141012,'기성']];
@@ -15918,9 +15918,9 @@ const RMSM=/대를 무너뜨|일기토|구하러 나섰|물러났다|원정이|�
 let RMQ=0;
 news=(g=>function(k,t,o={}){const P=S&&S.player;if(RMQ||!S||!P||!S.facs[P]||!S.facs[P].alive||k==='my'||!lifeOn()||S.over)return g(k,t,o);const fs=[o.a,o.b].filter(x=>x&&S.facs[x]);if(fs.includes(P)||o.c&&S.cities[o.c]&&S.cities[o.c].o===P)return g(k,t,o);
  const C=o.c&&G.SI[o.c]?G.SI[o.c]:null,d=C?rmD(P,C.h):rmFd(P,fs);if(C?rmNear(P,C.h,S.cities[o.c]&&S.cities[o.c].o,o.c):d<=RMN||fs.some(x=>netV(P,x)>=40))return g(k,t,o);
- const big=(o.imp||0)>=2;t=J0(t);/* 성의 주인이 바뀐 일은 아래에서 소문으로 닿는다 */if(C&&k==='war'&&RMCP.test(t))return null;
- /* 자잘한 일은 가끔만, 그것도 뭉뚱그려 들린다 */if(!big&&RMSM.test(t)){const q=h01(t.length*7+FI(P),S.T,S.nw?S.nw.length%97:3);if(q>.16)return null;if(fs.length>1&&k==='war'){t=`${facName(fs[0])}군과 ${facName(fs[1])}군이 ${C?C.n+' 쪽에서 ':''}싸웠다`;if((S.nw||[]).some(n=>n.rm&&S.T-n.T<5&&n.a===fs[0]&&n.b===fs[1]))return null}}
- const q=Object.assign({},o);delete q.w;delete q.dl;q.at=Math.max(q.at||0,S.T+Math.max(1,rmLag(P,d,t,fs[0])));const n0=(S.nw||[]).length,r=g(k,rmSay(t),q),n=S.nw&&S.nw[S.nw.length-1];if(n&&S.nw.length>n0)n.rm=1;return r})(news);
+ const big=(o.imp||0)>=2;let sm=0;t=J0(t);/* 성의 주인이 바뀐 일은 아래에서 소문으로 닿는다 */if(C&&k==='war'&&RMCP.test(t))return null;
+ /* 자잘한 일은 가끔만, 그것도 뭉뚱그려 들린다 */if(!big&&RMSM.test(t)){const q=h01(t.length*7+FI(P),S.T,S.nw?S.nw.length%97:3);if(q>.16)return null;if(fs.length>1&&k==='war'){t=`${facName(fs[0])}군과 ${facName(fs[1])}군이 ${C?C.n+' 쪽에서 ':''}싸웠다`;if((S.nw||[]).some(n=>n.rm&&S.T-n.T<5&&n.a===fs[0]&&n.b===fs[1]))return null}sm=1}
+ const q=Object.assign({},o);delete q.w;delete q.dl;if(sm)q.imp=1;/* 이미 골라 들은 말이다 */q.at=Math.max(q.at||0,S.T+Math.max(1,rmLag(P,d,t,fs[0])));const n0=(S.nw||[]).length,r=g(k,rmSay(t),q),n=S.nw&&S.nw[S.nw.length-1];if(n&&S.nw.length>n0){n.rm=1;if(sm)delete n.im}return r})(news);
 /* 온 천하에 알리던 큰일도 먼 곳의 일이면 늦게 닿는다 */
 hearL=(g=>function(t,k){const P=S.player;if(RMQ||!lifeOn()||S.over||!S.facs[P]||!S.facs[P].alive)return RMQ?t:g(t,k);const fs=S.fl.filter(f=>S.facs[f].alive&&(t.includes(facName(f))||t.includes(ROS[S.facs[f].ruler].n)));if(fs.length?0:1){/* 나라 이름이 없는 말: 나오는 성이 어디인가 */const c=SITES.find(s=>s.k==='city'&&t.includes(s.n));if(!c||rmNear(P,c.h,S.cities[c.id].o,c.id))return g(t,k);if(k!=='big'&&RMCP.test(t))return null;const x=g(t,k);if(x!=null)(S.rmQ=S.rmQ||[]).push({at:S.T+Math.max(1,rmLag(P,rmD(P,c.h),t)),T:S.T,t:rmSay(J0(x)),k});return null}if(fs.includes(P)||fs.some(f=>ally(P,f)||netV(P,f)>=40))return g(t,k);const d=rmFd(P,fs);if(d<=RMN)return g(t,k);const x=g(t,k);if(x==null)return null;const n=rmLag(P,d,t,fs[0]);(S.rmQ=S.rmQ||[]).push({at:S.T+Math.max(1,n),T:S.T,t:rmSay(J0(x)),k});return null})(hearL);
 annal=(g=>function(k,t,w,o={}){const p=S&&S.ann&&S.ann[S.ann.length-1],r=g(k,t,w,o),n=S&&S.ann&&S.ann[S.ann.length-1],P=S&&S.player;if(!n||n===p||!lifeOn()||S.over||!S.facs[P]||!S.facs[P].alive||o.a===P||o.b===P)return r;const fs=[o.a,o.b].filter(x=>x&&S.facs[x]),C=o.c&&G.SI[o.c],d=C?rmD(P,C.h):rmFd(P,fs);if(C?rmNear(P,C.h,S.cities[o.c]&&S.cities[o.c].o,o.c):d<=RMN)return r;n.ha=S.T+Math.max(1,rmLag(P,d,J0(t),fs[0]));return r})(annal);
