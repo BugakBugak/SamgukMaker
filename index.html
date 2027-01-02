@@ -591,6 +591,8 @@ button.an{width:100%;background:none;border:0;border-bottom:1px solid var(--line
 .lk2{background:none;border:0;padding:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:3px}
 .rpr{align-items:flex-start}.rpr .nmx small{display:block;font-size:13px;line-height:1.4}.rpr .nmx p{margin:4px 0 0;font-size:14.5px;line-height:1.5;color:var(--ink);white-space:normal}
 .rpk{font:700 12px/1 var(--ui);font-style:normal;padding:3px 6px;border-radius:4px;background:rgba(255,255,255,.1);color:var(--ink);margin-left:4px}.rpk.good{background:#3f5f33;color:#e6f5da}.rpk.bad{background:#7a2a22;color:#fff}
+.mo button.nob{opacity:.72}.mo button small{display:block;font-size:12.5px;color:#f0a090;margin-top:2px}
+.dcn button{white-space:nowrap;flex:none}
 </style>
 </head>
 <body>
@@ -1969,7 +1971,7 @@ const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘�
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v33.5 (2027-01-02)';
+const CODE_VER='v33.6 (2027-01-02)';
 /* 큰 고을에 묻혀 있던 현 열 곳 가운데 자리가 따로 있는 아홉 곳 [이름, 한자, 칸, 본디 속해 있던 고을]. 심양은 이미 고을이 있어 그 자리로 합쳤다.
    섭현은 곤양과 두 칸 사이라 겹쳐 보이던 것을 옛 성터(섭읍진, 동경 113.33 북위 33.49)에 가까운 칸으로 옮겼다 */
 const SPLITD=[['거현','莒縣',130998,'양도'],['범현','范縣',129019,'동무양'],['옹구','雍丘縣',150128,'외황'],['섭현','葉縣',167384,'곤양'],['유현','攸縣',271706,'예릉'],['경현','涇縣',209717,'완릉'],['섬성','陝縣',147505,'의양'],['포판','蒲坂縣',145569,'해현'],['약양','略陽縣',141012,'기성']];
@@ -4920,7 +4922,7 @@ function stepDay(){S.units.forEach(x=>{x._rd=0;x.btr=x.tr;x.bmr=x.mor});
   if(u.kind==='sup')supStep(u);
   if(!S.units.includes(u))continue;
   if(u.wp&&u.wp.length&&(u.h===u.wp[0]||(hdist(u.h,u.wp[0])<=1&&OCC[u.wp[0]]&&OCC[u.wp[0]]!==u.id))){u.wp.shift();u.path=null;u.idle=0}
-  /* 고을을 지키다 나온 부대는 그 고을로 돌아간다 */if(u.hc!=null&&u.tgt&&u.tgt.k==='ret'&&(!u.rout||u.rf)&&!u.br){const P=cP(SITES[u.hc]);if(P.o===u.f&&(!P.enc||hcAt(SITES[u.hc]))&&P.lv){u.tgt={k:'site',v:u.hc};u.path=null}else delete u.hc}
+  /* 고을을 지키다 나온 부대는 그 고을로 돌아간다 */if(u.hc!=null&&u.tgt&&u.tgt.k==='ret'&&(!u.rout||u.rf)&&!u.br){const P=cP(SITES[u.hc]);if(P.o===u.f&&(!P.enc||hcAt(SITES[u.hc]))&&P.lv){u.tgt={k:'site',v:u.hc};u.path=null}else{delete u.hc;delete u.rf/* 기댈 고을이 없어졌으면 도시로 */}}
   if(u.tgt&&u.tgt.k==='ret'&&!u.br&&!(u.wp&&u.wp.length)&&u.h===G.SI[u.home].h){if(returnUnit(u))continue}
   {/* 맹약을 맺은 상대의 성은 치지 못한다. 성 앞까지 갔다가 말없이 돌아오거나 멈춰 서 있지 않고, 까닭을 남기고 곧바로 돌아선다 */const o=u.tgt&&u.tgt.k==='site'&&!u.br?siteO(SITES[u.tgt.v]):null;if(o&&o!==u.f&&!hostile(u.f,o))backOff(u,`${SITES[u.tgt.v].n}은(는) ${pactName(u.f,o)}인 ${facName(o)}군의 성이라 칠 수 없다`)}
   const goals=tgtGoals(u);
@@ -6132,7 +6134,7 @@ const chasing=u=>u.ch?unitById(u.ch.v):u.tgt&&u.tgt.k==='unit'?unitById(u.tgt.v)
 function chaseHex(u,e){const p=!e.pin&&e.path&&e.path.length?e.path[Math.min(e.path.length-1,1)]:e.h;return[p,...ring(p)].filter(h=>(G.land[h]||u.tp==='수군'&&G.lane[h])&&G.siteAt[h]<0&&(!OCC[h]||OCC[h]===u.id))}
 /* 패주하는 부대의 하루: 날마다 흩어지고, 따라잡히면 붙들려 병사와 장수를 잃는다 */
 function routDay(u){const R=u.rout,t=nowD(),me=u.f===S.player;u.moved=0;u.eng=0;u.pin=0;if(!u.o.length||u.tr<1)return routEnd(u,null);
- if(u.rf){/* 달아나던 고을이 그새 넘어갔다 */const P=cP(SITES[u.hc]);if(!P||P.o!==u.f||!P.lv||P.enc&&!hcAt(SITES[u.hc])){const d=hcDst(u.f);u.tgt={k:'ret'};u.path=null;if(d)u.hc=d.hc;else{delete u.rf;delete u.hc}}}
+ if(u.rf){/* 달아나던 고을이 그새 넘어갔다 */const P=SITES[u.hc]?cP(SITES[u.hc]):null;if(!P||P.o!==u.f||!P.lv||P.enc&&!hcAt(SITES[u.hc])){const d=hcDst(u.f);u.tgt={k:'ret'};u.path=null;if(d)u.hc=d.hc;else{delete u.rf;delete u.hc}}}
  if(!u.rf&&(!S.cities[u.home]||S.cities[u.home].o!==u.f||S.cities[u.home].enc)){const d=routHome(u.f,u.h,S.offs[u.o[0]].hb)||hcDst(u.f);if(!d)return routEnd(u,null);if(d.hc!=null){u.hc=d.hc;u.rf=1}if(d.id!==u.home){u.home=d.id;u.path=null}}
  u.food=Math.max(0,(u.food||0)-dayUse(u)*.8);fatUp(u,1);{const l=u.tr*(u.food>0?.016:.035)*(1.35-ef(lead(u),0)/160)*scatM(u);u.tr-=l;popBack(u.h,l)}
  const E=t<R.im?[]:S.units.filter(e=>{if(e.f===u.f||!fightU(e)||!foes(u,e))return false;const my=chasing(e)===u;if(hdist(e.h,u.h)>(my&&e.tp==='기병'?2:1)||enemiesNear(e,1).length)return false;return my||!(e.tgt&&e.tgt.k==='site'&&hdist(e.h,SITES[e.tgt.v].h)<=1)});
@@ -8605,7 +8607,7 @@ const herdM=cid=>clamp(1+(cityA(cid,'mil',[[0,.5],[3,.5]])-60)*.0045,.8,1.2);
 /* 흥정: 파는 쪽과 사는 쪽의 셈이 밝을수록 값이 좋다. 태수와 개발 담당 가운데 나은 쪽이 나선다 */
 const dealM=cid=>clamp((Math.max(mixA(rspI(cid,'gv'),[[2,.45],[3,.35],[4,.2]]),cityA(cid,'dev',[[2,.45],[3,.35],[4,.2]]))-60)*.0022,-.07,.09);
 {const g=mktOf;mktOf=cid=>turnC('mkA'+cid,()=>{const r=g(cid);if(!S.cities[cid].o)return r;const m=1-dealM(cid),o={};for(const k in r)o[k]=Object.assign({},r[k],{p:+(r[k].p*m).toFixed(3)});return o})}
-grainC=(g=>function(f,k,n){const c=S&&S.sto?PAY||(UIC&&UIC(f))||tres(f):null,v=g(f,k,n);if(!c||S.cities[c].o!==f)return v;const m=dealM(c);return k==='buy'?Math.ceil(v*(1-m)):Math.floor(v*(1+m))})(grainC);
+grainC=(g=>function(f,k,n){const c=S&&S.sto?(q=>q&&q!=='*'?q:tres(f))(PAY||(UIC&&UIC(f))):null,v=g(f,k,n);if(!c||S.cities[c].o!==f)return v;const m=dealM(c);return k==='buy'?Math.ceil(v*(1-m)):Math.floor(v*(1+m))})(grainC);
 /* 산업: 개발 담당이 장인을 모으고 가르친다. 돌보지 않으면 조금씩 흩어진다 */
 function craftMonth(){for(let k=0;k<NC;k++){const id=SITES[k].id,C=S.cities[id];if(!C.o)continue;const v=cityA(id,'dev',[[3,.55],[2,.45]]),mx=clamp(26+C.pop/16000+(v-55)*.4,15,92);C.ind=+clamp((C.ind||20)+(C.ind<mx?(v-42)*.009*(1-C.ind/110):-.12),5,100).toFixed(2)}}
 /* ── 백성 ── */
@@ -8665,16 +8667,18 @@ const stPut=(c,k,v)=>{const C=S.cities[c],q=stK(C,k);C[q]=Math.max(0,(C[q]||0)+v
 function tres(f){const F=S.facs[f];if(!F)return null;const C=S.cities[F.cap];if(C&&C.o===f)return F.cap;let b=null,p=-1;for(let k=0;k<NC;k++){const c=SITES[k].id,Q=S.cities[c];if(Q.o===f&&Q.pop>p){p=Q.pop;b=c}}return b}
 /* 화면을 열어 둔 동안은 그 화면이 다루는 곳간을 본다 (storeui.js). 셈을 돌리는 동안에는 쓰지 않는다 */
 let UIC=null;
+/* '*' 는 온 나라의 곳간: 나라의 일(외교·계략·상·벼슬·조정)은 본거지에서 먼저 치르고, 모자라면 길이 닿는 다른 도시에서 거둔다. 둘러싸인 성의 것은 쓰지 못한다 */
+const payAll=id=>(PAY||UIC&&UIC(id))==='*',stShut=C=>!!(C.enc||C.gn!=null),stFree=(id,k)=>{let t=S.facs[id]['_'+k]||0;for(let q=0;q<NC;q++){const C=S.cities[SITES[q].id];if(C.o===id&&!stShut(C))t+=Math.max(0,C[k]||0)}return t};
 const payFor=id=>{const c=PAY||UIC&&UIC(id);return c&&S.cities[c]&&S.cities[c].o===id?c:null};
-function stGet(F,k){const id=F.id,at=payFor(id);if(at){const C=S.cities[at];return C[stK(C,k)]||0}return stTot(id,k)}
+function stGet(F,k){const id=F.id,at=payFor(id);if(at){const C=S.cities[at];return C[stK(C,k)]||0}return S.sto&&payAll(id)?stFree(id,k):stTot(id,k)}
 function stTot(id,k){const F=S.facs[id];if(!F)return 0;if(!S.sto)return k==='gd'?F.gold:F.food;let t=F['_'+k]||0;for(let q=0;q<NC;q++){const C=S.cities[SITES[q].id];if(C.o===id)t+=C[k]||0}return t}
 /* 화면에 보일 합계: 도시마다 보이는 값을 그대로 더한다. 둘러싸인 성안의 군량도 들어간다. 길 위의 짐은 닿기 전까지 빼고 따로 알린다 */
 const seeAt=(c,k)=>{const C=S.cities[c];if(!C)return null;return stAt(c,k)};
 function stSee(f){const F=S.facs[f],r={gold:F._gd||0,food:F._fd||0,gn:0,gnC:[],un:[],wg:0,wf:0,wn:0};for(const c of facCities(f)){const g=seeAt(c,'gd'),d=seeAt(c,'fd');if(d==null){r.un.push(c);continue}r.gold+=Math.round(g||0);r.food+=Math.round(d);if(S.cities[c].gn!=null){r.gn+=Math.round(d);r.gnC.push(c)}}(S.mov||[]).forEach(m=>{if(m.f===f&&m.cg&&(m.cg.gd||m.cg.fd)){r.wg+=Math.round(m.cg.gd||0);r.wf+=Math.round((m.cg.fd||0)*(1-(m.ls||0)));r.wn++}});r.gold=Math.round(r.gold);r.food=Math.round(r.food);return r}
-function stSet(F,k,v){if(!isFinite(v))return;const id=F.id,at=payFor(id);if(at){const C=S.cities[at];C[stK(C,k)]=v;return}stMove(id,k,v-stTot(id,k))}
+function stSet(F,k,v){if(!isFinite(v))return;const id=F.id,at=payFor(id);if(at){const C=S.cities[at];C[stK(C,k)]=v;return}stMove(id,k,v-(S.sto&&payAll(id)?stFree(id,k):stTot(id,k)))}
 /* d 만큼 넣거나 뺀다. 뺄 때는 at, 지닌 것, 본거지, 많은 곳 차례 */
 function stMove(f,k,d,at){const F=S.facs[f];if(!d)return;const t=tres(f);if(d>0){const c=at&&S.cities[at]&&S.cities[at].o===f?at:t;if(c)S.cities[c][stK(S.cities[c],k)]=(S.cities[c][stK(S.cities[c],k)]||0)+d;else F['_'+k]=(F['_'+k]||0)+d;return}
- let n=-d;const use=c=>{const C=S.cities[c],q=Math.min(n,Math.max(0,C[k]||0));C[k]=(C[k]||0)-q;n-=q};if(at&&S.cities[at]&&S.cities[at].o===f)use(at);if(n>0&&F['_'+k]>0){const q=Math.min(n,F['_'+k]);F['_'+k]-=q;n-=q}if(n>0&&t)use(t);if(n>0){const l=[];for(let q=0;q<NC;q++){const c=SITES[q].id;if(S.cities[c].o===f&&S.cities[c][k]>0)l.push(c)}l.sort((a,b)=>S.cities[b][k]-S.cities[a][k]);for(const c of l){if(n<=0)break;use(c)}}if(n>1e-6){if(t)S.cities[t][k]=(S.cities[t][k]||0)-n;else F['_'+k]=(F['_'+k]||0)-n}}
+ let n=-d;const all=payAll(f),use=c=>{const C=S.cities[c];if(all&&stShut(C))return;const q=Math.min(n,Math.max(0,C[k]||0));C[k]=(C[k]||0)-q;n-=q};if(at&&S.cities[at]&&S.cities[at].o===f)use(at);if(n>0&&F['_'+k]>0){const q=Math.min(n,F['_'+k]);F['_'+k]-=q;n-=q}if(n>0&&t)use(t);if(n>0){const l=[];for(let q=0;q<NC;q++){const c=SITES[q].id;if(S.cities[c].o===f&&S.cities[c][k]>0)l.push(c)}l.sort((a,b)=>S.cities[b][k]-S.cities[a][k]);for(const c of l){if(n<=0)break;use(c)}}if(n>1e-6){if(t)S.cities[t][k]=(S.cities[t][k]||0)-n;else F['_'+k]=(F['_'+k]||0)-n}}
 function storeFac(F){if(!F)return;const d=Object.getOwnPropertyDescriptor(F,'gold');if(d&&d.get)return;const g=+F.gold||0,fd=+F.food||0;F._gd=F._gd||0;F._fd=F._fd||0;for(const[a,k]of[['gold','gd'],['food','fd']])Object.defineProperty(F,a,{enumerable:true,configurable:true,get(){return stGet(this,k)},set(v){stSet(this,k,v)}});return[g,fd]}
 /* 합계를 도시에 나눈다: 군량은 군사와 거두는 땅에 따라, 금은 본거지에 많이 */
 function spreadStock(F,g,fd){const cs=[];for(let q=0;q<NC;q++){const c=SITES[q].id;if(S.cities[c].o===F.id)cs.push(c)}if(!cs.length){F._gd=g;F._fd=fd;return}const I=income(F.id),B=I.by||{},t=tres(F.id);const wf=cs.map(c=>S.cities[c].tr*.135+((B[c]||{}).fN||0)*.45+((B[c]||{}).fS||0)*.45+60),wg=cs.map(c=>((B[c]||{}).g||0)+30),sf=wf.reduce((a,b)=>a+b,0),sg=wg.reduce((a,b)=>a+b,0);cs.forEach((c,q)=>{const C=S.cities[c];C.fd=Math.round(fd*wf[q]/sf);C.gd=Math.round(g*(.6*wg[q]/sg+(c===t?.4:0)))})}
@@ -8701,10 +8705,10 @@ function drawFood(u,q){const f=u.f,ok=c=>c&&S.cities[c]&&S.cities[c].o===f&&S.ci
 
 /* ── 명령마다 어느 곳간에서 치르는가 ── */
 const PAYC=new Set(['levyMax','levy','deploy','transfer','demob','relief','focus','market','supply','cheer','sweep','haul']);
-function payAt(k,f,a){const own=c=>c&&S.cities[c]&&S.cities[c].o===f?c:null;if(PAYC.has(k))return own(a[0]);if(k==='gentry'||k==='invest'){const d=G.dists[a[0]];return d&&own(SITES[d.c].id)||tres(f)}if(k==='build')return own(S.offs[a[2]]&&S.offs[a[2]].c)||tres(f);if(k==='buildU'){const u=unitById(a[0]);return u&&own(u.home)||tres(f)}if(k==='trade')return own(a[2])||AION&&PAY||tres(f);return tres(f)}
+function payAt(k,f,a){const own=c=>c&&S.cities[c]&&S.cities[c].o===f?c:null;if(PAYC.has(k))return own(a[0]);if(k==='gentry'||k==='invest'){const d=G.dists[a[0]];return d&&own(SITES[d.c].id)||tres(f)}if(k==='build')return own(S.offs[a[2]]&&S.offs[a[2]].c)||tres(f);if(k==='buildU'){const u=unitById(a[0]);return u&&own(u.home)||tres(f)}if(k==='trade')return own(a[2])||AION&&PAY!=='*'&&PAY||tres(f);return tres(f)?'*':null}
 /* AI는 살 때는 금이 많은 도시, 팔 때는 곡식이 남는 도시에서 장을 본다. 곳간이 모자라면 덜 산다 */
 C_.trade=(g=>function(f,k,n,c){if(!AION||!S.sto||c)return g.call(C_,f,k,n,c);const K=k==='buy'?'gd':'fd';c=facCities(f).filter(c=>S.cities[c].gn==null).sort((a,b)=>stAt(b,K)-stAt(a,K))[0];if(!c)return R(0,'');const av=stAt(c,K);if(k==='buy')while(n>=500&&grainC(f,'buy',n)>av-200)n=Math.floor(n*.6/500)*500;else n=Math.min(n,Math.floor(Math.max(0,av-cityNeed(f,c).fd)/500)*500);return n>=500?atPay(c,()=>g.call(C_,f,k,n,c)):R(0,'')})(C_.trade);
-Object.keys(C_).forEach(k=>{const g=C_[k];if(typeof g!=='function')return;C_[k]=function(...a){if(!S||!S.sto||!S.facs[a[0]])return g.apply(C_,a);const p=PAY;PAY=payAt(k,a[0],a.slice(1));const at=PAY;try{const r=g.apply(C_,a);/* 어느 곳간이 모자란지 알려 준다 */if(r&&r.ok===0&&at&&r.msg&&!/ 곳간/.test(r.msg)&&/(금|군량).{0,14}(필요|부족|모자)/.test(r.msg))r.msg=`${G.SI[at].n} 곳간: ${r.msg}`;return r}finally{PAY=p}}});
+Object.keys(C_).forEach(k=>{const g=C_[k];if(typeof g!=='function')return;C_[k]=function(...a){if(!S||!S.sto||!S.facs[a[0]])return g.apply(C_,a);const p=PAY;PAY=payAt(k,a[0],a.slice(1));const at=PAY;try{const r=g.apply(C_,a);/* 어느 곳간이 모자란지 알려 준다 */if(r&&r.ok===0&&at&&at!=='*'&&r.msg&&!/ 곳간/.test(r.msg)&&/(금|군량).{0,14}(필요|부족|모자)/.test(r.msg))r.msg=`${G.SI[at].n} 곳간: ${r.msg}`;return r}finally{PAY=p}}});
 runJob=(g=>function(cid,...a){return atPay(cid,()=>g(cid,...a))})(runJob);
 deploy=(g=>function(f,cid,...a){return atPay(S.cities[cid]&&S.cities[cid].o===f?cid:PAY,()=>g(f,cid,...a))})(deploy);
 
@@ -8771,7 +8775,7 @@ function loyWhy(i,f){return turnC('lyw'+i+f,()=>{const o=S.offs[i],F=S.facs[f],R
 
 /* 포상: 같은 금이라도 아쉬운 사람, 오래 기다린 사람, 처음 받는 사람에게 무겁다 */
 function rewV(f,i,g=100){const o=S.offs[i],pe=ROS[i].pe,n=o.rwT!=null&&S.T-o.rwT<12?o.rwN||0:0,w=wealthO(i),R0=S.facs[f].ruler;const need=clamp(1.5-w/190,.45,1.45),wait=pend(i)>=6?1.35:1,rep=Math.pow(.55,n),warm=.78+ef(R0,4)/290;const v=({의리:5,실리:10,야망:6}[pe]||7)*need*wait*rep*warm*Math.sqrt(g/100);return{v:Math.max(rep<.5?0:1,Math.round(v)),t:rep<.6?'거듭된 상이라 덤덤했다':wait>1?'기다리던 상이라 반겼다':need>1.15?'살림이 어렵던 차라 크게 고마워했다':need<.65?'재물이 아쉬운 사람은 아니다':''}}
-C_.reward=(g=>function(f,i){const o=S.offs[i];if(!o||o.f!==f)return R(0,'');const l0=o.loy,q=rewV(f,i),r=g.call(C_,f,i);if(!r.ok)return r;o.rwN=o.rwT!=null&&S.T-o.rwT<12?(o.rwN||0)+1:1;o.rwT=S.T;o.loy=clamp(l0+q.v,0,100);return R(1,`${nm(i)}에게 금 100을 내렸다.${q.t?` ${q.t}.`:q.v>=6?' 크게 기뻐했다.':' 고맙게 받았다.'}`)})(C_.reward);
+C_.reward=(g=>function(f,i){const o=S.offs[i];if(!o||o.f!==f)return R(0,'');const l0=o.loy,q=rewV(f,i),r=g.call(C_,f,i);if(!r.ok)return r;o.rwN=o.rwT!=null&&S.T-o.rwT<12?(o.rwN||0)+1:1;o.rwT=S.T;o.loy=clamp(l0+q.v,0,100);loyLog(i,'gold',o.loy-l0);return R(1,`${nm(i)}에게 금 100을 내렸다.${q.t?` ${q.t}.`:q.v>=6?' 크게 기뻐했다.':' 고맙게 받았다.'}`)})(C_.reward);
 /* 연회: 부르는 군주의 사람됨과 오는 사람의 마음에 달렸다 */
 C_.feast=(g=>function(f){const F=S.facs[f],l=facOffs(f).filter(i=>S.offs[i].c===F.cap&&free(i)&&i!==F.ruler),b=l.map(i=>[i,S.offs[i].loy]),r=g.call(C_,f);if(!r.ok)return r;const ch=(ef(F.ruler,4)-50)/26;let hi=0,no=0;b.forEach(([i,v])=>{const d=clamp(ch+feel(i,F.ruler)*.03+(ROS[i].pe==='야망'?-.6:.2),-1,5);S.offs[i].loy=clamp(Math.round(v+d),0,100);if(d>=2){hi++;memo(i,F.ruler,'feast',5)}if(d<.5)no++});r.msg=r.msg.replace('충성과 친밀도가 올랐다.',hi?`${hi}명이 군주를 새로 보았다.${no?` ${no}명은 자리만 지켰다.`:''}`:'술자리는 덤덤하게 끝났다.');return r})(C_.feast);
 
@@ -9249,7 +9253,11 @@ endTurn=(g=>function(...a){busyTurn();return g(...a)})(endTurn);
 joinFac=(g=>function(i,f,c,by){const o=S.offs[i],w=o.f&&o.f!==f&&S.facs[o.f]?{f:o.f,r:S.facs[o.f].ruler,T:S.T}:null;const r=g(i,f,c,by);if(w&&w.r!==i)o.hisF=w;return r})(joinFac);
 
 /* ── 겉으로 보이는 충성 ── 군주도 남의 속을 정확히 알 수는 없다. 속을 숨기는 사람은 더 충직해 보인다 */
-const loySee=i=>{const o=S.offs[i],F=S.facs[S.player];if(!F||F.ruler===i)return o.loy;const e=turnC('eyL',()=>abil(F.ruler,'속읽기')),v=o.loy+(o.loy<62?maskI(i)*24:0)+(h01(i*7+3,Math.floor(S.T/6),331)*2-1)*20*Math.max(.3,errM(e)-.35);return Math.round(clamp(v,5,100)/5)*5};
+/* 어림이 어긋난 만큼은 사람마다 정해져 있고 천천히 흘러간다. 들쭉날쭉 바뀌면 상을 내린 보람이 어림에 묻힌다 */
+const LER=i=>{const t=S.T/24+h01(i,332),a=Math.floor(t),q=t-a,h=k=>h01(i*7+3,k,331)*2-1;return h(a)*(1-q)+h(a+1)*q};
+/* 요 한 달 사이 눈에 띄게 달라진 마음: 1 가까워짐 · -1 멀어짐 */
+const loyMv=i=>{const o=S.offs[i],v=(o.lc||[]).filter(x=>S.T-x[0]<=3).reduce((a,x)=>a+x[2],0);return v>=2?1:v<=-3&&maskI(i)<.6?-1:0};
+const loySee=i=>{const o=S.offs[i],F=S.facs[S.player];if(!F||F.ruler===i)return o.loy;const e=turnC('eyL',()=>abil(F.ruler,'속읽기')),v=o.loy+(o.loy<62?maskI(i)*24:0)+LER(i)*20*Math.max(.3,errM(e)-.35);return Math.round(clamp(v,5,100)/5)*5};
 /* 요즘 마음을 움직인 일: 이간처럼 모르게 꾸며진 일은 나오지 않는다 */
 const loyLate=i=>(S.offs[i].lc||[]).filter(x=>S.T-x[0]<=18&&LOYK[x[1]]&&Math.abs(x[2])>=.7).slice().reverse().map(x=>[LOYK[x[1]][x[2]>0?3:4],x[2]>0?1:-1,S.T-x[0]]).filter(x=>x[0]);
 
@@ -15598,7 +15606,7 @@ const sfNo=(f,t)=>{const m=t&&t.k==='mis'?roadObj(t.v):null;return m&&m.sf===f?'
 C_.deploy=(g=>function(f,c,o,n,tc,t,...a){const no=sfNo(f,t);return no?R(0,no):g.call(C_,f,c,o,n,tc,t,...a)})(C_.deploy);
 C_.retarget=(g=>function(f,id,t,...a){const no=sfNo(f,t);return no?R(0,no):g.call(C_,f,id,t,...a)})(C_.retarget);
 /* 나라와 나라의 거래는 도시 하나가 아니라 온 나라의 곳간으로 셈한다 */
-const allSto=fn=>{const p=PAY,u=UIC;PAY=null;UIC=null;try{return fn()}finally{PAY=p;UIC=u}};
+const allSto=fn=>{const p=PAY,u=UIC;PAY='*';UIC=null;try{return fn()}finally{PAY=p;UIC=u}};
 dealNo=(g=>function(...a){return allSto(()=>g(...a))})(dealNo);dealDo=(g=>function(...a){return allSto(()=>g(...a))})(dealDo);dipDo=(g=>function(...a){return allSto(()=>g(...a))})(dipDo);
 
 /* ══ 군사들의 마음 ══ 같은 수를 잃어도 사기가 깎이는 만큼은 싸움마다 다르다. 이기고 있는지, 누가 이끄는지, 어디서 싸우는지, 배부른지, 한꺼번에 무너졌는지에 달렸다.
@@ -17169,7 +17177,7 @@ function ctMemo(p){const i=p.i,v=st(i,2);const dc=p.dc;const vs=p.vo||[];const t
  return`<article class="mem${p.ug?' ug':''}"><span class="stp">${sealOf(p)}</span><div class="mh"><button data-hoff="${i}" aria-label="${esc(nm(i))} 정보">${pt(i,50)}</button><div><b>${esc(J(p.t))}</b><span>${esc(nm(i))} · ${ROS[i].pe}${` · 지력 ${v}`} · ${loyP(i)}</span></div></div>
  <p class="ml">${esc(J(p.line))}</p>${p.conf!=null?`<p class="mn">본인의 말: ${cfT(p.conf)}</p>`:''}
  ${vs.length?`<details class="vo"><summary><span class="vps">${vs.map(x=>`<i class="${p.af?'v2':x.k===0?'v0':'v1'}">${pt(x.i,26)}</i>`).join('')}</span><b>${p.af?`신하 ${vs.length}명의 생각`:tally}</b></summary>${vs.map(x=>`<div class="vr">${pt(x.i,32)}<p><b>${esc(nm(x.i))}</b> <em class="${p.af?'v2':x.k===0?'v0':'v1'}">${p.af?esc(J(shortO(p.opts[x.k]))):x.k===0?'찬성':'반대'}</em><br>${esc(J(x.t))}</p></div>`).join('')}</details>`:''}
- <div class="mo">${p.opts.map((t,k)=>`<button data-ca="${p.id}|${k}" class="${dc?(dc.a[0]===k?'on pk':''):k===0?'on':''}">${esc(J(t.replace(/^채택 — /,'').replace(/^기각$/,'물리친다')))}</button>`).join('')}</div>${dc?`<p class="dcn"><span>정해 두었어요. 진행하면 시행해요</span><button data-cun="${p.id}">답 거두기</button></p>`:''}<small class="mx">${p.ug?'<b>급한 일</b> · ':''}${lefT(p.x-S.T)}</small></article>`}
+ <div class="mo">${p.opts.map((t,k)=>{const no=ctNeed(S.player,p,k);return`<button data-ca="${p.id}|${k}" class="${dc?(dc.a[0]===k?'on pk':''):k===0&&!no?'on':''}${no?' nob':''}">${dc&&dc.a[0]===k?'✓ ':''}${esc(J(t.replace(/^채택 — /,'').replace(/^기각$/,'물리친다')))}${no?`<small>${esc(J(no))}</small>`:''}</button>`}).join('')}</div>${dc?`<p class="dcn"><span><b>「${esc(J(dc.lb))}」</b>로 답했어요. 진행하면 시행하고 결과를 알려 줘요</span><button data-cun="${p.id}">답 거두기</button></p>`:''}<small class="mx">${p.ug?'<b>급한 일</b> · ':''}${lefT(p.x-S.T)}</small></article>`}
 function courtSheet(tab0){const P=S.player;ctRes=null;hnP=null;offOpen=null;
  sheet('조정',tab=>{if(tab==='hon')return honTab(P);if(tab==='off')return offTab(P);if(tab==='pst')return postTab(P);if(tab==='rit')return ritTab(P);if(tab==='ppl')return pplTab(P);if(tab==='rk')return rankTab(P);
   if(tab==='rec')return S.ct.log.slice().reverse().map(l=>`<div class="lg"><time>${l.fu?'<b class="gold">뒷이야기</b> · ':''}${dateOfT(l.T)}${l.i!=null?' · '+esc(nm(l.i)):''}</time><b>${esc(J(l.t))}</b> <span class="mute">— ${esc(J(l.c))}</span><br><span style="font-size:14px">${esc(J(l.r))}</span>${effH(l.e)}</div>`).join('')||'<p class="note">아직 판단한 일이 없어요.</p>';
@@ -17329,7 +17337,7 @@ function hnEdit(i,P){const F=S.facs[P],o=S.offs[i],c=o.pg||0,T0=tOf(i),p=hnP[i]=
  <div class="hnfx" id="hnfx"></div><div id="hnop"></div>
  <div class="mb"><button class="btn ghost" data-clr="1">${hnAdd.has(i)?'명단에서 뺀다':'비운다'}</button><button class="btn pri" data-ok="1">정했어요</button></div>`,b=>{const d=b.dataset;if(d.led){honOn({led:i},P);return}if(d.aq){opAsk(P,i,hact(),d);up();return}if(d.pg!=null){const t=+d.pg;if(t)p.pg=t;else delete p.pg;$('modal').querySelectorAll('[data-pg]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.pg===t));up();return}if(d.it){const l=p.it||[];p.it=l.includes(d.it)?l.filter(x=>x!==d.it):[...l,d.it];if(!p.it.length)delete p.it;b.setAttribute('aria-pressed',(p.it||[]).includes(d.it));up();return}
   if(d.clr){if(hnAdd.has(i)){hnAdd.delete(i);delete hnP[i]}else hnP[i]={};closeModal();renderSheet();return}if(d.ok){const e=hnNo(P,{i,...p});if(e){toast(J(e));return}closeModal();renderSheet()}});
- const hact=()=>{const a=honorCalc(P,hnPlan(),hnEx()).l.find(y=>y.i===i);return{k:'hon',q:a.pv/a.nd,sg:JSON.stringify(p)}},up=()=>{const q=honorCalc(P,hnPlan(),hnEx()),a=q.l.find(y=>y.i===i),no=hnNo(P,{i,...p});$('hnfx').innerHTML=JH(`<p>${[p.of&&OFFICE_BY[p.of].key?OFX[OFFICE_BY[p.of].key].t(offVal(i,OFFICE_BY[p.of])):'',p.pg?`식읍 달마다 금 ${PEER[p.pg].s}`:'',p.pg&&peerVain(P,i,p.pg)?'<span class="mute">황제의 핏줄이 아니라 정통성이 깎여요</span>':'',no?`<span class="bad">${esc(no)}</span>`:''].filter(Boolean).join('<br>')||'&nbsp;'}</p><small>지금까지 정한 금 ${fmt(q.cost)} · 본거지에 ${fmt(F.gold)}</small>`);$('hnop').innerHTML=JH(opBox(P,i,hact()))};
+ const hact=()=>{const a=honorCalc(P,hnPlan(),hnEx()).l.find(y=>y.i===i);return{k:'hon',q:a.pv/a.nd,sg:JSON.stringify(p)}},up=()=>{const q=honorCalc(P,hnPlan(),hnEx()),a=q.l.find(y=>y.i===i),no=hnNo(P,{i,...p});$('hnfx').innerHTML=JH(`<p>${[p.of&&OFFICE_BY[p.of].key?OFX[OFFICE_BY[p.of].key].t(offVal(i,OFFICE_BY[p.of])):'',p.pg?`식읍 달마다 금 ${PEER[p.pg].s}`:'',p.pg&&peerVain(P,i,p.pg)?'<span class="mute">황제의 핏줄이 아니라 정통성이 깎여요</span>':'',no?`<span class="bad">${esc(no)}</span>`:''].filter(Boolean).join('<br>')||'&nbsp;'}</p><small>지금까지 정한 금 ${fmt(q.cost)} · 쓸 수 있는 금 ${fmt(F.gold)}</small>`);$('hnop').innerHTML=JH(opBox(P,i,hact()))};
  const r=$('hngr'),v=$('hngv'),setG=(x,w)=>{x=Math.max(0,Math.min(Math.floor(F.gold),Math.round(+x||0)));if(x)p.gd=x;else delete p.gd;if(w!=='r'){r.value=Math.min(mx,x);rngP(r)}if(w!=='v')v.value=x;up()};rngP(r);r.oninput=()=>setG(r.value,'r');v.oninput=()=>setG(v.value,'v');v.onfocus=()=>v.select();$('hnof').onchange=e=>{if(e.target.value)p.of=e.target.value;else delete p.of;up()};$('hngo').onchange=e=>{if(e.target.value)p.gv=e.target.value;else delete p.gv;up()};if($('hncs'))$('hncs').onchange=e=>{if(e.target.value)p.cs=e.target.value;else delete p.cs;up()};$('hnwd').onchange=e=>{if(e.target.checked)p.wd=1;else delete p.wd;up()};up()}
 
 /* ══ 계책 화면 ══ */
@@ -17762,7 +17770,7 @@ const LQU={
  lie:p=>{const x=p.x;return lqM(S.player,x.by,'드러난 일',`${nm(x.by)}이(가) ${LIEW[x.k].replace(/ 일$/,'')} 일`,lqP(`${x.t?`「${x.t}」 `:''}${x.vi!=null?`${nm(x.vi)}에게 돌아갔어야 할 일이었다. `:''}어떻게 할까.`),[['punish','벌을 내린다','pri'],['scold','불러 꾸짖는다'],['ignore','모르는 척한다'],['hold','혼자만 알아 둔다','ghost']])},
  quit:p=>lqM(S.player,p.i,nm(p.i),'자리에서 물러나기를 청한다',lqP(`${offT(p.i)?`지금 벼슬은 ${offT(p.i)}이다. `:''}${S.offs[p.i].ail?'앓은 지 오래라고 한다.':ageOf(p.i)>=66?`나이가 ${ageOf(p.i)}세라 힘에 부친다고 한다.`:'까닭은 길게 말하지 않는다.'}`),[['hold','손을 잡고 만류한다','pri'],['let','뜻을 받아들인다']]),
  kin:p=>lqM(S.player,p.by,'등을 돌린 사람의 가족',`${nm(p.i)}의 가족이 남아 있다`,lqP(`${p.l.map(nm).join(', ')}이(가) 아직 우리 쪽에 있다. 어떻게 할까.`),[['let','그대로 둔다','pri'],['jail','옥에 가둔다'],['kill','목을 벤다','ghost']]),
- hire:p=>{const P=S.player,j=p.j,T=p.cd.k==='of'?OFFICE_BY[p.cd.t]:null;return lqM(S.offs[j].f||null,j,`${nm(p.i)}이(가) 만난 자리`,nm(j),`${stRow(j)}${lqP(T?`${nm(j)}이(가) 말했다. "저를 알아주신다면 ${T.n} 자리를 맡겨 주십시오."`:`${nm(j)}이(가) 말했다. "식솔이 많습니다. 금 ${p.cd.g}이면 걱정 없이 따르겠습니다."`)}<p class="note">${T?`${OGN[T.g]}급 · ${esc(T.d||'')} · 남은 자리 ${seatLeft(P,T)}`:`본거지 금 ${fmt(S.facs[P].gold)}`}</p>`,[['y',T?'그 자리를 준다':`금 ${p.cd.g}을 준다`,'pri'],['n','물린다']])},
+ hire:p=>{const P=S.player,j=p.j,T=p.cd.k==='of'?OFFICE_BY[p.cd.t]:null;return lqM(S.offs[j].f||null,j,`${nm(p.i)}이(가) 만난 자리`,nm(j),`${stRow(j)}${lqP(T?`${nm(j)}이(가) 말했다. "저를 알아주신다면 ${T.n} 자리를 맡겨 주십시오."`:`${nm(j)}이(가) 말했다. "식솔이 많습니다. 금 ${p.cd.g}이면 걱정 없이 따르겠습니다."`)}<p class="note">${T?`${OGN[T.g]}급 · ${esc(T.d||'')} · 남은 자리 ${seatLeft(P,T)}`:`쓸 수 있는 금 ${fmt(S.facs[P].gold)}`}</p>`,[['y',T?'그 자리를 준다':`금 ${p.cd.g}을 준다`,'pri'],['n','물린다']])},
  rank:p=>{const g0=p.g,F=S.facs[g0],nx=RANKS[F.rank+1];return lqM(g0,F.ruler,'조정에 올라온 표문',`${nm(F.ruler)}이(가) ${nx.n}을(를) 청한다`,lqP(`도시 ${facCities(g0).length}곳, 명성 ${fmt(F.fame)}. 우리와의 사이는 ${Math.round(S.facs[S.player].rel[g0]??50)}이다.`)+'<p class="note">들어주면 사이가 좋아지지만 그쪽 군주가 더 많은 신하와 시정을 거느려요. 물리치면 서운해해요.</p>',[['y','임명한다','pri'],['n','물리친다']])},
  pgask:p=>{const F=S.facs[p.g],o=S.offs[p.i];return lqM(p.g,p.i,`${nm(F.ruler)}이(가) 올린 표문`,`${nm(p.i)}을(를) ${PEER[p.to].n}에`,`<p class="mute" style="margin:2px 0 0;font-size:13.5px">${[offT(p.i),peerN(p.i)].filter(Boolean).map(esc).join(' · ')||'벼슬 없음'}</p><dl class="kv"><dt>${esc(facName(p.g))}군</dt><dd>우리와의 사이 ${Math.round(S.facs[S.player].rel[p.g]??50)}</dd><dt>공</dt><dd>${(o.mer||0)>=PEER[p.to].m*1.6?'그 작위에 넉넉하다':(o.mer||0)>=PEER[p.to].m?'그 작위에 걸맞다':'그 작위에는 모자란다'}</dd></dl><p class="note">들어주면 두 세력이 가까워지고 받은 사람도 우리를 달리 봐요. 대신 그쪽 신하의 마음이 단단해져요. 식읍은 그쪽이 내요.</p>`,[['y','봉한다','pri'],['n','물리친다']])}};
 function meAsk(p,next){if(!LQU[p.q]||!meOk(p)){S.props=S.props.filter(x=>x!==p);return next()}LQU[p.q](p)(k=>{closeModal();const m=doMe(()=>meAnswer(p,k));if(S.over)return ending();if(m)toast(m);if(sheetFn)renderSheet();next()})}
@@ -17777,8 +17785,8 @@ hud=(g=>function(){g();if(!S.sto||!S.facs[S.player])return;const q=stSee(S.playe
 addEventListener('unhandledrejection',()=>{if(!busy)return;busy=false;skip=false;$('prog').hidden=true;$('go').disabled=false;dirty=1;toast('이번 순을 넘기다 문제가 생겼어요. 이상하면 저장한 곳에서 다시 열어 주세요')});
 
 /* ══ 곳간과 수송 화면 ══ */
-/* 화면이 보는 곳간: 도시 화면에서는 그 도시, 그 밖의 창에서는 세력의 일을 치르는 본거지. 아무것도 열지 않으면 합계 */
-let CTOT=0;UIC=id=>{if(busy||CTOT||!S.sto||id!==S.player)return null;const s=!$('sheet').hidden&&sheetFn,c=s&&s.cid;if(c&&S.cities[c]&&S.cities[c].o===id)return c;return s||!$('modal').hidden?tres(id):null};
+/* 화면이 보는 곳간: 도시 화면에서는 그 도시, 그 밖의 창에서는 온 나라의 곳간. 아무것도 열지 않으면 합계 */
+let CTOT=0;UIC=id=>{if(busy||CTOT||!S.sto||id!==S.player)return null;const s=!$('sheet').hidden&&sheetFn,c=s&&s.cid;if(c&&S.cities[c]&&S.cities[c].o===id)return c;return s||!$('modal').hidden?'*':null};
 const stAll=fn=>{const p=PAY;PAY=null;CTOT++;try{return fn()}finally{CTOT--;PAY=p}};
 hud=(g=>function(){return stAll(g)})(hud);
 const cityUI=g=>function(cid,...a){const p=sheetFn;if(p)p.cid=cid;const r=atPay(S.cities[cid]&&S.cities[cid].o===S.player?cid:null,()=>g(cid,...a));if(sheetFn&&sheetFn!==p){sheetFn.cid=cid;renderSheet()}return r};
@@ -17793,7 +17801,7 @@ const stLine=c=>{return`금 <b>${fmt(stAt(c,'gd'))}</b> · 군량 <b>${fmt(stAt(
 cityNote=(g=>function(c,...a){const C=S.cities[c],h=g(c,...a);if(C.o!==S.player||!S.player)return h;const l=stLine(c);return(l?`<p class="note crn" style="margin-top:8px">${l}</p>`:'')+h})(cityNote);
 const stBox=c=>{const C=S.cities[c],p=cityPlan(c),dv=(k,n,v,x='')=>`<div>${n}<b${x}>${v}</b></div>`;return`<div class="sec" style="margin-top:0">곳간</div><div class="cs" style="padding:0">${dv('gd','금',fmt(stAt(c,'gd')))}${dv('fd','군량',fmt(stAt(c,'fd')))}${dv('m','버티는 달',p.mon>=6?'넉넉':p.mon<1?'이달뿐':p.mon+'달',p.mon<3?' class="bad"':'')}${dv('arm','병장기',man(C.arm||0))}${dv('hrs','군마',man(C.hrs||0))}${dv('bow','활',man(C.bow||0))}</div><p class="note" style="margin:8px 0 0">${armSay(c)}.</p><div style="margin-top:10px">${btn(`data-haul="${c}"`,'다른 도시로 수송','pri')}</div>`};
 /* 다음 달 살림: 그 도시에서 나가는 녹까지 함께 보인다 */
-const stNext=c=>{const C=S.cities[c],r=cityFlow(C.o)[c]||{g:0,sal:0,use:0,fN:0,fS:0},m=nxM(),nx=r.fN*SEAN[m-1]+r.fS*SEAS[m-1],fy=(r.fN+r.fS)*13/12,sg=v=>`<span class="${v<0?'bad':''}">${v<0?'−':'+'}${fmt(Math.abs(v))}</span>`;return`<div class="sec">다음 달 살림</div><dl class="kv"><dt>금</dt><dd class="num">${sg(r.g-r.sal)} <span class="mute">(거둠 ${fmt(r.g)} − ${c===tres(C.o)?'녹과 봉록':'녹과 봉록'} ${fmt(r.sal)})</span></dd><dt>군량</dt><dd class="num">${sg(nx-r.use)} <span class="mute">(거둠 ${fmt(nx)} − 먹음 ${fmt(r.use)})</span></dd><dt>한 해 평균</dt><dd class="num">${sg(fy-r.use)} <span class="mute">(군량, 달마다)</span></dd></dl>${c===tres(C.o)?'<p class="note">본거지라서 시정과 외교·계략·포상도 이 곳간에서 치러요.</p>':''}`};
+const stNext=c=>{const C=S.cities[c],r=cityFlow(C.o)[c]||{g:0,sal:0,use:0,fN:0,fS:0},m=nxM(),nx=r.fN*SEAN[m-1]+r.fS*SEAS[m-1],fy=(r.fN+r.fS)*13/12,sg=v=>`<span class="${v<0?'bad':''}">${v<0?'−':'+'}${fmt(Math.abs(v))}</span>`;return`<div class="sec">다음 달 살림</div><dl class="kv"><dt>금</dt><dd class="num">${sg(r.g-r.sal)} <span class="mute">(거둠 ${fmt(r.g)} − ${c===tres(C.o)?'녹과 봉록':'녹과 봉록'} ${fmt(r.sal)})</span></dd><dt>군량</dt><dd class="num">${sg(nx-r.use)} <span class="mute">(거둠 ${fmt(nx)} − 먹음 ${fmt(r.use)})</span></dd><dt>한 해 평균</dt><dd class="num">${sg(fy-r.use)} <span class="mute">(군량, 달마다)</span></dd></dl>${c===tres(C.o)?'<p class="note">본거지라서 시정과 외교·계략·포상도 먼저 이 곳간에서 치러요. 모자라면 다른 도시에서 거둬요.</p>':''}`};
 
 /* ── 수송 ── */
 function haulSheet(from,to0,k0){const P=S.player,A=S.cities[from];if(!P||A.o!==P)return toast('우리 도시가 아니에요');const cs=facCities(P).filter(c=>c!==from).sort((a,b)=>tripD(from,a)-tripD(from,b));if(!cs.length)return toast('보낼 다른 도시가 없어요');let to=to0||cs[0],q={},more=0;const have=k=>k==='tr'?Math.floor(A.tr):cgHave(from,k);const ks=[...CGK,['tr','병력','兵']];const step=k=>k==='gd'?10:100;
@@ -17955,8 +17963,9 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 addEventListener('keydown',e=>{if(e.key==='Escape'&&gzCur!=null){e.stopPropagation();gzShut()}},true);
 /* 겉으로 보이는 충성 */
 const loyN=i=>loySee(i);
-const loyP=i=>S.facs[S.player]&&S.facs[S.player].ruler===i?'군주':`충성 ${loyN(i)}쯤`;
-const loyH=i=>S.facs[S.player]&&S.facs[S.player].ruler===i?'군주':`충성 <b class="${loyN(i)<60?'bad':''}">${loyN(i)}쯤</b>`;
+const loyAr=i=>['▼','','▲'][loyMv(i)+1]&&' '+['▼','','▲'][loyMv(i)+1];
+const loyP=i=>S.facs[S.player]&&S.facs[S.player].ruler===i?'군주':`충성 ${loyN(i)}쯤${loyAr(i)}`;
+const loyH=i=>S.facs[S.player]&&S.facs[S.player].ruler===i?'군주':`충성 <b class="${loyN(i)<60?'bad':''}">${loyN(i)}쯤</b>${loyAr(i)}`;
 /* 후계자를 세우기 앞에 묻는다 */
 function heirAsk(P,i,back){const x=heirX(P,i),k='heir|'+i;modal(`<div class="od" style="${band(P)}">${pt(i,60)}<div><p class="mute" style="margin:0;font-size:13.5px">후계를 정한다</p><h2 style="margin:2px 0 0">${esc(nm(i))}</h2><p class="mute" style="margin:2px 0 0;font-size:13.5px">${ageOf(i)}세${(g=>g&&g.sn?' · '+esc(J(g.n)):'')(grOf(i))}</p></div></div><p class="note" style="margin:0">신하들은 ${gzT(k,'heir',x.p)}</p>${gzRow(k,'heir',{p:x.p,y:x.y,who:i,h:`${nm(i)}을(를) 세우면 다들 따를까`})}<div class="mb"><button class="btn ghost" data-close="1">취소</button><button class="btn pri" data-y="1">세운다</button></div>`,b=>{if(!b.dataset.y)return;closeModal();const r=U_.heir(P,i);res(r);if(sheetFn)renderSheet();else if(back)back()})}
 
@@ -17982,7 +17991,7 @@ document.addEventListener('click',e=>{const q=e.target.closest&&e.target.closest
 /* ══ 표문을 올리는 창 ══ */
 function mmAsk(i,to,back){const P=S.player,F=S.facs[P],h=empHolder();if(h==null)return;const R0=S.facs[h].ruler,k=`mm|${i}|${to}`,p=mmP(P,i,to),l=mmOpts(P,i,to,h),n=mmDur(P),rel=Math.round(F.rel[h]??50);
  modal(`<div class="od" style="${band(P)}">${pt(i,60)}<div><p class="mute" style="margin:0;font-size:13.5px">조정에 표를 올린다</p><h2 style="margin:2px 0 0">${esc(J(`${nm(i)}을(를) ${PEER[to].n}에`))}</h2><p class="mute" style="margin:2px 0 0;font-size:13.5px">${PEER[to].n==='관내후'?'':'열후 · '}평생 공적 ${Math.round(S.offs[i].mer||0)}</p></div></div>
- <dl class="kv"><dt>조정을 쥔 사람</dt><dd>${esc(nm(R0))} <span class="mute">사이 ${rel}</span></dd><dt>예물</dt><dd>금 ${MMG[to]} <span class="mute">본거지에 ${fmt(F.gold)}</span></dd><dt>답</dt><dd>${n>=6?'두 달쯤':n>=3?'한 달쯤':'스무날쯤'} 뒤</dd><dt>내 어림</dt><dd>${gzT(k,'deal',p)}</dd></dl>
+ <dl class="kv"><dt>조정을 쥔 사람</dt><dd>${esc(nm(R0))} <span class="mute">사이 ${rel}</span></dd><dt>예물</dt><dd>금 ${MMG[to]} <span class="mute">쓸 수 있는 금 ${fmt(F.gold)}</span></dd><dt>답</dt><dd>${n>=6?'두 달쯤':n>=3?'한 달쯤':'스무날쯤'} 뒤</dd><dt>내 어림</dt><dd>${gzT(k,'deal',p)}</dd></dl>
  ${gzRow(k,'deal',{p,who:R0,h:`${nm(i)}의 봉작을 들어줄까`,y:[...l[0].y,...l[1].y.map(x=>[x[0],-x[1]])]})}
  <p class="note" style="margin:10px 0 0">들어주면 작위와 함께 식읍이 달마다 금 ${PEER[to].s} 나가요. 받은 사람은 조정을 쥔 ${esc(nm(R0))}의 이름도 기억해요. 물리쳐져도 예물은 돌아오지 않아요.</p>
  <div class="mb"><button class="btn ghost" data-bk="1">뒤로</button><button class="btn pri" data-go="1">올린다</button></div>`,b=>{if(b.dataset.bk){closeModal();back&&back();return}if(!b.dataset.go)return;const r=U_.memor(P,i,to);res(r);if(!r.ok)return;dirty=1;hud();closeModal();if(sheetFn)renderSheet()})}
@@ -18704,7 +18713,7 @@ const DCS='정했어요. 진행하기 전까지 바꿀 수 있어요';
 const dcOk=(fn,p,a)=>{if(!CLK||!CLK.w&&fn!=='court'||DRUN||busy||!p||!(fn==='court'||S.props.includes(p)))return false;if(fn==='court')return !(p.ck==='hon'&&a[0]===0);return true};
 function dcPut(fn,p,a){p.dc={fn,a,lb:CLK.lb,h:CLK.h||p.t||'',T:S.T};toast(DCS);setTimeout(dcChip,0);return''}
 const DFN={prop:(p,a)=>propAnswer(p,...a),lg:(p,a)=>lgAns(p,...a),me:(p,a)=>meAnswer(p,...a),hans:(p,a)=>U_.hans(S.player,p,...a),jans:(p,a)=>U_.jans(S.player,p,...a),vas:(p,a)=>U_.vasAns(S.player,p,...a),
- council:(p,a)=>U_.councilAnswer(S.player,p,...a),choice:(p,a)=>{S.props=S.props.filter(x=>x!==p);return scenChoice(p.id,...a)},cap:(p,a)=>{S.props=S.props.filter(x=>x!==p);const t=S.offs[p.j];return t.st==='cap'&&t.cap===S.player?U_.captive(S.player,p.j,...a):''},court:(p,a)=>{const r=U_.courtAnswer(S.player,p.id,...a);return r.ok?{msg:`${p.t}: ${r.rec&&r.rec.r||''}`}:r}};
+ council:(p,a)=>U_.councilAnswer(S.player,p,...a),choice:(p,a)=>{S.props=S.props.filter(x=>x!==p);return scenChoice(p.id,...a)},cap:(p,a)=>{S.props=S.props.filter(x=>x!==p);const t=S.offs[p.j];return t.st==='cap'&&t.cap===S.player?U_.captive(S.player,p.j,...a):''},court:(p,a)=>{const r=U_.courtAnswer(S.player,p.id,...a);return r.ok?{msg:`${p.t}: ${r.rec&&r.rec.r||''}`,rec:r.rec}:r}};
 propAnswer=(g=>function(p,...a){return dcOk('prop',p,a)?dcPut('prop',p,a):g(p,...a)})(propAnswer);
 lgAns=(g=>function(p,...a){return dcOk('lg',p,a)?dcPut('lg',p,a):g(p,...a)})(lgAns);
 
@@ -18715,11 +18724,13 @@ C_.courtAnswer=(g=>function(f,id,k){const p=S.ct&&S.ct.q.find(x=>x.id===id);if(p
 function dcChoice(p,k){if(dcOk('choice',p,[k])){dcPut('choice',p,[k]);return''}return DFN.choice(p,[k])}
 function dcCap(p,c){if(c==='keep'){S.props=S.props.filter(x=>x!==p);toast('「인재 → 감옥」에서 언제든 정할 수 있어요');return null}if(dcOk('cap',p,[c])){dcPut('cap',p,[c]);return null}return DFN.cap(p,[c])}
 /* ── 시행 ── 진행을 누르면 맨 먼저. 형편이 모자라 못 한 일이 있으면 멈추고 다시 묻는다 */
-function dcRun(){CLK=null;const L=decP();if(!L.length)return true;let n=0,stop='';S.dcr=[];DRUN=1;try{for(const p of L){const d=p.dc;delete p.dc;let r;try{r=doMe(()=>DFN[d.fn](p,d.a))}catch(e){console.error(e);S.props=S.props.filter(x=>x!==p);continue}const m=r&&typeof r==='object'?r.msg:r;const left=d.fn==='court'?S.ct&&S.ct.q.includes(p):S.props.includes(p);if(left){stop=stop||m||'다시 정해야 할 일이 있어요';continue}n++;if(m)S.dcr.push([d.h,d.lb,m]);if(S.over)break}}finally{DRUN=0}
- S.dcr.forEach(([h,,m])=>{const t=J0(String(m));if(!S.log.slice(-8).some(x=>x&&x.t===t))log(t,S.player,'')});dcChip();if(S.over){ending();return false}if(stop){toast(J0(stop));hud();setTimeout(props,350);return false}return true}
+function dcRun(){CLK=null;const L=decP();if(!L.length)return true;let n=0,stop='';S.dcr=[];DRUN=1;try{for(const p of L){const d=p.dc;delete p.dc;let r;try{r=doMe(()=>DFN[d.fn](p,d.a))}catch(e){console.error(e);S.props=S.props.filter(x=>x!==p);continue}const m=r&&typeof r==='object'?r.msg:r;const left=d.fn==='court'?S.ct&&S.ct.q.includes(p):S.props.includes(p);if(left){stop=stop||m||'다시 정해야 할 일이 있어요';continue}n++;if(m)S.dcr.push([d.h,d.lb,m,r&&r.rec?{i:r.rec.i,t:r.rec.t,r:r.rec.r,e:r.rec.e||[]}:null]);if(S.over)break}}finally{DRUN=0}
+ S.dcr.forEach(([h,,m])=>{const t=J0(String(m));if(!S.log.slice(-8).some(x=>x&&x.t===t))log(t,S.player,'')});if(S.dcr.length){S.dcn=1;if((S.opt.rpt??1)&&!S.props.some(p=>p.k==='rpt'))S.props.push({k:'rpt'})}dcChip();if(S.over){ending();return false}if(stop){toast(J0(stop));hud();setTimeout(props,350);return false}return true}
 progress=(g=>async function(ff){CLK=null;if(busy||!S||S.over)return;if(!dcRun())return;const r=await g(ff);dcChip();return r})(progress);
 /* ── 지도 위의 알림 ── */
-function dcChip(){let b=$('dcb');if(!b){b=document.createElement('button');b.id='dcb';b.hidden=true;$('brief').after(b);b.onclick=()=>{if(busy)return;const o=openP().length;if(!decP().length&&o)return props();dcSheet()}}if(!S||busy){b.hidden=true;return}const o=openP().length,d=decP().length;b.hidden=!(o||d);if(b.hidden)return;b.innerHTML=`${o?`<b class="gold">답할 일 ${o}</b>`:''}${o&&d?' ':''}${d?`<span>정한 일 ${d}</span>`:''}<i>›</i>`}
+/* 읽기만 하는 보고와 결산은 답할 일로 세지 않는다 */
+const openA=()=>openP().filter(p=>p.k!=='rpt'&&p.k!=='bres').length;
+function dcChip(){let b=$('dcb');if(!b){b=document.createElement('button');b.id='dcb';b.hidden=true;$('brief').after(b);b.onclick=()=>{if(busy)return;const o=openA();if(!decP().length&&o)return props();dcSheet()}}if(!S||busy){b.hidden=true;return}const o=openA(),d=decP().length;b.hidden=!(o||d);if(b.hidden)return;b.innerHTML=`${o?`<b class="gold">답할 일 ${o}</b>`:''}${o&&d?' ':''}${d?`<span>정한 일 ${d}</span>`:''}<i>›</i>`}
 hud=(g=>function(){const r=g.apply(this,arguments);dcChip();return r})(hud);
 const DKN={dip:'외교',ctr:'외교',help:'외교',submit:'외교',vas:'외교',lgiv:'외교',han:'천자',jail:'옥사',cap:'포로',choice:'갈림길',retire:'신하',council:'진언',me:'신하'};
 const dcName=p=>p.dc&&p.dc.h||p.t||DKN[p.k]||'답할 일';
@@ -18802,7 +18813,7 @@ function kpSheet(id){const V=kpOf(id);if(!V)return toast('이제 만날 수 없�
   closeModal();kpSend(V,k)})}
 /* 등용: 재야를 찾아갈 때와 같은 창 */
 function kpHireM(V,i,go){const P=S.player,h=V.oi!=null?'':kpAs(V,j=>{const l=hireOpts(P,i,j),y=l.find(o=>o.k==='y'),n=l.find(o=>o.k==='n'),rs=[...y.y,...n.y.map(([t,x])=>[t,-x])].filter(x=>x&&Math.abs(x[1])>=2).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,7);return`<div class="sec">눈에 띄는 것</div>${whyL(seenY('hire',rs),0)}`});modal(`<h2>${esc(V.n)} 등용</h2><div class="row" style="cursor:default">${pt(i,38)}<div class="nmx"><b>${esc(nm(i))}</b><span>찾아갈 사람</span></div>${stRow(i)}</div>${h}<p class="note">거절해도 거듭 찾아가면 마음이 움직이기도 해요.</p><div class="mb"><button class="btn ghost" data-close="1">그만둔다</button><button class="btn pri" data-y="1">보낸다</button></div>`,b=>{if(b.dataset.y){closeModal();go()}})}
-LQU.hirev=p=>{const P=S.player,V=kpOf(p.v),T=p.cd.k==='of'?OFFICE_BY[p.cd.t]:null;return done=>{modal(`<div style="display:flex;gap:14px;align-items:center">${kpFace(V,60)}<div><h2 style="margin:0">${esc(V.n)}</h2><p class="note" style="margin:2px 0 0">${esc(nm(p.i))}이(가) 만난 자리</p></div></div><p>${esc(J0(T?`${V.n}이(가) 말했다. "저를 알아주신다면 ${T.n} 자리를 맡겨 주십시오."`:`${V.n}이(가) 말했다. "식솔이 많습니다. 금 ${p.cd.g}이면 걱정 없이 따르겠습니다."`))}</p><p class="note">${T?`${OGN[T.g]}급 · 남은 자리 ${seatLeft(P,T)}`:`본거지 금 ${fmt(S.facs[P].gold)}`}</p><div class="mb"><button class="btn ghost" data-k="n">물린다</button><button class="btn pri" data-k="y">${T?'그 자리를 준다':`금 ${p.cd.g}을 준다`}</button></div>`,b=>{if(b.dataset.k)done(b.dataset.k)})}};
+LQU.hirev=p=>{const P=S.player,V=kpOf(p.v),T=p.cd.k==='of'?OFFICE_BY[p.cd.t]:null;return done=>{modal(`<div style="display:flex;gap:14px;align-items:center">${kpFace(V,60)}<div><h2 style="margin:0">${esc(V.n)}</h2><p class="note" style="margin:2px 0 0">${esc(nm(p.i))}이(가) 만난 자리</p></div></div><p>${esc(J0(T?`${V.n}이(가) 말했다. "저를 알아주신다면 ${T.n} 자리를 맡겨 주십시오."`:`${V.n}이(가) 말했다. "식솔이 많습니다. 금 ${p.cd.g}이면 걱정 없이 따르겠습니다."`))}</p><p class="note">${T?`${OGN[T.g]}급 · 남은 자리 ${seatLeft(P,T)}`:`쓸 수 있는 금 ${fmt(S.facs[P].gold)}`}</p><div class="mb"><button class="btn ghost" data-k="n">물린다</button><button class="btn pri" data-k="y">${T?'그 자리를 준다':`금 ${p.cd.g}을 준다`}</button></div>`,b=>{if(b.dataset.k)done(b.dataset.k)})}};
 const kpYr=T=>{const n=(S.y*12+S.m-1)*3+S.x-S.T+(T??S.T);return`${Math.floor(n/36)}년 ${Math.floor(((n%36)+36)%36/3)+1}월`};
 function kpRes(r){if(r.msg){if(r.ok&&r.msg.length>44)modal(`<p style="margin:0;line-height:1.7">${esc(J0(r.msg))}</p><div class="mb"><button class="btn" data-close="1">알겠다</button></div>`,()=>{});else toast(J0(r.msg))}dirty=1;hud();if(sheetFn&&!$('sheet').hidden)renderSheet();renderCtx();draw()}
 /* ── 전 현령을 어떻게 할지 ── */
@@ -19031,8 +19042,10 @@ const rpRow=r=>`<button class="row rpr" data-rpi="${r.i}">${pt(r.i,46)}<div clas
 const rpOutH=()=>{const l=rpOut();return l.length?`<div class="sec">밖에 나가 있는 사람 ${l.length}명</div>${l.slice(0,20).map(m=>`<button class="row" data-rpm="${m.id}">${pt(m.i,40)}<div class="nmx"><b>${esc(nm(m.i))}</b><span>${esc(J(m.rq.t))} · ${rpWay(m)}</span></div><i class="go"></i></button>`).join('')}${l.length>20?`<p class="note">그 밖에 ${l.length-20}명이 더 나가 있어요.</p>`:''}`:''};
 /* 사람을 누르면 인물 창, 나가 있는 사람을 누르면 지금 있는 자리 */
 function rpTap(b){if(b.dataset.rpi!=null){offModal(+b.dataset.rpi);return true}if(b.dataset.rpm!=null){const m=S.mis.find(x=>x.id===+b.dataset.rpm),h=m&&misHex(m);closeSheet();if(h!=null)focus(h,Math.max(cam.k,.8));return true}return false}
-function rpShow(next){const l=(S.rpt||[]).filter(r=>!r.rd&&S.T-r.T<=3).reverse();l.forEach(r=>r.rd=1);if(!l.length)return false;
- modal(`<h2>${l.length>1?`돌아온 보고 ${l.length}건`:'돌아온 보고'}</h2>${l.map(rpRow).join('')}<div class="mb"><button class="btn pri" data-y="1">확인</button></div><button class="brx" data-off="1">다음부터 띄우지 않기 (「소식 → 보고」에서 볼 수 있어요)</button>`,b=>{if(b.dataset.rpi!=null){offModal(+b.dataset.rpi);return}if(b.dataset.off){S.opt.rpt=0;toast('보고 창을 껐어요. 설정에서 다시 켤 수 있어요')}else if(!b.dataset.y)return;closeModal();next()});return true}
+/* 진행하며 시행한 일: 무엇이라 답했고 어떻게 되었는가 */
+const dcRow=([h,lb,m,x])=>`<div class="row rpr">${x&&x.i!=null?pt(x.i,46):'<span class="ofh sm">答</span>'}<div class="nmx"><b>${esc(J(x&&x.t||h||'정한 일'))}</b><small class="mute">답: ${esc(J(lb))}</small><p>${esc(J(x?x.r:m))}</p>${x?effH(x.e)||'<small class="mute">당장 바뀐 것은 없어요</small>':''}</div></div>`;
+function rpShow(next){const dc=S.dcn&&S.dcr||[];S.dcn=0;const l=(S.rpt||[]).filter(r=>!r.rd&&S.T-r.T<=3).reverse();l.forEach(r=>r.rd=1);if(!l.length&&!dc.length)return false;
+ modal(`<h2>${dc.length?'보고':l.length>1?`돌아온 보고 ${l.length}건`:'돌아온 보고'}</h2>${dc.length?`<div class="sec" style="margin-top:0">정한 일의 결과</div>${dc.map(dcRow).join('')}`:''}${dc.length&&l.length?'<div class="sec">돌아온 사람</div>':''}${l.map(rpRow).join('')}<div class="mb"><button class="btn pri" data-y="1">확인</button></div><button class="brx" data-off="1">다음부터 띄우지 않기 (조정은 「기록」, 사람은 「소식 → 보고」에 남아요)</button>`,b=>{if(b.dataset.rpi!=null){offModal(+b.dataset.rpi);return}if(b.dataset.off){S.opt.rpt=0;toast('보고 창을 껐어요. 설정에서 다시 켤 수 있어요')}else if(!b.dataset.y)return;closeModal();next()});return true}
 DKN.rpt='보고';
 prop2=(g=>function(p){if(p.k!=='rpt')return g(p);S.props=S.props.filter(x=>x!==p);if(!rpShow(()=>setTimeout(props,260)))props();return true})(prop2);
 /* 순이 끝난 뒤의 보고서와 소식 탭 */
