@@ -1975,7 +1975,7 @@ const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘�
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v34.1 (2027-01-02)';
+const CODE_VER='v34.2 (2027-01-02)';
 /* 큰 고을에 묻혀 있던 현 열 곳 가운데 자리가 따로 있는 아홉 곳 [이름, 한자, 칸, 본디 속해 있던 고을]. 심양은 이미 고을이 있어 그 자리로 합쳤다.
    섭현은 곤양과 두 칸 사이라 겹쳐 보이던 것을 옛 성터(섭읍진, 동경 113.33 북위 33.49)에 가까운 칸으로 옮겼다 */
 const SPLITD=[['거현','莒縣',130998,'양도'],['범현','范縣',129019,'동무양'],['옹구','雍丘縣',150128,'외황'],['섭현','葉縣',167384,'곤양'],['유현','攸縣',271706,'예릉'],['경현','涇縣',209717,'완릉'],['섬성','陝縣',147505,'의양'],['포판','蒲坂縣',145569,'해현'],['약양','略陽縣',141012,'기성']];
@@ -4764,7 +4764,7 @@ function captureSite(si,f){
  S.facs[f].fame+=SITES[si].t*10;
  onCapture(si,f,old,yl);{const m=atk.length?atk.reduce((a,b)=>a.tr>b.tr?a:b):null;if(m){C.hs=Math.max(0,(C.hs??50)+capHs(m));if(old)onWin(m,1)}const w=atk.find(pwLead);if(w){C.hs=Math.max(0,Math.round(C.hs-PWG.hs));if(f===S.player)log(`${nm(lead(w))}의 군사를 두려워해 ${s.n}의 민심이 ${PWG.hs} 떨어졌다.`,f,'bad')}}
  /* 이 도시를 노리던 다른 세력의 부대: 새 주인과 전쟁 중이 아니면 물러난다 (뜻하지 않은 전쟁 방지) */
- S.units.forEach(u=>{if(u.f!==f&&u.tgt&&u.tgt.k==='site'&&u.tgt.v===si&&!warOf(u.f,f)){u.eng=0;backOff(u,`${s.n}의 주인이 ${facName(f)}군으로 바뀌었다`)}});
+ S.units.forEach(u=>{if(u.f!==f&&u.tgt&&u.tgt.k==='site'&&u.tgt.v===si&&!warOf(u.f,f)){u.eng=0;missLate(u,si,f);backOff(u,`${s.n}의 주인이 ${facName(f)}군으로 바뀌었다`)}});
  if(old&&!facCities(old).length)eliminate(old,f);
  if(f===S.player&&facCities(f).length===NC)S.over={win:true};
 }
@@ -4925,7 +4925,7 @@ function stepDay(){S.units.forEach(x=>{x._rd=0;x.btr=x.tr;x.bmr=x.mor});
  }
  stdDay();for(const u of S.units)if(u.eng)surDay(u);breachStep();besiegeStep(sets);cmDay();fortDay();agDay();cmdDay();
  for(const u of S.units.slice()){if(!u.rout&&(u.tr<1||u.mor<=0)){const nb=enemiesNear(u,2);let k=null;if(nb.length){const hb=u.hb||{};k=nb.reduce((b,x)=>(hb[x.f]||0)>(b?(hb[b.f]||0):-1)?x:b,null)}const msg=`${nm(lead(u))}대가 ${u.tr<1?'전멸했다':'무너져 달아난다'}.`;if(u.f===S.player)log(msg,S.player,'bad');else if(k&&k.f===S.player)log(msg,S.player,'good');
-   if(k&&u.f!==S.player&&k.f!==S.player&&u.tr0>=3000)news('war',`${facName(k.f)}군의 ${nm(lead(k))}대가 ${facName(u.f)}군의 ${nm(lead(u))}대를 무너뜨렸다`,{a:k.f,b:u.f});if(k){famO(lead(k),3);onWin(k);S.units.forEach(x=>{if(x.f===k.f&&hdist(x.h,u.h)<=4*MX)x.mor=Math.min(120,x.mor+3);else if(x.f===u.f&&hdist(x.h,u.h)<=4*MX)morDn(x,4)})}if(u.tr<1||!rout(u,k))disband(u,k?k.f:null,u.tr<1,k)}}
+   if(k&&u.f!==S.player&&k.f!==S.player&&u.tr0>=3000)news('war',`${facName(k.f)}군의 ${nm(lead(k))}대가 ${facName(u.f)}군의 ${nm(lead(u))}대를 무너뜨렸다`,{a:k.f,b:u.f});if(k){famO(lead(k),3);onWin(k);S.units.forEach(x=>{if(x.f===k.f&&hdist(x.h,u.h)<=4*MX)x.mor=Math.min(120,x.mor+3);else if(x.f===u.f&&hdist(x.h,u.h)<=4*MX)morDn(x,4)})}if(u.tr<1)blameRout(u,k);if(u.tr<1||!rout(u,k))disband(u,k?k.f:null,u.tr<1,k)}}
  rebuildOcc();
  for(const u of S.units.slice()){
   u.dh=[u.h];if(u.pb&&!pwLead(u))pwOff(u);gateDone(u);if(u.eng||u.pin){/* 싸우거나 붙들린 동안은 걸음이 쌓이지 않는다 */u.fr=0;u.mp=0}
@@ -6129,7 +6129,7 @@ const loadMul=u=>{if(u.kind==='sup')return 1;const d=(u.food||0)/Math.max(1,u.tr
 /* ── 패주 ── 사기가 다해 무너진 부대는 사라지지 않고 가까운 우리 성으로 달아난다 */
 function routHome(f,h,hb){let b=null,bd=1e9;for(let k=0;k<NC;k++){const C=S.cities[SITES[k].id];if(C.o!==f)continue;let d=hdist(h,SITES[k].h)*(SITES[k].id===hb?.5:1);if(C.enc)d+=80;else if(C.sg>=S.T-1&&C.dur<C.dmax*.3)d+=25;if(d<bd){bd=d;b=SITES[k]}}return b}
 const popBack=(h,n)=>{const c=S.cities[SITES[nearestCityAny(h)].id];if(c)c.pop+=Math.round(n*.6)};
-function rout(u,k){const dst=routHome(u.f,u.h,u.home)||hcDst(u.f);if(k)blameRout(u);if(!dst||u.tr<200)return 0;const t=nowD(),by=k?k.f:null,n=u.tr,sh=(k?(u.enc?.3:.12):.08)*scatM(u),cp=k?n*(u.enc?.26:.07)*(.8+rnd()*.4):0,kl=k?n*sh*.4:0;corpsDrop(u.id);
+function rout(u,k){const dst=routHome(u.f,u.h,u.home)||hcDst(u.f);blameRout(u,k);if(!dst||u.tr<200)return 0;const t=nowD(),by=k?k.f:null,n=u.tr,sh=(k?(u.enc?.3:.12):.08)*scatM(u),cp=k?n*(u.enc?.26:.07)*(.8+rnd()*.4):0,kl=k?n*sh*.4:0;corpsDrop(u.id);
  /* 군량과 무거운 짐은 버리고 간다 */dropAt(u.h,u.f,unitDrop(u,.55,.35),u.kind==='sup');
  u.load=0;u.cr=null;u.food=Math.min((u.food||0)*.45,n*.004*14);u.arm=Math.round((u.arm||0)*.6);popBack(u.h,n*sh-kl);u.tr=n-n*sh-cp;if(k){warLoss(u.f,by,kl+cp);holdMen(k,u.f,cp)}
  heldOut(u,u.h,k);/* 다친 군사는 두고 달아난다 */u.wd=(u.wd||0)*.2;delete u.kind;delete u.dst;delete u.ch;delete u.br;Object.assign(u,{rout:{t,by,n0:Math.round(u.tr),im:u.enc?t:t+1},tgt:{k:'ret'},home:dst.id,wp:null,path:null,od:null,ord:null,s:{c:0,p:0,b:0},eng:0,mor:10,hold:0,nf:0,idle:0,mp:0});if(dst.hc!=null){u.hc=dst.hc;u.rf=1}
@@ -6216,8 +6216,8 @@ const r1=v=>Math.round(v*100)/100;
 const pend=i=>{const o=S.offs[i];return o.mf!=null&&o.mf!==o.f?0:Math.max(0,(o.mer||0)-(o.mr0||0))};
 /* 싸움터에서 가장 가까운 우리 부대장 */
 function nearLead(f,h,d=2){let b=null,bd=d+1;S.units.forEach(u=>{if(u.f!==f||u.kind==='sup')return;const x=hdist(u.h,h);if(x<bd){bd=x;b=u}});return b?lead(b):null}
-function meritCapture(si,f,yl){const s=SITES[si],l=S.units.filter(u=>u.f===f&&hdist(u.h,s.h)<=1).sort((a,b)=>b.tr-a.tr);const pass=s.k==='pass',top=pass?9:14+s.t*4;if(!pass&&S.cities[s.id].o&&S.facs[f])S.facs[f].cgT=S.T;
- l.slice(0,5).forEach((u,q)=>{u.o.forEach((i,z)=>merit(i,'cap',top*(q?.55:1)*(z?.45:1),q||z?`${s.n} 공략에 참여`:`${s.n} ${pass?'점령':yl?'항복을 받아 냄':'함락을 이끎'}`))});
+function meritCapture(si,f,yl){const s=SITES[si],l=S.units.filter(u=>u.f===f&&hdist(u.h,s.h)<=1).sort((a,b)=>b.tr-a.tr);const pass=s.k==='pass',top=pass?9:(14+s.t*4)*(yl===2?.6:1);if(!pass&&S.cities[s.id].o&&S.facs[f])S.facs[f].cgT=S.T;
+ l.slice(0,5).forEach((u,q)=>{u.o.forEach((i,z)=>merit(i,'cap',top*(q?.55:1)*(z?.45:1),q||z?`${s.n} 공략에 참여`:`${s.n} ${pass?'점령':yl?'항복을 받아 냄':'함락을 이끎'}`.replace(/^(.*) 항복을 받아 냄$/,(m,a)=>S.cities[s.id].yield===2?`빈 ${a}을(를) 차지함`:m)))});
  /* 채택한 진언이 들어맞았다 */
  if(f===S.player&&S.ct&&!pass)S.ct.fu=S.ct.fu.filter(x=>{if(x.k)return true;if(x.c!==s.id)return S.T-x.T<=18;const o=S.offs[x.i];if(o.f!==f||S.T-x.T>18)return false;merit(x.i,'adv',16,`${s.n} 공략을 아뢰어 적중`);famO(x.i,5);truAdd(x.i,2);ctLog(x.i,`${s.n} 공략의 진언`,'들어맞음',`${nm(x.i)}이(가) 아뢴 대로 ${s.n}을(를) 얻었다. 명성과 공적이 올랐다.`,1);return false})}
 /* 적장의 값은 숨은 능력이 아니라 그가 앉았던 자리와 작위로 친다. 이름 없는 무관은 4, 으뜸 장군은 16쯤, 군주는 20 */
@@ -8207,7 +8207,7 @@ const deedAdd=(i,k,v,t)=>{const o=S.offs[i];o.mrT=r1((o.mrT||0)+v);if(t&&v>=2){o
 function meritK(i,k,v,t){const o=S.offs[i];if(!o||!o.f||!(v>0))return;if(o.mf!==o.f){if(o.mf!=null)o.mr0=o.mer||0;o.mf=o.f;o.dd={};o.dl=[]}
  o.dd=o.dd||{};o.mer=r1((o.mer||0)+v);o.dd[k]=r1((o.dd[k]||0)+v);
  if(t){o.dl=o.dl||[];o.dl.push({t:J0(t),k,v:Math.max(1,Math.round(v)),T:S.T});if(o.dl.length>5)o.dl.splice(o.dl.reduce((b,x,q,a)=>x.v<a[b].v?q:b,0),1)}}
-function merit(i,k,v,t){const o=S.offs[i];if(!o||!o.f||!(v>0)||!S.facs[o.f])return;deedAdd(i,k,v,t);const R=S.facs[o.f].ruler;if(k==='adv'||k==='dip'||nearR(i,R))return meritK(i,k,v,t);
+function merit(i,k,v,t){const o=S.offs[i];if(!o||!o.f||!(v>0)||!S.facs[o.f])return;deedAdd(i,k,v,t);const R=S.facs[o.f].ruler;if(k==='adv'||k==='dip'||k==='cap'/* 성과 고을의 주인이 바뀐 일은 바로 알려진다 */||nearR(i,R))return meritK(i,k,v,t);
  const by=repOf(i,BATK[k]),key=o.f+'|'+by+'|'+(BATK[k]?1:0),q=S.rpq=S.rpq||{},r=q[key]=q[key]||{f:o.f,by,b:BATK[k]?1:0,T:S.T,m:{},d:[]};if(S.offs[i].u)o.lu=by;const m=r.m[i]=r.m[i]||{};m[k]=r1((m[k]||0)+v);if(t&&v>=2&&r.d.length<14)r.d.push([i,k,Math.round(v),J0(t)])}
 /* 올라가는 데 걸리는 순: 급하지 않은 글은 사람이 나른다 */
 const mailT=(a,b)=>a&&b&&a!==b?Math.max(0,Math.round(tripD(a,b)*.32/10)):0;/* 전령은 사람보다 서너 배 빠르다 */
@@ -11937,7 +11937,7 @@ function cstSiege(u,si,mul=1){const s=SITES[si],P=cP(s),o=P.o,t=nowD(),me=u.f===
 /* 성벽 아래에서 보름마다 형편을 헤아린다: 이대로면 언제 떨어질까. 너무 멀면 군사를 거둔다 */
 function cstThink(u,s,P){if(!(byAI(u)||AUTOP)||u.tgt.k!=='site'||u.tgt.v!==s.i)return;const t=nowD(),q=u.cg;if(!q||q.s!==s.i||t-q.t>25){u.cg={s:s.i,t,d:P.dur,n:P.tr,r:u.tr};return}if(t-q.t<15)return;const dt=t-q.t,wd=(q.d-P.dur)/dt,nd=(q.n-P.tr)/dt,ld=(q.r-u.tr)/dt;u.cg={s:s.i,t,d:P.dur,n:P.tr,r:u.tr};
  const L=Math.min(wd>0?P.dur/wd:999,nd>0?P.tr/nd:999,P.enc&&(P.ra||0)>0?P.ra+20:999),mine=ld>0?u.tr*.5/ld:999,T=tmpI(lead(u)),pa=26+(T.c-50)*.35+(ef(lead(u),2)-60)*.1+(P.enc?16:0)+luck(8);
- if(L>pa&&L>mine*.8||L>pa*2.2){u.tgt={k:'ret'};u.path=null;u.nf=0;u.why=`${s.n}을(를) 쉽게 얻지 못해 군사를 거둠`}}
+ if(L>pa&&L>mine*.8||L>pa*2.2){missQuit(u);u.tgt={k:'ret'};u.path=null;u.nf=0;u.why=`${s.n}을(를) 쉽게 얻지 못해 군사를 거둠`}}
 siege=(g=>function(u,si,mul){if(!isCst(SITES[si]))return g(u,si,mul);cstSiege(u,si,mul);const s=SITES[si],P=cP(s);if(P.o!==u.f&&S.units.includes(u)&&u.kind!=='sup'&&!u.rout)cstThink(u,s,P)})(siege);
 /* ── 성을 얻다 ── yl 이면 말로 얻었다: 성벽과 곡식, 현령과 고을 군사가 그대로다. 힘으로 얻으면 상한 채로 넘어온다 */
 function cstTake(si,f0,yl){const s=SITES[si],P=cP(s),old=P.o,t=nowD(),D=S.dist[s.j];let f=f0;if(!yl){let b=-1;for(const x of new Set(S.units.filter(x=>hdist(x.h,s.h)<=1&&fightU(x)&&!friendly(old,x.f)&&(!old||hostile(x.f,old))).map(x=>x.f))){const v=(P.sgc||{})[x]||0;if(v>b){b=v;f=x}}}
@@ -11950,11 +11950,11 @@ function cstTake(si,f0,yl){const s=SITES[si],P=cP(s),old=P.o,t=nowD(),D=S.dist[s
  if(s.core){D.ctl=yl?clamp((D.ctl??60)-8,25,80):clamp((D.ctl??60)-30,10,55);if(!yl){const v=vS(s.j),L=big?lead(big):null,z=clamp(.1+(L!=null?(60-ef(L,4))*.0012+(60-(big.dis||50))*.0012:0)+(P.dmax?.08*(1-P.dur/P.dmax):0),.03,.28);v.ds=Math.min(.95,v.ds+z);D.gr=clamp((D.gr||0)-14*z/.12,-100,100);const C=S.cities[SITES[G.dists[s.j].c].id],k=vPop(s.j)*z*.05;C.pop=Math.max(2000,C.pop-k);C.hs=clamp((C.hs??50)-z*6,0,100)}}
  /* 이긴 부대가 군사 얼마를 남길지는 그 자리의 대장이 정한다 */if(big){let r=guLeaveN(big,s,A);for(const u of A){const k=Math.min(u.tr*.4,r);u.tr-=k;P.tr+=k;r-=k;if(r<1)break}P.tr=Math.round(P.tr);if(P.tr>stay)P.drl=Math.round(((P.drl??30)*stay+(big.trn??45)*(P.tr-stay))/Math.max(1,P.tr))}
  if(isFort(s))hexesWithin(s.h,2).forEach(h=>{if(G.land[h]&&G.siteAt[h]<0&&!OCC[h]&&G.distOf[h]===s.j)setOwn(h,FI(f)+1)});setOwn(s.h,FI(f)+1);
- S.fx.push({h:s.h,t:'cap',f});const w0=Math.min(1.2,.25+tr0/2500);A.forEach((u,q)=>u.o.forEach((i,z)=>merit(i,'cap',(2+P.lv*3)*w0*(z?.4:1)/(1+q*.3),s.n)));if(big&&!yl)onWin(big,0);S.facs[f].fame+=P.lv*3*w0;for(const g of [old,f])if(g&&S.facs[g])for(const c of facCities(g)){const d=hdist(G.SI[c].h,s.h);if(d<=9*MX)cmAdd(c,(g===f?2.2:-4)*P.lv*(1-d/(12*MX))*.6)}
+ S.fx.push({h:s.h,t:'cap',f});const w0=Math.min(1.2,.25+tr0/2500);A.forEach((u,q)=>u.o.forEach((i,z)=>merit(i,'cap',/* 작은 고을이나 빈 고을도 우리 땅을 넓힌 공이다 */Math.max(5.2,(2+P.lv*3)*w0)*(z?.4:1)/(1+q*.3),tr0<60?`빈 ${s.n}을(를) 차지함`:yl?`${s.n}을(를) 싸우지 않고 얻음`:`${s.n} 점령`)));if(big&&!yl)onWin(big,0);S.facs[f].fame+=P.lv*3*w0;for(const g of [old,f])if(g&&S.facs[g])for(const c of facCities(g)){const d=hdist(G.SI[c].h,s.h);if(d<=9*MX)cmAdd(c,(g===f?2.2:-4)*P.lv*(1-d/(12*MX))*.6)}
  if(old&&!yl)guNoHelp(old,s,tr0);
  if(me&&yl){if(!GUQ)guEv(s,'open',f,old,0,cg)}else if(me)guTell(s,`${facName(f)}군이 ${old?facName(old)+'군의 ':'주인 없는 '}${s.n}을(를) 빼앗았다.${cg?' '+cg:''}${f===S.player?bt:''}`,f===S.player?'good':'bad',f===S.player&&!!big);else if(P.lv>=3)news('war',`${facName(f)}군이 ${old?facName(old)+'군의 ':''}${s.n}을(를) ${yl?'얻었다':'빼앗았다'}`,{a:f,b:old});
  for(const u of A){if(!u.tgt||u.tgt.k!=='site'||u.tgt.v!==si)continue;if(u.tgt.nx){u.tgt=u.tgt.nx;u.path=null;u.nf=0;u.idle=0}else if(lordP(f)&&!byAI(u)){u.tgt={k:'hex',v:s.h};u.path=null;u.idle=0}else{u.tgt={k:'ret'};u.path=null}}
- S.units.forEach(u=>{if(u.f!==f&&u.tgt&&u.tgt.k==='site'&&u.tgt.v===si&&!warOf(u.f,f)){u.eng=0;backOff(u,`${s.n}의 주인이 ${facName(f)}군으로 바뀌었다`)}})}
+ S.units.forEach(u=>{if(u.f!==f&&u.tgt&&u.tgt.k==='site'&&u.tgt.v===si&&!warOf(u.f,f)){u.eng=0;missLate(u,si,f);backOff(u,`${s.n}의 주인이 ${facName(f)}군으로 바뀌었다`)}})}
 const ringL=h=>ring(h).find(x=>G.land[x]&&G.siteAt[x]<0)??h;
 function fleeGo2(i,h){const o=S.offs[i],c=backOf(i,h);if(c!=null)fleeGo(i,h,SITES[c].id);else toRonin(i)}
 /* ── 도시가 넘어갈 때 ── 새 주인은 도시만 얻는다. 둘레의 고을과 관은 소식을 듣고 저마다 정한다 (gu.js) */
@@ -15878,6 +15878,26 @@ endTurn=(g=>function(){const r=g.apply(this,arguments);if(S&&!S.over&&lifeOn())s
 /* 군주가 바뀌면 곁의 사람도 다시 정해진다. 옛 군주의 사람은 밀려나기도 한다 */
 succession=(g=>function(f){const a=S.facs[f].ruler,r=g(f),F=S.facs[f];if(F&&F.alive&&F.cx&&F.ruler!==a&&!lordP(f)&&lifeOn()){const R0=F.ruler;for(const h of F.cx.nr.slice())if(S.offs[h].f===f&&h!==R0&&feel(R0,h)<6)C_.cxNear(f,h,0);cxClean(f)}return r})(succession);
 load=(g=>function(s){const r=g.apply(this,arguments);if(S&&S.facs)for(const f in S.facs){const X=S.facs[f].cx;if(X)for(const k of['nr','ok','no','bu','vs','pm','lg'])X[k]=X[k]||[]}return r})(load);
+
+/* ══ 얻은 공과 놓친 책임 ══ 성과 고을의 주인이 바뀐 일은 누구나 안다. 얻은 사람은 상을 받을 공으로, 놓친 사람은 허물로 바로 적힌다. 모든 세력이 같다
+   u.sz=[치던 곳, 친 날 수, 마지막 날] · u.blT 허물을 적은 날 ══ */
+BLK.miss='공략 실패';
+const szOf=(u,si)=>u.sz&&u.sz[0]===si?u.sz[1]:0;
+/* 군주의 눈앞에 드러난 일이라 숨기거나 떠넘기지 못한다 */
+function missBlame(u,v,t){if(u.blT===nowD()||u.kind==='sup')return;u.blT=nowD();u.o.forEach((i,q)=>{const o=S.offs[i];if(o&&o.f===u.f)faultK(i,'miss',Math.max(1,v*(q?.35:1)),t)})}
+siege=(g=>function(u,si,mul){if(u.kind!=='sup'){const t=nowD(),z=u.sz;if(!z||z[0]!==si)u.sz=[si,1,t];else if(z[2]!==t){z[1]++;z[2]=t}}return g(u,si,mul)})(siege);
+/* 싸움에 짐: 성을 치던 중이었으면 공략에 실패한 책임이다. 성벽 아래에서 무너지거나 모두 잃은 부대도 묻는다 */
+blameRout=(g=>function(u,k){if(u.blT===nowD())return;if(u.kind==='sup')return g(u);const tg=u.tgt&&u.tgt.k==='site'?u.tgt.v:null,s=tg!=null?SITES[tg]:null,at=s&&!friendly(siteO(s),u.f)&&(hdist(u.h,s.h)<=2||szOf(u,tg)>0);
+ if(!at){if(k||S.units.some(e=>e.f!==u.f&&!e.rout&&foes(u,e)&&hdist(e.h,u.h)<=2))return g(u);if((u.food||0)<=0){u.blT=nowD();u.o.forEach((i,q)=>blame(i,'rout',clamp(3+(u.tr0||u.tr)/1800,4,10)*(q?.35:1),'군량이 떨어져 군사가 흩어짐'))}return}
+ const P=siteP(s),en=S.units.reduce((a,e)=>a+(e!==u&&e.f!==u.f&&!e.rout&&foes(u,e)&&hdist(e.h,u.h)<=2?e.tr:0),0)+(P.tr||0),few=en>(u.tr0||u.tr)*2;missBlame(u,clamp(4+(u.tr0||u.tr)/1400,5,14)*(few?.6:1),`${s.n}을(를) 치다가 ${few?'많은 적에게 ':''}패함`)})(blameRout);
+/* 다른 군이 먼저 차지함: 가까이 가 있었거나 오래 치고 있었을수록 무겁다. 벗이 얻었으면 가볍다 */
+function missLate(u,si,f){const s=SITES[si],n=szOf(u,si),d=hdist(u.h,s.h);missBlame(u,(n?5+Math.min(5,n*.2):d<=12*MX?4:3)*(friendly(u.f,f)?.6:1),`${s.n}을(를) ${facName(f)}군이 먼저 차지함`)}
+/* 오래 치다가 얻지 못하고 스스로 물러남. 군주가 불러들인 것은 책임이 아니다 */
+function missQuit(u){const t=u.tgt,si=t&&t.k==='site'?t.v:null,n=si!=null?szOf(u,si):0;if(n<3||u.rout)return;const s=SITES[si],o=siteO(s);if(!o||friendly(o,u.f)||!hostile(u.f,o))return;missBlame(u,4+Math.min(4,n*.1)+clamp(1-u.tr/Math.max(1,u.tr0||u.tr),0,1)*4,`${s.n}을(를) 얻지 못하고 물러남`)}
+backOff=(g=>function(u,why,q){missQuit(u);return g(u,why,q)})(backOff);
+/* 고을을 잃음: 지키던 사람이, 없으면 그 땅을 다스리는 태수가 진다 */
+cstTake=(g=>function(si,f,yl){const s=SITES[si],P=cP(s),old=P.o,gv=P.gv,tr=P.tr,at=S.units.reduce((a,u)=>a+(hdist(u.h,s.h)<=2&&!friendly(old,u.f)?u.tr:0),0),r=g(si,f,yl);if(!old||P.o===old||!S.facs[old]||!S.facs[old].alive)return r;const few=at>Math.max(300,tr)*4,c=SITES[G.dists[s.j].c].id,h=gv!=null?gv:S.cities[c].o===old?gov(c):-1,o=h>=0&&S.offs[h];if(!o||o.f!==old||o.st==='dead'||S.facs[old].ruler===h)return r;
+ faultK(h,'lost',(gv!=null?4+P.lv*1.5:3)*(few?.6:1)*(yl?1.1:1),J0(`${s.n}을(를) ${tr<60?'비워 둔 채 잃음':yl?'싸우지 않고 내줌':few?'많은 적에게 잃음':'잃음'}`));return r})(cstTake);
 
 /* ───────── 화면 ───────── */
 const GAME_NAME='삼국 전략 시뮬레이션';
