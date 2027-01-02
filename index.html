@@ -1975,7 +1975,7 @@ const PERS_INFO={의리:'충성이 잘 떨어지지 않고 적의 포섭에 넘�
 const PERS_FIX={의리:'유비 관우 장비 조운 제갈량 강유 황충 엄안 장임 방덕 고순 진궁 전위 허저 순욱 서황 태사자 주유 손견 하후돈 조인 전풍 저수 심배 왕윤 노식 황보숭 마대 왕평 관평 관흥 장포 주태 정보 황개 한당 서성 문빙 이엄 비의 동윤 장완 미축 간옹 손건 왕수 공융 유우 우번 국연 하후연 조홍 악진 이전',실리:'가후 법정 장송 맹달 곽가 노숙 여몽 육손 감녕 장료 장합 우금 유표 유장 장로 한수 손권 장소 순유 정욱 정봉 반장 진등 진규 허유 장수 유엽 만총 종요 화흠 왕랑 괴월 채모 사섭 공손도 공손강 이적 마량 등지 장굉 보즐 제갈근 장윤 황조',야망:'조조 여포 동탁 원술 원소 사마의 사마사 사마소 위연 손책 공손찬 이각 곽사 마초 등애 종회 원상 원담 맹획 공손연 제갈탄 관구검 손침 장각 하진 유언 마등 조비 장연 장양'};
 
 /* ───────── v1.01 통합 명세용 데이터 ───────── */
-const CODE_VER='v34.2 (2027-01-02)';
+const CODE_VER='v34.3 (2027-01-02)';
 /* 큰 고을에 묻혀 있던 현 열 곳 가운데 자리가 따로 있는 아홉 곳 [이름, 한자, 칸, 본디 속해 있던 고을]. 심양은 이미 고을이 있어 그 자리로 합쳤다.
    섭현은 곤양과 두 칸 사이라 겹쳐 보이던 것을 옛 성터(섭읍진, 동경 113.33 북위 33.49)에 가까운 칸으로 옮겼다 */
 const SPLITD=[['거현','莒縣',130998,'양도'],['범현','范縣',129019,'동무양'],['옹구','雍丘縣',150128,'외황'],['섭현','葉縣',167384,'곤양'],['유현','攸縣',271706,'예릉'],['경현','涇縣',209717,'완릉'],['섬성','陝縣',147505,'의양'],['포판','蒲坂縣',145569,'해현'],['약양','略陽縣',141012,'기성']];
@@ -15659,7 +15659,7 @@ function mSee(f,m){if(!m||m.f===f||friendly(f,m.f))return 2;if(m.i==null)return 
 const mKn=m=>m.i==null||mSee(S.player,m)>=2,mNm=m=>mKn(m)?nm(m.i):`${facName(m.f)}군 사람`;
 /* 연대기에도 들은 일만 적힌다. 이야기가 끝나면 모두 펼쳐진다 */
 annal=(g=>function(k,t,w,o={}){const A=S&&S.ann,p=A&&A[A.length-1],r=g(k,t,w,o),n=S&&S.ann&&S.ann[S.ann.length-1],P=S&&S.player;if(!n||n===p||!S.facs||!S.facs[P]||!S.facs[P].alive||S.over||o.a===P||o.b===P||o.c&&S.cities[o.c]&&S.cities[o.c].o===P||w>=6)return r;if(hearS(P,k==='die'||k==='bet'?'per':k,t,{a:o.a,b:o.b,c:o.c,imp:w>=5?1:0})<=0)n.hd=1;return r})(annal);
-const annOk=x=>!x.hd||!!(S&&S.over);
+const annOk=x=>!x.hd&&!(x.ha>S.T)||!!(S&&S.over);
 
 /* ══ 궁중 ══ 군주의 문을 누가 드나들고, 누가 곁에 서고, 누가 문을 지키는가. 모든 세력의 군주가 같은 규칙으로 산다.
    F.cx={dr 문 0 활짝·1 가려서·2 닫음, nr 측근, gc 호위장, gn 호위 군사, ok 언제든 들이는 사람, no 들이지 않는 사람,
@@ -15898,6 +15898,57 @@ backOff=(g=>function(u,why,q){missQuit(u);return g(u,why,q)})(backOff);
 /* 고을을 잃음: 지키던 사람이, 없으면 그 땅을 다스리는 태수가 진다 */
 cstTake=(g=>function(si,f,yl){const s=SITES[si],P=cP(s),old=P.o,gv=P.gv,tr=P.tr,at=S.units.reduce((a,u)=>a+(hdist(u.h,s.h)<=2&&!friendly(old,u.f)?u.tr:0),0),r=g(si,f,yl);if(!old||P.o===old||!S.facs[old]||!S.facs[old].alive)return r;const few=at>Math.max(300,tr)*4,c=SITES[G.dists[s.j].c].id,h=gv!=null?gv:S.cities[c].o===old?gov(c):-1,o=h>=0&&S.offs[h];if(!o||o.f!==old||o.st==='dead'||S.facs[old].ruler===h)return r;
  faultK(h,'lost',(gv!=null?4+P.lv*1.5:3)*(few?.6:1)*(yl?1.1:1),J0(`${s.n}을(를) ${tr<60?'비워 둔 채 잃음':yl?'싸우지 않고 내줌':few?'많은 적에게 잃음':'잃음'}`));return r})(cstTake);
+
+/* ══ 떠도는 소문 ══ 먼 곳의 일은 그날 알 수 없다. 길손과 장사꾼의 입을 타고, 때로는 보름 만에, 때로는 석 달 만에 닿는다. 자잘한 싸움은 끝내 들리지 않기도 한다.
+   지도에 칠해진 먼 땅의 주인도 마지막으로 들은 대로다. 가까운 곳, 동맹의 둘레, 첩보망이나 심어 둔 사람이 닿는 곳은 바로 안다.
+   S.rmK={v 바뀐 횟수, c:{도시:들은 주인}, d:[고을별 들은 주인], p:{관과 요새}, s:{곳:소식이 닿는 순}} · S.rmQ=[{at,t,k}] 오는 중인 큰 소식 ══ */
+const RMN=26*MX;let RVW=0;
+/* 그곳까지의 거리: 우리와 동맹의 성 가운데 가장 가까운 데서 */
+const rmEyes=f=>turnC('rmE'+f,()=>{const l=[];for(const c in S.cities){const o=S.cities[c].o;if(o===f||o&&ally(f,o))l.push(G.SI[c].h)}for(const u of S.units)if(u.f===f&&!u.rout)l.push(-u.h-1);return l});
+const rmD=(f,h)=>{let m=999;for(const x of rmEyes(f)){const d=x<0?hdist(-x-1,h)+RMN*.55:hdist(x,h);if(d<m)m=d}return m};
+/* 바로 알 수 있는 곳인가. o 그곳의 주인, c 그 도시 */
+const rmNear=(f,h,o,c)=>o===f||!!o&&(ally(f,o)||S.facs[o]&&S.facs[o].lord===f||netV(f,o)>=40)||rmD(f,h)<=RMN||!!c&&!!S.agt&&agL().some(a=>a.f===f&&a.c===c&&agIn(a)&&!a.cg);
+/* 소문이 닿기까지의 순: 멀수록 늦고, 같은 데서 와도 그때그때 다르다 */
+const rmLag=(f,d,key,o)=>{let h=7;const s=String(key);for(let q=0;q<s.length;q++)h=(h*31+s.charCodeAt(q))%99991;const r=h01(h,FI(f)*13+S.T,77),far=Math.max(0,d-RMN)/(34*MX);return clamp(Math.round((.7+far)*(.3+Math.pow(r,1.4)*2.6)*(o?1-Math.min(.7,netV(f,o)/60):1)),0,10)};
+/* 얽힌 나라들 가운데 가장 가까운 데까지의 거리 */
+const rmFd=(f,fs)=>{let m=999;for(const g of fs){if(g===f||ally(f,g))return 0;for(const c of facCities(g))m=Math.min(m,rmD(f,G.SI[c].h))}return m===999?60*MX:m};
+/* 전해 들은 말투로 */
+const rmSay=t=>{const s=String(t).replace(/[\s.!]+$/,''),e=pickT(s.length+S.T,['는 소문이 돈다','고 한다','는 말이 들린다','고 전해진다']);return/소문이 돈다$|고 한다$|말이 들린다$|고 전해진다$/.test(s)?s:/다$/.test(s)?s+e:`${s} — 떠도는 소문`};
+const RMSM=/대를 무너뜨|일기토|구하러 나섰|물러났다|원정이|찌르려|목숨을 잃|붙잡|사로잡|불태|빼앗았|들이쳤/,RMCP=/함락시켰|항복받았|차지했|차지하|넘겼|성문을 열|내주었|빼앗/;
+let RMQ=0;
+news=(g=>function(k,t,o={}){const P=S&&S.player;if(RMQ||!S||!P||!S.facs[P]||!S.facs[P].alive||k==='my'||!lifeOn()||S.over)return g(k,t,o);const fs=[o.a,o.b].filter(x=>x&&S.facs[x]);if(fs.includes(P)||o.c&&S.cities[o.c]&&S.cities[o.c].o===P)return g(k,t,o);
+ const C=o.c&&G.SI[o.c]?G.SI[o.c]:null,d=C?rmD(P,C.h):rmFd(P,fs);if(C?rmNear(P,C.h,S.cities[o.c]&&S.cities[o.c].o,o.c):d<=RMN||fs.some(x=>netV(P,x)>=40))return g(k,t,o);
+ const big=(o.imp||0)>=2;t=J0(t);/* 성의 주인이 바뀐 일은 아래에서 소문으로 닿는다 */if(C&&k==='war'&&RMCP.test(t))return null;
+ /* 자잘한 일은 가끔만, 그것도 뭉뚱그려 들린다 */if(!big&&RMSM.test(t)){const q=h01(t.length*7+FI(P),S.T,S.nw?S.nw.length%97:3);if(q>.16)return null;if(fs.length>1&&k==='war'){t=`${facName(fs[0])}군과 ${facName(fs[1])}군이 ${C?C.n+' 쪽에서 ':''}싸웠다`;if((S.nw||[]).some(n=>n.rm&&S.T-n.T<5&&n.a===fs[0]&&n.b===fs[1]))return null}}
+ const q=Object.assign({},o);delete q.w;delete q.dl;q.at=Math.max(q.at||0,S.T+Math.max(1,rmLag(P,d,t,fs[0])));const n0=(S.nw||[]).length,r=g(k,rmSay(t),q),n=S.nw&&S.nw[S.nw.length-1];if(n&&S.nw.length>n0)n.rm=1;return r})(news);
+/* 온 천하에 알리던 큰일도 먼 곳의 일이면 늦게 닿는다 */
+hearL=(g=>function(t,k){const P=S.player;if(RMQ||!lifeOn()||S.over||!S.facs[P]||!S.facs[P].alive)return RMQ?t:g(t,k);const fs=S.fl.filter(f=>S.facs[f].alive&&(t.includes(facName(f))||t.includes(ROS[S.facs[f].ruler].n)));if(fs.length?0:1){/* 나라 이름이 없는 말: 나오는 성이 어디인가 */const c=SITES.find(s=>s.k==='city'&&t.includes(s.n));if(!c||rmNear(P,c.h,S.cities[c.id].o,c.id))return g(t,k);if(k!=='big'&&RMCP.test(t))return null;const x=g(t,k);if(x!=null)(S.rmQ=S.rmQ||[]).push({at:S.T+Math.max(1,rmLag(P,rmD(P,c.h),t)),T:S.T,t:rmSay(J0(x)),k});return null}if(fs.includes(P)||fs.some(f=>ally(P,f)||netV(P,f)>=40))return g(t,k);const d=rmFd(P,fs);if(d<=RMN)return g(t,k);const x=g(t,k);if(x==null)return null;const n=rmLag(P,d,t,fs[0]);(S.rmQ=S.rmQ||[]).push({at:S.T+Math.max(1,n),T:S.T,t:rmSay(J0(x)),k});return null})(hearL);
+annal=(g=>function(k,t,w,o={}){const p=S&&S.ann&&S.ann[S.ann.length-1],r=g(k,t,w,o),n=S&&S.ann&&S.ann[S.ann.length-1],P=S&&S.player;if(!n||n===p||!lifeOn()||S.over||!S.facs[P]||!S.facs[P].alive||o.a===P||o.b===P)return r;const fs=[o.a,o.b].filter(x=>x&&S.facs[x]),C=o.c&&G.SI[o.c],d=C?rmD(P,C.h):rmFd(P,fs);if(C?rmNear(P,C.h,S.cities[o.c]&&S.cities[o.c].o,o.c):d<=RMN)return r;n.ha=S.T+Math.max(1,rmLag(P,d,J0(t),fs[0]));return r})(annal);
+
+/* ── 들은 대로의 천하 ── */
+const rmAll=()=>{const l=[];for(const c in S.cities)l.push(['c',c,G.SI[c].h,S.cities[c].o||null]);S.dist.forEach((D,j)=>l.push(['d',j,G.dists[j].core,D.o||null]));for(const s of CSTS)if(!s.core)l.push(['p',s.id,s.h,cP(s).o||null]);return l};
+function rmInit(){const K=S.rmK={v:1,c:{},d:[],p:{},s:{}};for(const[k,i,,o]of rmAll())K[k][i]=o;return K}
+/* 순마다: 가까운 곳은 그대로 알고, 먼 곳은 소식이 닿은 만큼만 */
+function rmTurn(){const P=S.player;if(!S.facs[P]||!S.facs[P].alive)return;const K=S.rmK||rmInit(),out=[];let ch=0;
+ for(const[k,i,h,o]of rmAll()){const q=K[k][i]??null,z=k+i;if(q===o){if(K.s[z]!=null)delete K.s[z];continue}const nr=rmNear(P,h,o,k==='c'?i:null)||q===P;
+  if(!nr){if(K.s[z]==null){K.s[z]=S.T+Math.max(1,rmLag(P,rmD(P,h),z+(o||''),o));continue}if(S.T<K.s[z]&&(q==null||S.facs[q]&&S.facs[q].alive))continue}
+  K[k][i]=o;delete K.s[z];ch=1;if(!nr&&k==='c')out.push([i,q,o])}
+ if(ch){K.v++;OWND.push(-1)}RMQ=1;try{for(const[c,a,b]of out){const n=G.SI[c].n,t=b?a?`${facName(a)}군의 ${n}이(가) ${facName(b)}군에게 넘어갔다`:`주인 없던 ${n}에 ${facName(b)}군이 들어섰다`:`${facName(a)}군이 ${n}에서 사라졌다`;news('war',rmSay(J0(t)),{a:b||a,b:b?a:null,c,imp:1});S.nw[S.nw.length-1].rm=1}
+  if(S.rmQ&&S.rmQ.length){const l=S.rmQ.filter(x=>x.at<=S.T);if(l.length){S.rmQ=S.rmQ.filter(x=>x.at>S.T);l.forEach(x=>log(x.t,null,x.k))}}}finally{RMQ=0}}
+/* 지금 사실과 다르게 알고 있는 곳들 */
+function rmDiff(){const K=S.rmK,P=S.player;if(!K)return[];return turnC('rmX'+K.v+'/'+OWND.length,()=>rmAll().filter(([k,i,h,o])=>(K[k][i]??null)!==o&&K[k][i]!==P&&!rmNear(P,h,o,k==='c'?i:null)))}
+const rmFar=()=>turnC('rmF',()=>{const P=S.player;return{d:G.dists.map((d,j)=>!rmNear(P,d.core,S.dist[j].o)),c:SITES.map(s=>s.k==='city'&&!rmNear(P,s.h,S.cities[s.id].o,s.id))}});
+/* 먼 땅의 칸: 고을마다 들은 주인의 색으로만 칠한다. 지나가는 군대의 자취는 보이지 않는다 */
+let VOA=null,RVK='';function rmOwn(){const K=S.rmK,k=[typeof PVER==='undefined'?0:PVER,OWND.length,S.T,S.day,K.v,S.player].join();if(VOA&&RVK===k)return VOA;RVK=k;VOA=VOA||new Int16Array(NH);VOA.set(S.own);const F=rmFar();G.dists.forEach((d,j)=>{if(!F.d[j])return;const o=K.d[j],v=o&&S.fidx[o]!=null?FI(o)+1:0;for(const h of d.hx)if(VOA[h])VOA[h]=v});SITES.forEach((s,q)=>{if(!F.c[q])return;const o=K.c[s.id],v=o&&S.fidx[o]!=null?FI(o)+1:0;for(const h of G.regHex[q])if(G.distOf[h]<0&&VOA[h])VOA[h]=v});return VOA}
+/* 화면을 그리는 동안만 들은 대로 바꿔 놓는다. 셈과 명령은 언제나 실제를 쓴다 */
+let VSY={},VSK='';
+function asHeard(fn){if(RVW||!S||!S.rmK||S.over||!lifeOn()||!S.facs[S.player]||!S.facs[S.player].alive)return fn();const L=rmDiff(),own=S.own,K=S.rmK,sy=SYSC,nv=rmOwn();RVW=1;const set=(k,i,o)=>{if(k==='c')S.cities[i].o=o;else if(k==='d')S.dist[i].o=o;else S.passes[i].o=o},on=OWND.length;
+ if(L.length){const k=[S.T,S.day,K.v,L.length,S.eid,S.player].join();if(VSK!==k){VSK=k;VSY={}}for(const[a,i]of L)set(a,i,K[a][i]??null);SYSC=VSY}S.own=nv;
+ try{return fn()}finally{S.own=own;if(L.length){for(const[a,i,,o]of L)set(a,i,o);SYSC=sy}RVW=0}}
+wpTurn=(g=>function(u){if(!RVW)g(u)})(wpTurn);
+endTurn=(g=>function(){const r=g.apply(this,arguments);if(S&&!S.over&&lifeOn())rmTurn();return r})(endTurn);
+load=(g=>function(){const r=g.apply(this,arguments);if(S&&S.facs&&lifeOn()&&!S.rmK)rmInit();RVK='';VSK='';return r})(load);
+startMe=(g=>function(){const r=g.apply(this,arguments);if(S)rmInit();return r})(startMe);
 
 /* ───────── 화면 ───────── */
 const GAME_NAME='삼국 전략 시뮬레이션';
@@ -19332,6 +19383,13 @@ function cxOn(d,P){const F=S.facs[P],X=cxOf(P),go=r=>{if(r.msg)toast(J0(r.msg));
  if(d.cxp){const v=+d.cxp;manPick(v>0?'언제든 들일 사람':'들이지 않을 사람',l(v>0?X.ok:X.no.concat(X.nr)),sub,i=>go(U_.cxLet(P,i,v)));return true}
  return false}
 const render2=()=>{dirty=1;draw();if(S.over&&typeof ending==='function')ending()};
+
+/* ══ 들은 대로 그린다 ══ */
+render=(g=>function(){return asHeard(()=>g.apply(this,arguments))})(render);
+buildPaths=(g=>function(){return asHeard(()=>g.apply(this,arguments))})(buildPaths);
+renderCtx=(g=>function(){return asHeard(()=>g.apply(this,arguments))})(renderCtx);
+renderSheet=(g=>function(){return asHeard(()=>g.apply(this,arguments))})(renderSheet);
+plSnap=(g=>function(){return asHeard(()=>g.apply(this,arguments))})(plSnap);
 </script>
 </body>
 </html>
